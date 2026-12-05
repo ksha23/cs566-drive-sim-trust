@@ -1,0 +1,21 @@
+Reference-photo test. Plan written 2026-12-01 BEFORE any image of this test was generated.
+Question: both fixers that are shown a reference photo add spurious vehicles one lane over. Are those vehicles copied
+from the reference photo?
+Fixers: released Difix-ref; our Difix re-implementation (ours_matched/best.pt). Same code as the published runs.
+Frames: eight Para-Lane test roads, frames about one lane over (1.0 < |offset| <= 4.5 m, the bin of the main tables),
+every 4th evaluation frame (about 709). If the result looks useful and Kyle agrees, all 2,825 frames follow.
+Conditions (only the reference photo changes; its movable-object mask is the one shipped with the pairs):
+  A   normal reference (rerun)
+  A2  normal reference again: noise floor, because the pipeline samples the VAE latent
+  B   vehicles/people in the reference painted over (mask dilated 9 px, cv2 inpaint)
+  C   control: the same mask shape moved sideways to where there is least overlap with movable objects, painted over
+  D   a photo from a different test road
+Outcome: spurious vehicles per image, exactly as in src/eval/evaluate.py (YOLO11m, conf 0.3, < 30% overlap with the
+real image's movable mask).
+Primary comparisons, per fixer: B-A, C-A, B-C, as the mean over the eight roads of per-road paired differences, with a
+95% bootstrap interval over lane-pair sequences within roads (2,000 resamples).
+Decision rule (fixed now): copying is SUPPORTED for a fixer only if B-A < 0 and B-C < 0, both intervals excluding 0.
+If B-A does not exclude 0, the copying explanation is NOT supported. If C-A is as large as B-A, painting itself matters.
+Reported in any case: the raw render and the no-reference Difix on the same frames; frames whose reference has movable
+objects (mask >= 0.2% of the photo) separately; A2-A.
+Not decided by this test: why the remaining spurious vehicles occur; other offsets; other fixers.

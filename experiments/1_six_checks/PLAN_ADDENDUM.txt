@@ -1,0 +1,32 @@
+Addendum, written 2026-12-01 before experiments 2-6 were started and before any experiment-1 vehicle counts were read
+(a smoke test of 16 pictures per fixer had run; its counts were not looked at).
+
+Experiment 1 (reference photo): decision rule in PLAN.txt unchanged. Added outcomes, descriptive: lane F1 and LPIPS for
+every condition, so that B can also be judged as a possible remedy: "useful as a remedy" only if B-A spurious < 0 with
+its interval excluding 0 AND the lane F1 change (B-A) is above -0.02 AND the LPIPS change is below +0.01.
+
+Experiment 2 (fixer disagreement as a trust map, existing images, CPU): for the five fixers difix, difix_ref, nv_fixer,
+difix_ft, difix_reimpl_ref, at ~3 m on all eight roads. Score for a pixel painted by fixer m = share of the other four
+fixers that do not paint within 5 px (half resolution). Label as in halluc_auroc.py (paint that is not in the real
+image). Compare with the FaithFusion EIG map and 1-alpha on the same painted pixels (AUROC, 95% bootstrap over images).
+"Better than EIG" only if it is higher by >= 0.03 with non-overlapping intervals for at least 4 of the 5 fixers.
+Reported in any case: AUROC over all road pixels, which favors a score that uses the fixer's own output.
+
+Experiment 3 (our Difix re-implementation trained WITHOUT reference photo): same data, steps (1,801), seed, learning rate
+and selection rule as ours_matched; only --no_ref. Primary: paired per-road difference in spurious vehicles per image at
+~3 m (no-ref minus ref), interval over lane-pair sequences. Reported with it: lane F1, LPIPS.
+Reading: if clearly negative, the reference photo contributes to the fake vehicles; if not, it does not by itself.
+
+Experiment 4 (NVIDIA Fixer fine-tuned on our lane pairs): same training pairs as Difix-FT, 4,000 steps, the pilot's
+trainer (L2 + 0.3 LPIPS on random crops); selected on scene_19 like Difix-FT. Primary: paired lane F1 difference to
+Difix-FT at ~3 m with 95% interval over lane-pair sequences. No direction predicted. This compares two backbones trained
+on the same pairs; the losses and crops are not identical, which is stated.
+
+Experiment 5 (seeds): two more seeds (1, 2) for Difix-FT and for our re-implementation (with reference), same settings.
+Reported: lane F1 at ~3 m for each seed. Question: is the 0.79 vs 0.77 difference larger than the spread between seeds?
+
+Experiment 6 (NVIDIA Harmonizer, non-temporal weights, as released): evaluated like NVIDIA Fixer if it can be set up
+within two hours; otherwise reported as not evaluated.
+
+All results are reported whatever the direction. Only differences reported with an interval are called differences.
+Anything not finished by 2026-12-05 12:00 is left out.

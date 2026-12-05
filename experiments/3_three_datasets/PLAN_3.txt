@@ -1,0 +1,47 @@
+PLAN_3 (written 2026-12-02 before any of these runs started; follows PLAN.txt, PLAN_ADDENDUM.txt, PLAN_2.txt)
+
+Question. Every fine-tuned Difix so far was trained on one dataset only. (A) Can one model trained on all three
+datasets (Para-Lane, the EUVS/MARS US city, MV2 India) replace the three city-specific ones? (B) Does a model trained
+on two datasets work on the third, from which it has seen no photos? (C) Do the PLAN_2 results hold over three runs?
+
+Common recipe (same as PLAN_2 unless stated). Released Difix (nvidia/difix) U-Net, src/fixers/difix_ft/finetune.py
+(lr 1e-5, 512 crops, batch 1, MSE + LPIPS-VGG, cosine schedule, validation every 1,000 steps, best checkpoint kept).
+Para-Lane training pairs: roads 20-24, all four pair types with the usual type weights. US/India training items: the
+evaluation items of the training places, built exactly as in x3_prepare.py. When datasets are mixed, the sampler
+gives each dataset the same total weight (within Para-Lane the usual type weights). Seed 0. Euler H100 GPUs
+(interactive partition) or the sbel RTX 3090; the GPU type is recorded per run.
+
+A. Mixed model, all three datasets (5 trainings, 6,000 steps, so about 2,000 per dataset as in X3).
+   Fold k = 0..4 holds out India place k and, for k < 3, US place k (for k = 3, 4 all US places are in training).
+   India places in order: seq1, seq12, seq13, seq17, seq21. US places in order: MARS_location_24_scene_01,
+   MARS_location_41_scene_02, MARS_location_43_scene_01. Validation: road 19 plus the first remaining US and
+   India training place. Test: each fold's held-out US and India place; Para-Lane eight test roads with fold 0.
+   Rule A ("one model can replace the city-specific ones"), tolerance 0.02 as in X1, all three must hold:
+     US and India, each:   mixed minus local model (ft_local, X3): LPIPS <= +0.02 and fake vehicles <= +0.02.
+     Para-Lane, other-day roads: mixed fold 0 minus five-road Difix (3-run mean): lane F1 >= -0.02 and fake <= +0.02.
+
+B. New dataset (3 trainings, 4,000 steps, about 2,000 per dataset).
+   B_us: Para-Lane + India (all five places) -> test all US places. Validation: road 19 + India seq1.
+   B_in: Para-Lane + US (all three places)   -> test all India places. Validation: road 19 + US place 1.
+   B_pl: US + India (all places)            -> test Para-Lane eight roads. Validation: US place 1 + India seq1
+         (no Para-Lane data at all, not even for validation).
+   Rule B, per dataset (as the X3 rule):
+     US, India: LPIPS minus downloaded Difix upper bound < 0, LPIPS minus raw render upper bound < 0, and fake
+                vehicles minus downloaded Difix lower bound not > 0.
+     Para-Lane (other-day roads, lane F1 replaces LPIPS as the main score): lane F1 minus downloaded Difix lower
+                bound > 0, lane F1 minus raw lower bound > 0, fake minus downloaded Difix lower bound not > 0.
+   Reported next to the local model and the one-dataset Para-Lane model (descriptive).
+
+C. Repeats (seeds 1 and 2), run after A and B are under way, reported if finished by the deadline.
+   C1: X3 local model, all 8 folds (2,000 steps). X3 rule re-checked on the 3-run mean per item; run spread reported.
+   C2: X1 two-road subsets (roads 20+21, roads 23+24; 4,000 steps, val road 19, sbel). X1 "enough" rule re-checked
+       with each subset's 3-run mean.
+
+Estimators (unchanged). US/India: paired item differences, mean over places, 95% bootstrap over items within places
+(2,000 draws, as collect_x.py). Para-Lane: paired per-road differences, 95% bootstrap over lane-pair sequences,
+other-day roads (3, 4, 10, 11, 14) primary, same-day roads (15, 16, 17) reported separately. Same scorers
+(x3_score.py, score_arms.py, lanes_arms.sh on sbel).
+
+Deadline. Runs scored by 2026-12-04 12:00 are reported; anything later is reported as not finished. No rule is
+changed after a result is seen. One run per arm in A and B; the PLAN_2 run spread (about 0.04 lane F1) applies.
+Clarification added before any run: "US place 1" means the first US place in the order above (MARS_location_24_scene_01).

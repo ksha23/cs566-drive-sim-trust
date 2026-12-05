@@ -1,0 +1,106 @@
+
+######## OTHER-DAY roads (primary)
+## X1 subsets: lane F1 / LPIPS / fake vehicles (means over frames)
+   1 road(s) x_r20            lane 0.855 LPIPS 0.278 fake 0.050
+   1 road(s) x_r22            lane 0.860 LPIPS 0.273 fake 0.050
+   1 road(s) x_r24            lane 0.785 LPIPS 0.277 fake 0.060
+   size 1: mean lane 0.833 fake 0.053 | five roads 0.882 / 0.033 | RULE 'enough' (within 0.02 lane and 0.02 fake): False
+   2 road(s) x_r20_21         lane 0.854 LPIPS 0.261 fake 0.021
+   2 road(s) x_r23_24         lane 0.891 LPIPS 0.267 fake 0.060
+   size 2: mean lane 0.873 fake 0.041 | five roads 0.882 / 0.033 | RULE 'enough' (within 0.02 lane and 0.02 fake): True
+   3 road(s) x_r20_21_22      lane 0.879 LPIPS 0.255 fake 0.023
+   3 road(s) x_r22_23_24      lane 0.877 LPIPS 0.261 fake 0.047
+   size 3: mean lane 0.878 fake 0.035 | five roads 0.882 / 0.033 | RULE 'enough' (within 0.02 lane and 0.02 fake): True
+## X2 pair types: minus the five-road mean of three seeds
+   x_nolane_s0  lane 0.882 LPIPS 0.259 fake 0.063 | minus five-road: lane_f1 +0.001 [-0.012,+0.014] better on 4/5 | lpips +0.004 [+0.003,+0.004] better on 0/5 | spurious +0.027 [+0.005,+0.045] better on 1/5
+   x_nolane_s1  lane 0.877 LPIPS 0.257 fake 0.063 | minus five-road: lane_f1 -0.005 [-0.018,+0.010] better on 1/5 | lpips +0.002 [+0.001,+0.003] better on 1/5 | spurious +0.028 [+0.006,+0.051] better on 1/5
+   x_lane_s0    lane 0.870 LPIPS 0.263 fake 0.010 | minus five-road: lane_f1 -0.011 [-0.030,+0.005] better on 1/5 | lpips +0.007 [+0.004,+0.009] better on 0/5 | spurious -0.022 [-0.044,-0.006] better on 4/5
+   five-road seeds minus downloaded: {'nv_fixer': 'lane_f1 +0.071 [+0.037,+0.106] better on 5/5 | lpips -0.189 [-0.194,-0.182] better on 5/5 | spurious -0.091 [-0.151,-0.033] better on 5/5', 'harmonizer': 'lane_f1 +0.075 [+0.041,+0.111] better on 5/5 | lpips -0.179 [-0.185,-0.171] better on 5/5 | spurious -0.123 [-0.177,-0.069] better on 4/5'}
+
+######## SAME-DAY roads
+## X1 subsets: lane F1 / LPIPS / fake vehicles (means over frames)
+   1 road(s) x_r20            lane 0.492 LPIPS 0.401 fake 0.035
+   1 road(s) x_r22            lane 0.425 LPIPS 0.382 fake 0.016
+   1 road(s) x_r24            lane 0.324 LPIPS 0.389 fake 0.030
+   size 1: mean lane 0.414 fake 0.027 | five roads 0.515 / 0.031 | RULE 'enough' (within 0.02 lane and 0.02 fake): False
+   2 road(s) x_r20_21         lane 0.527 LPIPS 0.381 fake 0.037
+   2 road(s) x_r23_24         lane 0.493 LPIPS 0.387 fake 0.037
+   size 2: mean lane 0.510 fake 0.037 | five roads 0.515 / 0.031 | RULE 'enough' (within 0.02 lane and 0.02 fake): True
+   3 road(s) x_r20_21_22      lane 0.531 LPIPS 0.376 fake 0.026
+   3 road(s) x_r22_23_24      lane 0.474 LPIPS 0.379 fake 0.027
+   size 3: mean lane 0.502 fake 0.027 | five roads 0.515 / 0.031 | RULE 'enough' (within 0.02 lane and 0.02 fake): True
+## X2 pair types: minus the five-road mean of three seeds
+   x_nolane_s0  lane 0.477 LPIPS 0.376 fake 0.020 | minus five-road: lane_f1 -0.053 [-0.083,-0.022] better on 0/3 | lpips +0.000 [-0.004,+0.004] better on 2/3 | spurious -0.012 [-0.018,-0.005] better on 3/3
+   x_nolane_s1  lane 0.471 LPIPS 0.372 fake 0.020 | minus five-road: lane_f1 -0.074 [-0.106,-0.040] better on 0/3 | lpips -0.003 [-0.006,+0.001] better on 2/3 | spurious -0.013 [-0.020,-0.007] better on 3/3
+   x_lane_s0    lane 0.472 LPIPS 0.388 fake 0.046 | minus five-road: lane_f1 -0.036 [-0.074,+0.008] better on 0/3 | lpips +0.011 [+0.001,+0.019] better on 0/3 | spurious +0.016 [-0.002,+0.037] better on 1/3
+   five-road seeds minus downloaded: {'nv_fixer': 'lane_f1 +0.208 [+0.154,+0.261] better on 3/3 | lpips -0.115 [-0.127,-0.103] better on 3/3 | spurious -0.003 [-0.030,+0.027] better on 2/3', 'harmonizer': 'lane_f1 +0.216 [+0.152,+0.279] better on 3/3 | lpips -0.140 [-0.153,-0.126] better on 3/3 | spurious +0.024 [+0.004,+0.049] better on 1/3'}
+
+######## ALL 8 roads
+## X1 subsets: lane F1 / LPIPS / fake vehicles (means over frames)
+   1 road(s) x_r20            lane 0.749 LPIPS 0.318 fake 0.045
+   1 road(s) x_r22            lane 0.733 LPIPS 0.308 fake 0.039
+   1 road(s) x_r24            lane 0.650 LPIPS 0.313 fake 0.050
+   size 1: mean lane 0.711 fake 0.045 | five roads 0.774 / 0.032 | RULE 'enough' (within 0.02 lane and 0.02 fake): False
+   2 road(s) x_r20_21         lane 0.758 LPIPS 0.300 fake 0.027
+   2 road(s) x_r23_24         lane 0.775 LPIPS 0.306 fake 0.052
+   size 2: mean lane 0.767 fake 0.039 | five roads 0.774 / 0.032 | RULE 'enough' (within 0.02 lane and 0.02 fake): True
+   3 road(s) x_r20_21_22      lane 0.777 LPIPS 0.294 fake 0.024
+   3 road(s) x_r22_23_24      lane 0.759 LPIPS 0.299 fake 0.041
+   size 3: mean lane 0.768 fake 0.032 | five roads 0.774 / 0.032 | RULE 'enough' (within 0.02 lane and 0.02 fake): True
+## X2 pair types: minus the five-road mean of three seeds
+   x_nolane_s0  lane 0.764 LPIPS 0.297 fake 0.049 | minus five-road: lane_f1 -0.019 [-0.034,-0.005] better on 4/8 | lpips +0.002 [+0.001,+0.004] better on 2/8 | spurious +0.013 [-0.001,+0.025] better on 4/8
+   x_nolane_s1  lane 0.758 LPIPS 0.294 fake 0.049 | minus five-road: lane_f1 -0.031 [-0.045,-0.015] better on 1/8 | lpips -0.000 [-0.002,+0.001] better on 3/8 | spurious +0.012 [-0.002,+0.028] better on 4/8
+   x_lane_s0    lane 0.754 LPIPS 0.303 fake 0.022 | minus five-road: lane_f1 -0.021 [-0.039,-0.002] better on 1/8 | lpips +0.008 [+0.004,+0.012] better on 0/8 | spurious -0.008 [-0.023,+0.006] better on 5/8
+   five-road seeds minus downloaded: {'nv_fixer': 'lane_f1 +0.122 [+0.093,+0.151] better on 8/8 | lpips -0.161 [-0.167,-0.155] better on 8/8 | spurious -0.058 [-0.095,-0.022] better on 7/8', 'harmonizer': 'lane_f1 +0.128 [+0.095,+0.161] better on 8/8 | lpips -0.164 [-0.171,-0.157] better on 8/8 | spurious -0.068 [-0.104,-0.032] better on 5/8'}
+
+X2 RULE 'next-lane photos matter' (both seeds): [False, False]
+
+######## X3 EUVS L3 (US city), leave-one-location-out: 543 test items, held-out places ['MARS_location_24_scene_01', 'MARS_location_41_scene_02', 'MARS_location_43_scene_01']
+   raw                LPIPS 0.522  fake vehicles 0.041  n 543
+   difix              LPIPS 0.484  fake vehicles 0.101  n 543
+   difix_ref          LPIPS 0.421  fake vehicles 0.234  n 543
+   nv_fixer           LPIPS 0.459  fake vehicles 0.166  n 543
+   harmonizer         LPIPS 0.478  fake vehicles 0.247  n 543
+   difix_ft           LPIPS 0.589  fake vehicles 0.055  n 543
+   difix_reimpl_ref   LPIPS 0.511  fake vehicles 0.250  n 543
+   ft_local           LPIPS 0.420  fake vehicles 0.017  n 543
+   ft_local - raw              lpips     -0.102 [-0.110,-0.094] per place {'MARS_location_24_scene_01': -0.086, 'MARS_location_41_scene_02': -0.102, 'MARS_location_43_scene_01': -0.117}
+   ft_local - raw              spurious  -0.022 [-0.043,-0.000] per place {'MARS_location_24_scene_01': -0.016, 'MARS_location_41_scene_02': 0.012, 'MARS_location_43_scene_01': -0.062}
+   ft_local - difix            lpips     -0.065 [-0.074,-0.056] per place {'MARS_location_24_scene_01': -0.059, 'MARS_location_41_scene_02': -0.069, 'MARS_location_43_scene_01': -0.066}
+   ft_local - difix            spurious  -0.081 [-0.200,-0.013] per place {'MARS_location_24_scene_01': -0.016, 'MARS_location_41_scene_02': -0.031, 'MARS_location_43_scene_01': -0.197}
+   ft_local - difix_ref        lpips     -0.002 [-0.010,+0.005] per place {'MARS_location_24_scene_01': 0.012, 'MARS_location_41_scene_02': -0.019, 'MARS_location_43_scene_01': -0.0}
+   ft_local - difix_ref        spurious  -0.226 [-0.346,-0.104] per place {'MARS_location_24_scene_01': -0.261, 'MARS_location_41_scene_02': -0.364, 'MARS_location_43_scene_01': -0.052}
+   ft_local - nv_fixer         lpips     -0.040 [-0.050,-0.029] per place {'MARS_location_24_scene_01': -0.041, 'MARS_location_41_scene_02': -0.036, 'MARS_location_43_scene_01': -0.042}
+   ft_local - nv_fixer         spurious  -0.152 [-0.227,-0.077] per place {'MARS_location_24_scene_01': -0.048, 'MARS_location_41_scene_02': -0.21, 'MARS_location_43_scene_01': -0.197}
+   ft_local - harmonizer       lpips     -0.058 [-0.075,-0.042] per place {'MARS_location_24_scene_01': -0.063, 'MARS_location_41_scene_02': -0.054, 'MARS_location_43_scene_01': -0.058}
+   ft_local - harmonizer       spurious  -0.234 [-0.339,-0.139] per place {'MARS_location_24_scene_01': -0.138, 'MARS_location_41_scene_02': -0.309, 'MARS_location_43_scene_01': -0.254}
+   ft_local - difix_ft         lpips     -0.171 [-0.181,-0.160] per place {'MARS_location_24_scene_01': -0.147, 'MARS_location_41_scene_02': -0.192, 'MARS_location_43_scene_01': -0.172}
+   ft_local - difix_ft         spurious  -0.036 [-0.096,+0.001] per place {'MARS_location_24_scene_01': -0.011, 'MARS_location_41_scene_02': 0.012, 'MARS_location_43_scene_01': -0.109}
+   ft_local - difix_reimpl_ref lpips     -0.093 [-0.104,-0.083] per place {'MARS_location_24_scene_01': -0.083, 'MARS_location_41_scene_02': -0.111, 'MARS_location_43_scene_01': -0.084}
+   ft_local - difix_reimpl_ref spurious  -0.240 [-0.310,-0.182] per place {'MARS_location_24_scene_01': -0.144, 'MARS_location_41_scene_02': -0.37, 'MARS_location_43_scene_01': -0.207}
+   RULE 'works elsewhere': True (LPIPS better than Difix and raw; fakes not clearly more than Difix)
+
+######## X3 MV2 (India), leave-one-sequence-out, cross-vehicle pairs: 500 test items, held-out places ['seq1', 'seq12', 'seq13', 'seq17', 'seq21']
+   raw                LPIPS 0.546  fake vehicles 0.094  n 500
+   difix              LPIPS 0.435  fake vehicles 0.152  n 500
+   difix_ref          LPIPS 0.416  fake vehicles 0.262  n 500
+   nv_fixer           LPIPS 0.472  fake vehicles 0.308  n 500
+   harmonizer         LPIPS 0.470  fake vehicles 0.334  n 500
+   difix_ft           LPIPS 0.468  fake vehicles 0.028  n 500
+   difix_reimpl_ref   LPIPS 0.452  fake vehicles 0.236  n 500
+   ft_local           LPIPS 0.347  fake vehicles 0.062  n 500
+   ft_local - raw              lpips     -0.199 [-0.218,-0.181] per place {'seq1': -0.198, 'seq12': -0.236, 'seq13': -0.228, 'seq17': -0.166, 'seq21': -0.166}
+   ft_local - raw              spurious  -0.032 [-0.044,-0.020] per place {'seq1': -0.02, 'seq12': -0.09, 'seq13': -0.01, 'seq17': -0.04, 'seq21': 0.0}
+   ft_local - difix            lpips     -0.088 [-0.095,-0.082] per place {'seq1': -0.087, 'seq12': -0.14, 'seq13': -0.125, 'seq17': -0.036, 'seq21': -0.053}
+   ft_local - difix            spurious  -0.090 [-0.130,-0.050] per place {'seq1': -0.21, 'seq12': -0.09, 'seq13': -0.08, 'seq17': -0.07, 'seq21': 0.0}
+   ft_local - difix_ref        lpips     -0.069 [-0.074,-0.064] per place {'seq1': -0.082, 'seq12': -0.121, 'seq13': -0.1, 'seq17': -0.033, 'seq21': -0.009}
+   ft_local - difix_ref        spurious  -0.200 [-0.272,-0.128] per place {'seq1': -0.49, 'seq12': -0.07, 'seq13': -0.09, 'seq17': -0.27, 'seq21': -0.08}
+   ft_local - nv_fixer         lpips     -0.125 [-0.140,-0.110] per place {'seq1': -0.128, 'seq12': -0.153, 'seq13': -0.145, 'seq17': -0.103, 'seq21': -0.096}
+   ft_local - nv_fixer         spurious  -0.246 [-0.274,-0.218] per place {'seq1': -0.68, 'seq12': -0.13, 'seq13': -0.29, 'seq17': -0.11, 'seq21': -0.02}
+   ft_local - harmonizer       lpips     -0.123 [-0.137,-0.110] per place {'seq1': -0.126, 'seq12': -0.158, 'seq13': -0.145, 'seq17': -0.095, 'seq21': -0.093}
+   ft_local - harmonizer       spurious  -0.272 [-0.360,-0.180] per place {'seq1': -0.73, 'seq12': -0.13, 'seq13': -0.34, 'seq17': -0.12, 'seq21': -0.04}
+   ft_local - difix_ft         lpips     -0.121 [-0.127,-0.115] per place {'seq1': -0.134, 'seq12': -0.165, 'seq13': -0.149, 'seq17': -0.066, 'seq21': -0.092}
+   ft_local - difix_ft         spurious  +0.034 [+0.014,+0.052] per place {'seq1': -0.02, 'seq12': 0.07, 'seq13': 0.03, 'seq17': 0.06, 'seq21': 0.03}
+   ft_local - difix_reimpl_ref lpips     -0.105 [-0.117,-0.094] per place {'seq1': -0.119, 'seq12': -0.147, 'seq13': -0.137, 'seq17': -0.065, 'seq21': -0.057}
+   ft_local - difix_reimpl_ref spurious  -0.174 [-0.218,-0.134] per place {'seq1': -0.43, 'seq12': -0.08, 'seq13': -0.19, 'seq17': -0.17, 'seq21': 0.0}
+   RULE 'works elsewhere': True (LPIPS better than Difix and raw; fakes not clearly more than Difix)
