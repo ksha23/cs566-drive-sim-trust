@@ -1,7 +1,7 @@
 # How far off the recorded path can a Gaussian-splat driving simulator be trusted?
 
 CS 566 (Computer Vision, UW–Madison, Fall 2026) course project of Kyle Sha and Allen Xia.
-Project page: <https://ksha23.github.io/cs566-drive-sim/>.
+Project page: <https://ksha23.github.io/cs566-drive-sim-trust/>.
 
 A driving simulator can be built from one recorded drive: the road is reconstructed as a 3D Gaussian splat, and the
 simulator renders what the car's cameras would see if it drove differently. Away from the recorded path these pictures
@@ -26,6 +26,7 @@ that city, it still adds fewer fake vehicles than the downloaded fixers but does
 | [`docs/`](docs/) | [`REPRODUCE.md`](docs/REPRODUCE.md) (setup, data, every stage with its runtime, command-line tools), implementation notes, data licenses |
 | [`envs/`](envs/), [`configs/`](configs/) | Environment specifications; index of the Para-Lane scenes |
 | [`examples/`](examples/) | One Para-Lane frame, used by the quick check |
+| [`website/`](website/) | The project page (`index.html` with its figures and videos); `website/docs/` holds the presentation (PPTX), the proposal and the mid-term report |
 
 ## Quick check (no GPU, no datasets; a few minutes)
 
