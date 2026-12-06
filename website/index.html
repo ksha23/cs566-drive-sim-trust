@@ -231,18 +231,18 @@ dl.terms dt{font-weight:600;padding-right:12px}
     </figure>
 
     <div class="tablewrap"><table>
-      <thead><tr><th>Method</th><th>What it is</th><th>Lane score, one lane over</th><th>Lane score, two lanes over</th><th>Spurious vehicles per picture, one lane over</th></tr></thead>
+      <thead><tr><th>Method</th><th>What it is</th><th>Lane score, one lane over</th><th>Lane score, two lanes over</th><th>Spurious vehicles per picture, one lane over</th><th>Sharpness, one lane over</th></tr></thead>
       <tbody>
-        <tr><td>Raw render (no repair)</td><td>The baseline</td><td>0.18</td><td>0.01</td><td>0.064</td></tr>
-        <tr><td>Released Difix</td><td>NVIDIA's model, as downloaded</td><td>0.57</td><td>0.21</td><td>0.093</td></tr>
-        <tr><td>Released Difix-ref</td><td>The same, but shown a real reference photo</td><td>0.64</td><td>0.34</td><td>0.203</td></tr>
-        <tr><td>NVIDIA Fixer</td><td>Newer NVIDIA model, trained on driving data</td><td>0.69</td><td>0.41</td><td>0.099</td></tr>
-        <tr><td>NVIDIA Harmonizer</td><td>NVIDIA's newest model (June 2026), non-temporal weights, through a substitute for one operation</td><td>0.69</td><td>not run</td><td>0.114</td></tr>
-        <tr><td>Difix-FT</td><td>Released Difix, trained further on our lane pairs</td><td>0.79</td><td>0.52</td><td>0.030</td></tr>
-        <tr><td>Our Difix re-implementation</td><td>Rebuilt and trained by this project; shown a reference photo</td><td>0.77</td><td>0.53</td><td>0.148</td></tr>
-        <tr><td>Small U-Net</td><td>A small network trained from scratch</td><td>0.25</td><td>0.01</td><td>0.042</td></tr>
-        <tr><td>Progressive update</td><td>Repairs the 3D scene instead of each picture</td><td>0.46</td><td>0.09</td><td>0.011</td></tr>
-        <tr><td>Road-surface prior</td><td>Flattens the 3D road using LiDAR; no image generation</td><td>0.34</td><td>0.05</td><td>0.061</td></tr>
+        <tr><td>Raw render (no repair)</td><td>The baseline</td><td>0.18</td><td>0.01</td><td>0.064</td><td>0.19</td></tr>
+        <tr><td>Released Difix</td><td>NVIDIA's model, as downloaded</td><td>0.57</td><td>0.21</td><td>0.093</td><td>0.75</td></tr>
+        <tr><td>Released Difix-ref</td><td>The same, but shown a real reference photo</td><td>0.64</td><td>0.34</td><td>0.203</td><td>0.73</td></tr>
+        <tr><td>NVIDIA Fixer</td><td>Newer NVIDIA model, trained on driving data</td><td>0.69</td><td>0.41</td><td>0.099</td><td>0.19</td></tr>
+        <tr><td>NVIDIA Harmonizer</td><td>NVIDIA's newest model (June 2026), non-temporal weights, through a substitute for one operation</td><td>0.69</td><td>not run</td><td>0.114</td><td>not measured</td></tr>
+        <tr><td>Difix-FT</td><td>Released Difix, trained further on our lane pairs</td><td>0.79</td><td>0.52</td><td>0.030</td><td>0.98</td></tr>
+        <tr><td>Our Difix re-implementation</td><td>Rebuilt and trained by this project; shown a reference photo</td><td>0.77</td><td>0.53</td><td>0.148</td><td>1.00</td></tr>
+        <tr><td>Small U-Net</td><td>A small network trained from scratch</td><td>0.25</td><td>0.01</td><td>0.042</td><td>1.11</td></tr>
+        <tr><td>Progressive update</td><td>Repairs the 3D scene instead of each picture</td><td>0.46</td><td>0.09</td><td>0.011</td><td>0.11</td></tr>
+        <tr><td>Road-surface prior</td><td>Flattens the 3D road using LiDAR; no image generation</td><td>0.34</td><td>0.05</td><td>0.061</td><td>0.23</td></tr>
       </tbody>
     </table></div>
 
@@ -251,19 +251,21 @@ dl.terms dt{font-weight:600;padding-right:12px}
     <div class="tablewrap"><table>
       <thead><tr><th>Method</th><th>Lane F1, ~3 m</th><th>Lane F1, ~6 m</th><th>LPIPS, ~3 m</th><th>Spurious vehicles / image, ~3 m</th></tr></thead>
       <tbody>
-        <tr><td>Raw render</td><td>0.18 [0.13, 0.24]</td><td>0.01 [0.00, 0.03]</td><td>0.49</td><td>0.064</td></tr>
-        <tr><td>Released Difix</td><td>0.57 [0.47, 0.67]</td><td>0.21 [0.13, 0.29]</td><td>0.39</td><td>0.093</td></tr>
-        <tr><td>Released Difix-ref (with a reference view)</td><td>0.64 [0.54, 0.74]</td><td>0.34 [0.21, 0.45]</td><td>0.30</td><td>0.203</td></tr>
-        <tr><td>NVIDIA Fixer</td><td>0.69 [0.59, 0.77]</td><td>0.41 [0.26, 0.54]</td><td>0.45</td><td>0.099</td></tr>
-        <tr><td>Difix-FT (released weights fine-tuned on our pairs)</td><td>0.79 [0.70, 0.87]</td><td>0.52 [0.35, 0.67]</td><td>0.29</td><td>0.030</td></tr>
-        <tr><td>Our Difix re-implementation</td><td>0.77 [0.68, 0.85]</td><td>0.53 [0.38, 0.66]</td><td>0.28</td><td>0.148</td></tr>
-        <tr><td>Small U-Net (from scratch)</td><td>0.25 [0.18, 0.31]</td><td>0.01 [0.00, 0.03]</td><td>0.42</td><td>0.042</td></tr>
-        <tr><td>Progressive 3D update</td><td>0.46 [0.36, 0.55]</td><td>0.09 [0.05, 0.15]</td><td>0.49</td><td>0.011</td></tr>
-        <tr><td>Road-surface prior</td><td>0.34 [0.27, 0.41]</td><td>0.05 [0.02, 0.08]</td><td>0.47</td><td>0.061</td></tr>
+        <tr><td>Raw render</td><td>0.18 [0.13, 0.24]</td><td>0.01 [0.00, 0.03]</td><td>0.49</td><td>0.064</td><td>0.19 [0.17, 0.21]</td></tr>
+        <tr><td>Released Difix</td><td>0.57 [0.47, 0.67]</td><td>0.21 [0.13, 0.29]</td><td>0.39</td><td>0.093</td><td>0.75 [0.68, 0.82]</td></tr>
+        <tr><td>Released Difix-ref (with a reference view)</td><td>0.64 [0.54, 0.74]</td><td>0.34 [0.21, 0.45]</td><td>0.30</td><td>0.203</td><td>0.73 [0.67, 0.80]</td></tr>
+        <tr><td>NVIDIA Fixer</td><td>0.69 [0.59, 0.77]</td><td>0.41 [0.26, 0.54]</td><td>0.45</td><td>0.099</td><td>0.19 [0.17, 0.21]</td></tr>
+        <tr><td>Difix-FT (released weights fine-tuned on our pairs)</td><td>0.79 [0.70, 0.87]</td><td>0.52 [0.35, 0.67]</td><td>0.29</td><td>0.030</td><td>0.98 [0.88, 1.08]</td></tr>
+        <tr><td>Our Difix re-implementation</td><td>0.77 [0.68, 0.85]</td><td>0.53 [0.38, 0.66]</td><td>0.28</td><td>0.148</td><td>1.00 [0.92, 1.07]</td></tr>
+        <tr><td>Small U-Net (from scratch)</td><td>0.25 [0.18, 0.31]</td><td>0.01 [0.00, 0.03]</td><td>0.42</td><td>0.042</td><td>1.11 [1.00, 1.23]</td></tr>
+        <tr><td>Progressive 3D update</td><td>0.46 [0.36, 0.55]</td><td>0.09 [0.05, 0.15]</td><td>0.49</td><td>0.011</td><td>0.11 [0.10, 0.12]</td></tr>
+        <tr><td>Road-surface prior</td><td>0.34 [0.27, 0.41]</td><td>0.05 [0.02, 0.08]</td><td>0.47</td><td>0.061</td><td>0.23 [0.21, 0.26]</td></tr>
       </tbody>
     </table></div>
     <p>On the path every method agrees with the real image (lane F1 0.96–0.98). The two fixers that use a recorded reference view add spurious vehicles on all eight roads relative to the raw render (means of the per-road changes, intervals over the eight roads): the released Difix-ref +0.125 per image [+0.069, +0.185] and our re-implementation +0.089 [+0.063, +0.115]; Difix-FT, which has no reference view, does not on average. The progressive update raises lane F1 by +0.33 [+0.18, +0.49] at about 3 m (same summary over roads) and produces the fewest spurious vehicles, but helps little at 6 m.</p>
     </details>
+
+    <p>The last column measures sharpness: how much fine detail the road shows (edge strength), divided by the same in the real photo, so 1 means as sharp as the photo. NVIDIA Fixer restores many lane lines but leaves the road as blurry as the raw render (0.19 against 0.19). The released Difix models restore about three quarters of the detail (0.75 and 0.73), and Difix-FT and our re-implementation match the photo (0.98 and 1.00). The progressive 3D update leaves the road blurrier than the raw render (0.11); this may be why it adds the fewest vehicles, which was not tested. Sharpness counts detail, not correct detail: the small U-Net is sharper than the photo (1.11) while its lane score is low.</p>
 
     <h3>Looking right is not the same as being right</h3>
     <figure>
@@ -537,6 +539,7 @@ dl.terms dt{font-weight:600;padding-right:12px}
       <dt>PSNR</dt><dd>Pixel-by-pixel similarity in decibels. Higher is better.</dd>
       <dt>Pseudo-view</dt><dd>A repaired render used as if it were a real photo.</dd>
       <dt>Reference view</dt><dd>A real photo shown to a fixer so that it can copy details.</dd>
+      <dt>Sharpness</dt><dd>How much fine detail the road shows (edge strength), divided by the same in the real photo. 1 is as sharp as the photo; it does not check that the detail is correct.</dd>
       <dt>SD-Turbo</dt><dd>The one-step image generator that Difix starts from.</dd>
       <dt>Seed</dt><dd>The random starting point of a training run. Three seeds give three separately trained copies.</dd>
       <dt>U-Net</dt><dd>A common shape of image network.</dd>
