@@ -26,7 +26,7 @@ that city, it still adds fewer fake vehicles than the downloaded fixers but does
 | [`docs/`](docs/) | [`REPRODUCE.md`](docs/REPRODUCE.md) (setup, data, every stage with its runtime, command-line tools), implementation notes, data licenses |
 | [`envs/`](envs/), [`configs/`](configs/) | Environment specifications; index of the Para-Lane scenes |
 | [`examples/`](examples/) | One Para-Lane frame, used by the quick check |
-| [`website/`](website/) | The project page (`index.html` with its figures and videos); `website/docs/` holds the presentation (PPTX), the proposal and the mid-term report |
+| [`website/`](website/) | The project page (`index.html` with its figures and videos); `website/docs/` holds the presentation (PPTX) |
 
 ## Quick check (no GPU, no datasets; a few minutes)
 

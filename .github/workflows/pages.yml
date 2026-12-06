@@ -1,7 +1,12 @@
-# Publishes website/ as the GitHub Pages site. Run by hand (Actions tab, "Run workflow")
-# after Pages is enabled with the source "GitHub Actions".
+# Publishes website/ as the GitHub Pages site on every push to main that changes it,
+# or by hand (Actions tab, "Run workflow"). Needs Pages enabled with the source "GitHub Actions".
 name: Deploy the project page
 on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 permissions:
   contents: read
