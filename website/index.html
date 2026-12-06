@@ -277,7 +277,7 @@ dl.terms dt{font-weight:600;padding-right:12px}
 
     <p>The lanes were recorded at different times, so traffic differs between them. The raw render already shows 0.064 spurious vehicles per picture, and the fixers are compared with it.</p>
     <p>Our re-implementation has the best visual score of all nine methods and still adds vehicles on every road. So does the released Difix-ref, the only other fixer that is shown a reference photo. Difix-FT, which is not, does not add vehicles on average. The next section tests whether they copy them from that photo. Repairing the 3D scene gives the fewest spurious vehicles one lane over (0.011), but also the largest share of pictures with a large drop in paint precision (1.9%, against 1.1% for our re-implementation and almost none for Difix-FT). The paint detector is noisy on four roads, so these shares are approximate.</p>
-    <h3>Why do fixers add vehicles? They copy them from the reference photo</h3>
+    <h3>Fixers with a reference photo copy its vehicles</h3>
     <p>Two of the fixers, the released Difix-ref and our re-implementation, look at a real photo taken near the same place. One explanation of their extra vehicles is that they copy them from that photo. To test it, the vehicles in the reference photo were painted over and the fixer was run again. As a control, random patches of the same size were painted over. The rule for calling it supported was written down before the run.</p>
     <figure>
       <img src="assets/figures/reference_example.jpg" alt="A real scene, the reference photo with a white car, and the repaired picture with and without the car">
@@ -291,6 +291,7 @@ dl.terms dt{font-weight:600;padding-right:12px}
 
     <p>For the released Difix-ref, the added vehicles drop from 0.20 to 0.07 per picture (65% fewer), and for our re-implementation from 0.15 to 0.07 (56% fewer). The unrepaired render has 0.06. The lane score changes by -0.002 and +0.001, and the visual difference by +0.0008 and +0.0001. Random patches change the count by +0.007 and +0.000.</p>
     <p>This is a partial fix, not a finished one: it needs the vehicles in the reference to be found, and a simple paint-over leaves a smudge that the fixer also copies.</p>
+    <p>The fixers without a reference photo, the released Difix, NVIDIA Fixer and Harmonizer, also add vehicles, though fewer than Difix-ref; why they do was not tested. Training on local photos, described below, removes most of them.</p>
     <details><summary>Details: the numbers and the rule</summary>
     <p>Changes are means over roads of per-road differences, with 95% bootstrap intervals over lane-pair sequences. Released Difix-ref, hidden minus normal: -0.117 [-0.154, -0.080]; control minus normal: +0.007 [-0.002, +0.016]; hidden minus control: -0.123 [-0.162, -0.086]. Our re-implementation: -0.082 [-0.112, -0.054]; +0.000 [-0.007, +0.007]; -0.082 [-0.114, -0.053]. The copying explanation was to be called supported only if both the change and the difference to the control were below zero with intervals that exclude zero; both hold for both fixers. The drop appears on 6 of 8 roads (Difix-ref) and 7 of 8 (ours). The normal-reference run was repeated on 709 of the frames (0.219 and 0.216 per picture for Difix-ref, 0.127 and 0.121 for ours), so the drop does not come from random sampling.</p>
     </details>
