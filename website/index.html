@@ -85,6 +85,8 @@ tr.hl td{background:color-mix(in srgb,var(--yel) 14%,transparent)}
 .vid video{width:100%;height:auto;background:#000}
 .vid h4{font:600 15px/1.35 "Public Sans",sans-serif;margin:8px 0 2px}
 .vid p{font-size:14px;color:var(--soft);margin:0}
+.talk{max-width:960px;margin-bottom:12px}
+.talk video{width:100%;height:auto;background:#000}
 .probs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px 36px}
 .probs div{border-top:3px solid var(--ink);padding-top:10px}
 .probs h3{margin:0 0 4px;font-size:18px}
@@ -116,7 +118,8 @@ footer p{max-width:none}
   <p class="meta">Kyle Sha and Allen Xia · CS 566 Computer Vision, University of Wisconsin–Madison, Fall 2026</p>
   <p class="lede">We rebuild real roads from one lane of driving, render them where the other lanes were actually driven, and compare each render with the real photo taken there. Downloaded AI fixers restore much of the picture but add vehicles that are not there. Fine-tuning Difix on several hundred local photos raises the lane score and removes most fake vehicles.</p>
   <div class="links">
-   <a class="primary" href="docs/cs566_drive_sim_talk.pptx">Presentation (PPTX)</a>
+   <a class="primary" href="#talk">Talk video (4:55)</a>
+   <a href="docs/cs566_drive_sim_talk.pptx">Slides (PPTX)</a>
    <a href="https://github.com/ksha23/cs566-drive-sim-trust">Code on GitHub</a>
   </div>
   <div class="top">
@@ -141,10 +144,19 @@ footer p{max-width:none}
 </header>
 
 <nav class="toc" aria-label="Sections"><div class="wrap">
- <a href="#motivation">Motivation</a><a href="#approach">Approach</a><a href="#implementation">Implementation</a><a href="#results">Results</a><a href="#findings">Findings</a><a href="#videos">Videos</a><a href="#problems">Problems</a><a href="#discussion">Discussion</a><a href="#code">Code</a><a href="#glossary">Glossary</a><a href="#references">References</a>
+ <a href="#talk">Talk</a><a href="#motivation">Motivation</a><a href="#approach">Approach</a><a href="#implementation">Implementation</a><a href="#results">Results</a><a href="#findings">Findings</a><a href="#videos">Videos</a><a href="#problems">Problems</a><a href="#discussion">Discussion</a><a href="#code">Code</a><a href="#glossary">Glossary</a><a href="#references">References</a>
 </div></nav>
 
 <main>
+<section class="band alt" id="talk"><div class="wrap">
+ <h2>Talk</h2>
+ <div class="talk"><video controls playsinline preload="none" poster="docs/cs566_drive_sim_talk_poster.jpg" aria-label="Five-minute talk on how far off the recorded path a Gaussian-splat driving simulator can be trusted">
+  <source src="docs/cs566_drive_sim_talk_video.mp4" type="video/mp4">
+  <track kind="captions" src="docs/cs566_drive_sim_talk_video.vtt" srclang="en" label="English">
+ </video></div>
+ <p>The five-minute talk: Allen Xia presents slides 1 to 5 and Kyle Sha slides 6 to 10. <a href="docs/cs566_drive_sim_talk_video.mp4">Video (MP4, 42 MB)</a> · <a href="docs/cs566_drive_sim_talk.pptx">Slides (PPTX)</a>. The captions were made by speech recognition.</p>
+</div></section>
+
 <section class="band" id="motivation"><div class="wrap cols">
  <div>
   <h2>A simulator is only useful where it shows the truth</h2>

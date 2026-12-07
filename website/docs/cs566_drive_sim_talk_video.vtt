@@ -1,0 +1,437 @@
+WEBVTT
+
+1
+00:00:00.550 --> 00:00:03.400
+Hi, we are Allen and Kyle, and we're going to be presenting
+
+2
+00:00:03.410 --> 00:00:06.780
+how far off the recorded path can a Gaussian splat driving simulator
+
+3
+00:00:06.790 --> 00:00:07.460
+be trusted.
+
+4
+00:00:08.617 --> 00:00:12.207
+So, for some background, we turn the camera images from a recorded
+
+5
+00:00:12.217 --> 00:00:13.927
+drive into a Gaussian splat.
+
+6
+00:00:14.217 --> 00:00:17.067
+Think of it as over a million soft-colored blobs fitted to
+
+7
+00:00:17.077 --> 00:00:18.087
+reproduce the photos.
+
+8
+00:00:18.697 --> 00:00:21.307
+In the video, the blue line is the path the car actually
+
+9
+00:00:21.317 --> 00:00:23.787
+drove and the orange line is the next lane over.
+
+10
+00:00:24.217 --> 00:00:27.387
+Along the blue path, the picture looks almost like a real photo,
+
+11
+00:00:27.577 --> 00:00:30.367
+but move one lane over about three meters and it breaks.
+
+12
+00:00:30.737 --> 00:00:33.147
+This is seen clearly in the two pictures to the right.
+
+13
+00:00:33.377 --> 00:00:36.267
+And the solution to all of this are AI image models called
+
+14
+00:00:36.277 --> 00:00:36.887
+fixers.
+
+15
+00:00:37.197 --> 00:00:40.007
+They take the broken picture and repaint it so it looks real
+
+16
+00:00:40.017 --> 00:00:41.827
+again, and they do look much better.
+
+17
+00:00:42.297 --> 00:00:44.987
+But for a driving simulator, looking real isn't enough.
+
+18
+00:00:45.437 --> 00:00:46.887
+The picture has to be correct.
+
+19
+00:00:47.377 --> 00:00:49.827
+Lane lines in the right place and no cars that aren't really
+
+20
+00:00:49.837 --> 00:00:50.247
+there.
+
+21
+00:00:50.477 --> 00:00:51.527
+So that's what we tested.
+
+22
+00:00:52.426 --> 00:00:54.556
+To check correctness, we need the truth.
+
+23
+00:00:55.026 --> 00:00:58.156
+The Para-Lane dataset filmed the same roads from three side-by-side
+
+24
+00:00:58.166 --> 00:00:58.576
+lanes.
+
+25
+00:00:58.946 --> 00:01:01.396
+We build the scene from one lane and compare it with real
+
+26
+00:01:01.406 --> 00:01:02.796
+photos from the other two.
+
+27
+00:01:03.126 --> 00:01:07.356
+We use three scores, first LPIPS, the usual score in papers.
+
+28
+00:01:07.666 --> 00:01:11.036
+It uses a neural network to judge how different two pictures look.
+
+29
+00:01:11.246 --> 00:01:12.096
+Lower is closer.
+
+30
+00:01:12.506 --> 00:01:13.776
+Second, our lane score.
+
+31
+00:01:14.066 --> 00:01:16.756
+We run a lane line detector on both our picture and the
+
+32
+00:01:16.766 --> 00:01:19.976
+real photo to check whether it finds the same lane lines.
+
+33
+00:01:20.186 --> 00:01:21.496
+One means every lane matches.
+
+34
+00:01:21.506 --> 00:01:23.496
+Third, fake vehicles.
+
+35
+00:01:23.966 --> 00:01:26.796
+We run a vehicle detector and count vehicles in our picture that
+
+36
+00:01:26.806 --> 00:01:29.276
+don't overlap anything movable in the real photo.
+
+37
+00:01:29.626 --> 00:01:31.776
+In other words, cars the fixer made up.
+
+38
+00:01:32.086 --> 00:01:34.916
+We test our four fixers NVIDIA released,
+
+39
+00:01:35.026 --> 00:01:38.956
+plus our own small-scale re-implementation of one Difix.
+
+40
+00:01:39.346 --> 00:01:42.316
+Our main results are on five test roads filmed on a different
+
+41
+00:01:42.326 --> 00:01:43.556
+day from the training data.
+
+42
+00:01:44.388 --> 00:01:47.378
+Here's what the four downloaded fixers do one lane over.
+
+43
+00:01:47.808 --> 00:01:49.018
+The gray bar is no repair.
+
+44
+00:01:49.368 --> 00:01:52.378
+On the left, all four bring the picture closer to the photo.
+
+45
+00:01:52.648 --> 00:01:56.018
+In the middle, the lane score jumps from 0.23 to as
+
+46
+00:01:56.028 --> 00:01:57.158
+high as 0.81.
+
+47
+00:01:57.668 --> 00:01:59.158
+But on the right, with no repair,
+
+48
+00:01:59.208 --> 00:02:02.158
+the detector finds 0.08 fake vehicles per picture.
+
+49
+00:02:02.508 --> 00:02:03.978
+Every fixer adds vehicles.
+
+50
+00:02:04.348 --> 00:02:08.338
+From 0.08 per picture up to 0.21 for Difix-ref.
+
+51
+00:02:09.182 --> 00:02:11.352
+This clip is one road, one lane over,
+
+52
+00:02:11.522 --> 00:02:14.692
+the real photo, the raw render, and then the four fixers.
+
+53
+00:02:15.142 --> 00:02:18.892
+The colored lines compare each picture's lane paint with the real photo.
+
+54
+00:02:19.442 --> 00:02:23.312
+Orange is paint that was invented, blue is paint that was erased,
+
+55
+00:02:23.682 --> 00:02:26.332
+and the raw render has lots of both and the fixers clean
+
+56
+00:02:26.342 --> 00:02:26.832
+it up.
+
+57
+00:02:27.202 --> 00:02:28.472
+Now watch the red boxes.
+
+58
+00:02:28.822 --> 00:02:32.592
+Bottom left, our Difix re-implementation draws the truck by the roadside
+
+59
+00:02:32.602 --> 00:02:34.292
+where the real photo has nothing.
+
+60
+00:02:34.662 --> 00:02:35.732
+That's a fake vehicle.
+
+61
+00:02:36.222 --> 00:02:38.292
+Fake vehicles like this are easy to see.
+
+62
+00:02:38.542 --> 00:02:40.752
+Where they come from, though, is less obvious,
+
+63
+00:02:41.062 --> 00:02:42.532
+and Kyle's going to show you that.
+
+64
+00:02:43.550 --> 00:02:46.460
+So, we spent some time figuring out where these fake vehicles come
+
+65
+00:02:46.470 --> 00:02:46.960
+from.
+
+66
+00:02:47.150 --> 00:02:49.980
+Some fixers, like Difix-ref and our re-implementation,
+
+67
+00:02:50.210 --> 00:02:52.440
+also get a reference photo from the recorded path.
+
+68
+00:02:52.830 --> 00:02:55.940
+On the left, Difix-ref copies a white car from that photo,
+
+69
+00:02:56.130 --> 00:02:58.420
+a car that isn't in the real photo of this lane.
+
+70
+00:02:58.710 --> 00:03:01.200
+So as a test, we hid the vehicles in our reference photos,
+
+71
+00:03:01.370 --> 00:03:05.000
+and for Difix-ref, fake vehicles drop from 0.2 to 0.07
+
+72
+00:03:05.010 --> 00:03:05.760
+per picture.
+
+73
+00:03:06.150 --> 00:03:09.260
+Hiding random patches instead as a control changed almost nothing.
+
+74
+00:03:09.470 --> 00:03:12.140
+But fixers without a reference photo still add vehicles,
+
+75
+00:03:12.190 --> 00:03:16.740
+so we asked: did the LPIPS metric notice these fake vehicles?
+
+76
+00:03:18.017 --> 00:03:19.227
+And the answer was no.
+
+77
+00:03:19.697 --> 00:03:21.487
+LPIPS missed fake vehicles.
+
+78
+00:03:21.637 --> 00:03:23.407
+Each dot on the slide is one model.
+
+79
+00:03:23.777 --> 00:03:26.787
+Blue ones are downloaded and the orange ones are ones we trained.
+
+80
+00:03:27.197 --> 00:03:30.267
+On the left, models whose pictures look closer to the photo also
+
+81
+00:03:30.277 --> 00:03:31.387
+get better lane scores.
+
+82
+00:03:31.717 --> 00:03:35.007
+But on the right, looking closer doesn't mean fewer fake vehicles.
+
+83
+00:03:35.317 --> 00:03:36.887
+So fake vehicles need their own count.
+
+84
+00:03:38.317 --> 00:03:42.547
+To cut down on fake vehicles, we fine-tuned NVIDIA's downloaded Difix,
+
+85
+00:03:42.777 --> 00:03:45.487
+not our re-implementation, for about 37 minutes.
+
+86
+00:03:45.817 --> 00:03:49.207
+That means training a little more on simulator pictures paired with real
+
+87
+00:03:49.217 --> 00:03:51.427
+photos of other roads in the same city.
+
+88
+00:03:51.777 --> 00:03:55.427
+With five such roads, its lane score is 0.88 against 0.81
+
+89
+00:03:55.437 --> 00:03:59.167
+for the best downloaded fixers, and fake vehicles fall to 0.03
+
+90
+00:03:59.177 --> 00:04:00.887
+against 0.13 or more.
+
+91
+00:04:00.917 --> 00:04:04.287
+Two roads, about 700 photos, did about the same.
+
+92
+00:04:05.783 --> 00:04:09.473
+We repeated this in a US city and in India on streets
+
+93
+00:04:09.483 --> 00:04:10.413
+left out of training.
+
+94
+00:04:10.883 --> 00:04:13.573
+There we scored LPIPS and fake vehicles.
+
+95
+00:04:14.083 --> 00:04:17.013
+The dark orange bars at the bottom are Difix fine-tuned with
+
+96
+00:04:17.023 --> 00:04:18.153
+local photos.
+
+97
+00:04:18.343 --> 00:04:21.493
+It looks at least as close to the photo as any downloaded
+
+98
+00:04:21.503 --> 00:04:23.293
+fixer with fewer fake vehicles.
+
+99
+00:04:25.543 --> 00:04:28.773
+So, how far off the recorded path can we trust these pictures?
+
+100
+00:04:29.203 --> 00:04:31.833
+It turns out about one lane, and only a fixer,
+
+101
+00:04:31.843 --> 00:04:33.993
+fine-tuned, on photos from the city where it will be actually
+
+102
+00:04:34.003 --> 00:04:34.453
+used.
+
+103
+00:04:34.763 --> 00:04:37.953
+The downloaded fixers look right there, but they add vehicles,
+
+104
+00:04:38.223 --> 00:04:40.933
+and LPIPS, the metric that most papers use,
+
+105
+00:04:40.943 --> 00:04:41.573
+misses them.
+
+106
+00:04:41.603 --> 00:04:44.893
+Two lanes over, even the best lane score is only 0.53
+
+107
+00:04:44.903 --> 00:04:47.013
+against 0.98 on the recorded path,
+
+108
+00:04:47.043 --> 00:04:50.033
+so these Gaussian splat driving simulators can look right and still be
+
+109
+00:04:50.043 --> 00:04:52.453
+wrong, and they need to be checked before we rely on them.
