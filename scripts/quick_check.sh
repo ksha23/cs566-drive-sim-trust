@@ -3,7 +3,7 @@
 #   1. regenerate the final tables, robustness checks and headline numbers (key_numbers.json) in results/final/ from the
 #      per-image result files that ship in results/, and compare every CSV, tables.md and key_numbers.json with the shipped copy (numbers to a relative 1e-9; CSV float
 #      formatting differs between pandas versions; the PNG figures are not compared)
-#   2. score the bundled example frame (examples/scene_17_frame, Figure 2 of the report) with the metrics of the results
+#   2. score the bundled example frame (examples/scene_17_frame) with the metrics of the results
 # usage: bash scripts/quick_check.sh        (PYTHON=... to choose the interpreter; requirements-cpu.txt)
 set -e
 cd "$(dirname "$0")/.."
