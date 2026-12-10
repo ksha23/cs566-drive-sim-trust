@@ -11,9 +11,10 @@ photos of the next lane. We count invented and erased lane paint and vehicles th
 the pictures look.
 
 Answer in one sentence: downloaded AI fixers make the simulator's off-path pictures look right but add vehicles that are
-not there, and the usual picture score does not notice; training the downloaded Difix briefly on a few hundred photos
+not there, and the usual picture score does not notice; fine-tuning the downloaded Difix briefly on several hundred photos
 from the same city fixes much of it on streets that were left out of training, in three datasets; without photos from
-that city, it still adds fewer fake vehicles than the downloaded fixers but does not look closer to the photo.
+that city, it still adds fewer fake vehicles than the downloaded fixers, but in the US city and India it does not look
+closer to the photo.
 
 ## What is where
 
@@ -26,7 +27,7 @@ that city, it still adds fewer fake vehicles than the downloaded fixers but does
 | [`docs/`](docs/) | [`REPRODUCE.md`](docs/REPRODUCE.md) (setup, data, every stage with its runtime, command-line tools), implementation notes, data licenses |
 | [`envs/`](envs/), [`configs/`](configs/) | Environment specifications; index of the Para-Lane scenes |
 | [`examples/`](examples/) | One Para-Lane frame, used by the quick check |
-| [`website/`](website/) | The project page (`index.html` with its figures and videos); `website/docs/` holds the presentation (PPTX) |
+| [`website/`](website/) | The project page (`index.html` with its figures and videos); `website/docs/` holds the proposal, the mid-term report, the slides (PPTX) and the talk video with captions |
 
 ## Quick check (no GPU, no datasets; a few minutes)
 
@@ -40,7 +41,8 @@ python3 -m venv .venv && .venv/bin/pip install torch torchvision --index-url htt
 PYTHON=.venv/bin/python bash scripts/quick_check.sh
 ```
 Step 1 rebuilds `results/final/` (tables, robustness checks and the headline numbers in `key_numbers.json`) and
-reports whether every table, CSV and headline number matches the shipped copy. Step 2 prints PSNR, LPIPS, lane-paint
+reports whether every table, CSV and headline number matches the shipped copy (the follow-up studies' figures are redrawn
+from their number files by `results/followups/make_figures.py`). Step 2 prints PSNR, LPIPS, lane-paint
 precision and recall and the fake-vehicle count for the raw render and two repaired versions of the example frame
 (our re-implementation invents a marking there: paint precision 0.13 against 0.95 for the raw render). Tested with
 Python 3.12 on Ubuntu 24.04 and Python 3.13 on macOS (`requirements-cpu.txt` lists the versions). The first run downloads the LPIPS (AlexNet)
@@ -54,7 +56,8 @@ and YOLO11m weights, about 0.3 GB.
 | [2] | FaithFusion (CVPR 2026) | comparison method: progressive update weighted by expected information gain |
 | [3] | HUGSIM (TPAMI 2026) | splat-based simulator for the closed-loop driving test |
 | [4] | NVIDIA Fixer (2025) | fixer trained on driving data, used as released and fine-tuned |
-| [5] | ReconDreamer (CVPR 2025) | NTA-IoU and NTL-IoU metrics (re-implemented) |
+| [5] | ReconDreamer (CVPR 2025) | NTA-IoU and NTL-IoU metrics (re-implemented; in `results/RESULTS.md`) |
+| [6] | ViSE (RealADSim challenge report, ICCV 2025) | its road-surface prior, re-implemented with LiDAR (no code was released) |
 
 NVIDIA Harmonizer (2026) is also compared as released. Full references are on the project page.
 
