@@ -1,12 +1,5 @@
 #!/bin/bash
-# Stage 15: trust vs. heading (yaw) and camera height on the Para-Lane TEST scenes (consistency + pseudo-ground truth;
-# see src/eval/heading.py and src/eval/heading_geom.py for the conventions and the warps).
-#   render                 $GJ-wrapped: yaw +-5/10/15 deg and dz +-0.5/1 m on-path, lateral + yaw +-10 deg (both scenes)
-#   fix <scene> <method>   one fixer on one scene's deviated renders (one GPU job, resumable: --skip_existing)
-#   fixall                 every (scene, fixer) as its own GPU job
-#   lanes <scene>          CLRNet on every deviated + 0-deviation output of every method (GPU job)
-#   eval <scene>           per-image metrics (GPU job; one rows file per method = resume unit)
-#   summary                bootstrap tables, sanity checks (results/heading/checks.json), figures + panels (CPU)
+# Stage 15: heading and camera height on the test roads (src/eval/heading.py); steps: render, fix, fixall, lanes, eval, summary.
 source "$(dirname "$0")/lib/env.sh"; cd "$REPO"
 HR=$DATA/heading; METHODS="difix difix_ref nv_fixer difix_ft difix_reimpl_ref ours_hfgan_s0"
 link_zero() {  # 0-deviation outputs = the existing lateral-eval outputs (symlinked, never recomputed)

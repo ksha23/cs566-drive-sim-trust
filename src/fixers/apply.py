@@ -1,21 +1,5 @@
-"""Apply fixers to the evaluation renders of a scene (full splats; cross-lane + on-path held-out frames).
-Methods (see fixers/registry.py):
-  difix          released Difix, zero-shot, 1 step
-  difix_ref      released Difix-ref; reference = the REAL frame of the SOURCE lane nearest to the target pose
-                 (what a simulator built from lane A has). For on-path test frames the held-out frame itself is excluded,
-                 so the reference is the adjacent recorded frame (~0.1 s / ~0.7 m away).
-  difix_ref_far  same, but the reference is >= 2 s (20 frames) away from that nearest frame along the source pass
-  difix_ft       released Difix with our fine-tuned U-Net (--ckpt best_unet.pt)
-  ours           our U-Net (--ckpt best.pt); --tag renames the output (e.g. ours_hf_s1)
-Writes <out>/<method or tag>/<scene>/render/.../<ts>.png and merges timing into <out>/timing.json.
-
-  difix_reimpl   our Difix reimplementation [1] with reference view (same reference rule as difix_ref; --ckpt best.pt)
-  nv_fixer       NVIDIA Fixer [4] through its env (fixers/registry.py)
---meta J uses the items of another meta list (e.g. the heading/height renders of src/splats/render_deviation.py,
-whose y+0_z+0.0 renders are symlinks to already-fixed outputs and are skipped); --skip_existing resumes a run.
-
-usage: scripts/lib/py.sh src/fixers/apply.py <pairs_root> <scene> <out> --methods difix,difix_ref --ckpt X [--tag name] [--stride 2]
-"""
+"""Apply fixers (see fixers/registry.py) to a scene's evaluation renders and record their timing.
+Usage: scripts/lib/py.sh src/fixers/apply.py <pairs_root> <scene> <out> --methods difix,difix_ref --ckpt X [--tag name]"""
 import argparse, json, os, sys, time
 import numpy as np
 import torch

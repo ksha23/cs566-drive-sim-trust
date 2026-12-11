@@ -1,8 +1,5 @@
-"""Share of each real target frame covered by moving objects (Para-Lane foreground masks), for the test roads.
--> <out_csv> with scene, clip, ts, fg_frac (whole frame), fg_frac_lower (lower half, where the lanes are).
-Used by src/eval/midterm_checks.py to recompute lane F1 on frames with little traffic. CPU only, no project imports.
-usage: python src/eval/traffic_coverage.py $CS566D_DATA/pairs results/final/traffic_coverage.csv
-"""
+"""Share of each real target frame covered by moving objects, used by midterm_checks.py for lane F1 on frames with little traffic.
+Usage: python src/eval/traffic_coverage.py $CS566D_DATA/pairs results/final/traffic_coverage.csv"""
 import csv, glob, os, sys
 import numpy as np
 from PIL import Image

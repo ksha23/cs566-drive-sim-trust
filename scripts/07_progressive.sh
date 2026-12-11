@@ -1,6 +1,5 @@
 #!/bin/bash
-# Stage 7: Difix3D+-style progressive update of each test lane's splat with a fixer (ours / Difix-FT, plus a
-# no-fixer control on scene_16), then score the refined splats themselves (no post-fix) at the other lanes' poses.
+# Stage 7: Difix3D+-style progressive update of each test lane's splat, then score the refined splats at the other lanes.
 source "$(dirname "$0")/lib/env.sh"; cd "$REPO"
 OURS=${OURS:-base_s0}   # the val-selected run at the time (before stage 4b's GAN runs existed)
 for s in ${TEST:-scene_16 scene_17}; do

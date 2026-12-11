@@ -1,6 +1,5 @@
 #!/bin/bash
-# Driver for stage 17 after the fits: every fixer (one GPU job per direction x method), CLRNet lanes (GPU job per
-# direction), metrics (GPU job per direction), summary + figures (CPU). Resumable (apply.py --skip_existing).
+# Stage 17 after the fits: every fixer, CLRNet lanes and metrics (GPU jobs), then summary and figures (CPU); resumable.
 cd $(dirname $0)/../..; GJ=${CS566D_GPUJOB:-$HOME/cs566/gpujob.sh}; [ -n "${CS566D_GPUJOB:-}" ] || [ -x "$GJ" ] || GJ=env; export SEQS="seq1 seq21 seq17 seq12 seq13"
 while pgrep -f "17_mv2.sh fitall" > /dev/null; do sleep 60; done
 bash scripts/17_mv2.sh fixall

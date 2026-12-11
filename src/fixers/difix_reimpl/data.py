@@ -1,12 +1,4 @@
-"""Data pipeline for our Difix re-implementation.
-
-`build_pairs_json` turns our Para-Lane pair metadata (pairs/<scene>/meta.json) into a JSON in the layout the
-official Difix trainer also reads ({"train": {id: {image, target_image, ref_image, prompt, [fg]}}, "test": {...}}),
-so both trainers see exactly the same (render, target, reference) triplets.
-Reference view: the REAL frame of the SOURCE lane (the pass the splat was built from, i.e. what a simulator has)
-nearest to the target pose; for on-path pairs (src == dst) the target frame itself is excluded, so the reference is
-the neighboring recorded frame. `PairDataset` loads a triplet, resizes to a fixed size, returns tensors in [-1, 1].
-"""
+"""Data for our Difix re-implementation: pair JSONs in the official trainer's layout and a dataset of (render, target, reference) triplets."""
 import json, os, random, sys
 import numpy as np
 import torch

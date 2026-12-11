@@ -1,9 +1,4 @@
-"""Mark invented and erased content on an output frame, with the same rules as the metrics (src/eval/evaluate.py):
-  invented paint  output lane paint farther than 3 px from any real lane paint      -> orange
-  erased paint    real lane paint farther than 3 px from any output lane paint      -> blue
-  spurious vehicle YOLO11 vehicle/person box less than 30% covered by the real frame's moving-object mask -> red box
-Marks are thickened by 2 px so that they stay visible when the tile is shrunk for the video. Used by make_videos.py only.
-"""
+"""Mark invented paint (orange), erased paint (blue) and fake vehicles (red boxes) on an output frame, with the rules of the metrics."""
 import cv2
 import numpy as np
 

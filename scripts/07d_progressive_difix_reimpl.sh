@@ -1,6 +1,5 @@
 #!/bin/bash
-# Stage 7d (one GPU job per scene): the progressive update with OUR Difix reimplementation [1] (reference view = the
-# lane's real frame at the unshifted pose), same schedule as stage 7, then its metrics (method prog_difix_reimpl).
+# Stage 7d (one GPU job per scene): progressive update with our Difix re-implementation, then its metrics.
 source "$(dirname "$0")/lib/env.sh"; cd "$REPO"
 CK=${CK:-$DATA/difix_reimpl/ours_matched/best.pt}
 for s in ${TEST:-scene_16 scene_17}; do

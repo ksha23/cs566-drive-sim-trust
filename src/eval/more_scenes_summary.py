@@ -1,15 +1,5 @@
-"""Stage 18 summary: all Para-Lane TEST scenes (scene_16, scene_17 + the new ones of docs/more_scenes.md).
-Writes to results/eval_more/:
-  summary_pooled.{csv,md}      mean + 95% bootstrap CIs (frames; and clusters = lane-pair sequences) per (bin, method), all scenes
-  summary_<scene>.{csv,md}     the same per scene
-  deltas.csv                   per scene, bin and arm (prog_difix_reimpl, road_prior, every fixer): paired per-image
-                               difference arm - raw (same target image), mean and cluster-bootstrap CI over sequences
-  deltas_across_scenes.csv     mean over scenes of the per-scene deltas with a bootstrap over SCENES (+ #scenes > 0)
-  tables.md                    compact markdown for RESULTS.md
-Row sources: scene_16/17 from results/eval, results/lanes, results/difix_reimpl (the runs of stages 6/7d/8 and the
-reimplementation eval), scene_17 road prior and all new scenes from results/eval_more.
-usage: scripts/lib/py.sh src/eval/more_scenes_summary.py
-"""
+"""Stage 18 summary over all Para-Lane test roads (pooled and per-road tables, paired differences) in results/eval_more/.
+Rows come from results/eval, results/lanes and results/difix_reimpl for scene_16/17, and from results/eval_more for the other roads and scene_17's road prior."""
 import glob, json, os
 import numpy as np
 import pandas as pd

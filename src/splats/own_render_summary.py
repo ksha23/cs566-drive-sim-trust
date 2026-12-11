@@ -1,10 +1,5 @@
-"""Markdown summary of the own-renderer refit comparison (scripts/21_own_renderer.sh eval): per offset bin, the
-existing evaluation metrics for the original gsplat-fitted splat (raw), our-renderer refit, a gsplat refit with
-another seed (run-to-run noise) and the original splat rendered by our renderer; paired differences vs raw with a
-95% bootstrap CI over images; fit time / size / on-path PSNR of each fit.
-usage: scripts/lib/py.sh src/splats/own_render_summary.py <scene>  (reads results/own_renderer/, $DATA/own_renderer/)
-       scripts/lib/py.sh src/splats/own_render_summary.py --fitlogs <out.json> <fit log>...  (loss / #Gaussians per
-       1k iterations, train time, peak memory, on-path metrics of fit_splat.py logs -> json)"""
+"""Markdown summary of the own-renderer refit comparison: metrics per offset bin and paired differences vs. the original splat.
+Usage: scripts/lib/py.sh src/splats/own_render_summary.py <scene> | --fitlogs <out.json> <fit log>..."""
 import json, os, re, sys
 import numpy as np
 import pandas as pd

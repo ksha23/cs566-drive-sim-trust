@@ -1,21 +1,5 @@
-"""Batch lane detection with the released CLRNet (Turoad/CLRNet, CULane weights), for Para-Lane-style frames.
-
-Runs in its OWN env ($CS566D_DATA/lanes/env: a venv on top of the project env + mmcv-lite 1.7.2, CLRNet NMS op
-built for sm_86); writes plain JSON so the main env never imports CLRNet.
-
-Geometry (Para-Lane 960x540 front camera -> CULane 1640x590 input):
-  CULane frames are 1640x590 and CLRNet only looks at rows >= cut_height=270 (roughly the horizon), resized to 800x320.
-  We scale the Para-Lane frame uniformly to width 1640 (s = 1640/W) and crop a 590-row band placed so that the camera
-  horizon lands at CULane's cut line (y=270). The horizon row is y_h = cy - fy*tan(pitch); for Para-Lane's front camera
-  (fy=677 at 960x540, pitch ~5.7 deg down) y_h ~= 202 px, which is the default (--horizon). The band covers original rows
-  [y_h - 270/s, y_h + 320/s] = [44, 389]; road below row ~389 (the nearest ~4-5 m) is outside CULane's field of view,
-  so lanes are only detected (and compared) above that row. No non-uniform squashing, so lane geometry is undistorted.
-  Output lane points are mapped back to the ORIGINAL image pixel coordinates.
-
-usage (lanes env):
-  python clrnet_infer.py --out lanes.json [--root DIR] (--glob 'DIR/**/*.png' | --list paths.txt) [--model dla34|r18]
-JSON: {relative_path: {"lanes": [[[x,y],...], ...], "conf": [..], "band": [y0, y1]}, "_meta": {...}}
-"""
+"""Batch lane detection with the released CLRNet (CULane weights), cropping each frame so its horizon lands at CULane's cut line.
+Usage (lanes env): python clrnet_infer.py --out lanes.json [--root DIR] (--glob PATTERN | --list paths.txt)"""
 import argparse, glob, json, os, sys, time
 import numpy as np
 

@@ -1,12 +1,5 @@
-"""Side-by-side demo videos for the project webpage: a labeled grid of tiles (real | raw | fixers ...), a header with
-title and a per-frame status line (dataset, scenario, offset), a footer with the dataset attribution. H.264 (libx264,
-yuv420p, faststart), 1280 px wide, re-encoded at a higher CRF until the file is <= 9.5 MB.
-
-API: write_video(out_mp4, frames, title, attribution, cols=3, fps=5, tile_w=426)
-  frames: list of dict(tiles=[(label, image_path_or_array_or_None, missing_text), ...], status="...", note="...")
-  A tile whose image is None is drawn dark with its missing_text (e.g. "no real frame at this offset").
-still(out_jpg, frame, ...) writes one frame as a JPEG (<= 500 KB) for the site header.
-"""
+"""Side-by-side demo videos for the project page: a labeled grid of tiles with a header and footer, encoded to at most 9.5 MB.
+API: write_video(out_mp4, frames, title, attribution, ...) and still(out_jpg, frame, ...)."""
 import os, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont

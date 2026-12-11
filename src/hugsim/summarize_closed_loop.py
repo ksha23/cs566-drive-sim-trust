@@ -1,10 +1,5 @@
-"""Aggregate HUGSIM closed-loop results (eval.json per run) into results/hugsim/closed_loop.{json,csv}.
-
-HD-Score = RC * mean-over-time(NC * DAC * (5 TTC + 2 C) / 7) as computed by HUGSIM's score_calculator (we report
-its hdscore, rc, and the PDMS components nc/dac/ttc/c). Variance: std over runs, 95% bootstrap CI over runs, and a
-paired comparison vs. no fixer over the (scenario, seed) runs present for both.
-usage: python summarize_closed_loop.py [--root $CS566D_DATA/hugsim/closed_loop] [--out results/hugsim]
-"""
+"""Aggregate HUGSIM closed-loop results into results/hugsim/closed_loop.{json,csv}, with bootstrap intervals and paired differences vs. no fixer.
+Usage: python summarize_closed_loop.py [--root DIR] [--out results/hugsim]"""
 import argparse, glob, json, os, re
 import numpy as np
 from common.config import HUGSIM_DATA

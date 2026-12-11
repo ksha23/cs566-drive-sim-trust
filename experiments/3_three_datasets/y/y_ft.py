@@ -1,6 +1,5 @@
-"""finetune.py with a seed and each dataset given the same total sampling weight (PLAN_3 A/B).
-Within a dataset the usual pair-type weights are kept. Dataset of an item: Para-Lane if its scene starts with scene_,
-otherwise the first two letters of its scene dir (us_..., in_...). usage: y_ft.py <seed> <finetune args...>"""
+"""finetune.py with a seed and the same total sampling weight for each dataset (PLAN_3 A/B).
+Usage: y_ft.py <seed> <finetune args...>"""
 import os, random, runpy, sys
 from collections import Counter
 import numpy as np, torch

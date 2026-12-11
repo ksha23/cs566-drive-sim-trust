@@ -1,4 +1,5 @@
-"""Do a test road and a training road show the same place? SIFT matches with a RANSAC fundamental matrix; foreground objects and the lowest part (ego lane) masked. Control: two lanes of the same road."""
+"""Do a test road and a training road show the same place?
+SIFT matches with a RANSAC fundamental matrix, compared with two lanes of the same road."""
 import os, glob, sys
 import numpy as np, cv2
 from multiprocessing import Pool

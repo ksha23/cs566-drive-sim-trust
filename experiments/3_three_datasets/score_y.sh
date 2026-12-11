@@ -1,7 +1,4 @@
-# PLAN_3 scoring on sbel (published scorers, through the GPU lock). usage: score_y.sh <stage name> <paralane arms...>
-# US/India: all finished Y outputs (sbel and copied Euler runs) merged per method as symlinks, scored with x3_score.py.
-# Para-Lane: the given arms (dirs in $T/arms) -> scores/y12_<stage>.json and lanes; then scores/y12.json and
-# scores/lanes_y12/ are rebuilt from all stages (rows of different arms do not overlap).
+# PLAN_3 scoring on sbel (US/India merged per method; Para-Lane per stage). usage: score_y.sh <stage name> <paralane arms...>
 T=~/cs566/scratch_reftest; Y=$T/y; cd ~/cs566/proj/D; source scripts/lib/env.sh; export REPO; ST=$1; shift
 log() { echo "$1 exit $2 $(date +%H:%M)" >> $T/y.status; }
 for ds in euvs mv2; do A=""

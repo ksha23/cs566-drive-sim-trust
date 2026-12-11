@@ -1,9 +1,5 @@
-"""Screen Para-Lane scenes for road type (stage 18): per clip the path length, total and max heading change
-(curvature), and per scene the lateral gaps between the three passes, the fraction of frames with movable objects
-and their mean mask area (traffic proxy). Also writes a contact sheet (6 frames of clip_1) per scene for a visual check
-(intersection / crosswalk / curve) to $CS566D_DATA/screen/<scene>.jpg.
-usage: scripts/lib/py.sh src/eval/screen_scenes.py <out.json> <scene> [...]
-"""
+"""Screen Para-Lane scenes for road type (path length, curvature, lane gaps, traffic) and write a contact sheet per scene.
+Usage: scripts/lib/py.sh src/eval/screen_scenes.py <out.json> <scene> [...]"""
 import json, os, sys
 import numpy as np
 from PIL import Image

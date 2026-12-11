@@ -1,8 +1,5 @@
-"""Download a small DL3DV subset for validating our Difix reimplementation (gated HF dataset; access granted to the
-student's account). Default: all 11 scenes of DL3DV/DL3DV-10K-Sample, only what we use: COLMAP sparse model,
-transforms.json and the 4x-downsampled images (960x540).
-usage: python src/dl3dv/download.py [repo] [scene_hash ...]   -> $CS566D_DATA/dl3dv/<repo name>
-"""
+"""Download the 11-scene DL3DV-10K-Sample (COLMAP model, transforms.json, 960x540 images) for the Difix re-implementation check.
+Usage: python src/dl3dv/download.py [repo] [scene_hash ...]"""
 import os, sys
 from huggingface_hub import snapshot_download
 # the project env sets HF_HOME to the shared cache; the gated DL3DV repo needs the user's login token

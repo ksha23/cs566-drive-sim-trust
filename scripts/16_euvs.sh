@@ -1,12 +1,5 @@
 #!/bin/bash
-# Stage 16: EUVS [6] heading axis with REAL ground truth (MARS scenes of EUVS Setting3; docs/euvs.md).
-#   download                 3 Setting3 scenes (gated HF dataset: needs a valid login; uses the standard token location)
-#   fit <scene> <proto>      splat on the training views + render the test views (GPU job; proto L3 | rot60)
-#   fitall                   every scene x proto as its own GPU job
-#   fix <proto> <method>     one fixer on all test renders of a protocol (GPU job, resumable)
-#   fixall                   every proto x fixer
-#   lanes <proto>            CLRNet on the front-camera test views (real + every method; GPU job)
-#   eval <proto>; summary    metrics (GPU job) and tables
+# Stage 16: EUVS on MARS scenes with real photos (docs/euvs.md); steps: download, fit, fitall, fix, fixall, lanes, eval, summary.
 source "$(dirname "$0")/lib/env.sh"; cd "$REPO"
 E=$DATA/euvs; SCENES="MARS_location_41_scene_02 MARS_location_43_scene_01 MARS_location_24_scene_01"
 METHODS="difix difix_ref nv_fixer difix_ft difix_reimpl_ref ours_hfgan_s0"

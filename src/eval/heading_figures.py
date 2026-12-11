@@ -1,16 +1,5 @@
-"""Figures for the heading / camera-height axis: trust-vs-deviation curves next to the existing lateral curves, and
-side-by-side panels at +-10 deg yaw and +1 m camera height.
-
-  results/figures/trust_vs_heading_height.png   columns: lateral (real GT; results/eval/summary_test.csv) | yaw on-path
-      (pseudo-GT = rotation-warped real frame) | lateral + yaw (real adjacent-lane pose, rotated) | camera height
-      (road-plane-warped real frame, road metrics only); rows: PSNR, LPIPS, paint F1, CLRNet lane F1, fake vehicles,
-      lane stability (consistency with the same method's 0-deviation output). Error bars: 95% bootstrap over lane-pair
-      sequences.
-  results/figures/panel_heading_<cond>_<scene>_<src>_<ts>.jpg   rows: 0-deviation, deviated; first column = real frame
-      (0) / warped real frame (deviated, black = unknown).
-
-usage: scripts/lib/py.sh src/eval/heading_figures.py
-"""
+"""Heading and camera-height figures: trust-vs-deviation curves next to the lateral ones, and panels at +-10 deg and +1 m.
+Usage: scripts/lib/py.sh src/eval/heading_figures.py"""
 import json, os
 import numpy as np
 import pandas as pd

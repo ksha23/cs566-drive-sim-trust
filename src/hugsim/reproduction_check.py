@@ -1,6 +1,5 @@
-"""HUGSIM reproduction check: our LTF closed-loop runs (no fixer) vs. the HUGSIM paper's Table 13 (LTF, nuScenes),
-per difficulty level. Writes results/hugsim/reproduction_ltf.{json,md}.
-Paper numbers are typed in from Table 13 of arXiv:2412.01718 (HUGSIM, TPAMI 2026 version)."""
+"""HUGSIM reproduction check: our LTF closed-loop runs without a fixer vs. Table 13 of the HUGSIM paper, per difficulty level.
+Writes results/hugsim/reproduction_ltf.{json,md}."""
 import json
 import numpy as np
 

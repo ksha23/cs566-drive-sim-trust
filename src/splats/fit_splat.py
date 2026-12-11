@@ -1,23 +1,5 @@
-"""Fit one Para-Lane lane clip as a Gaussian splat (gsplat).
-
-Improvements over the smoke-test fit:
-  * LiDAR initialization (merged per-clip cloud, voxelized, colored from the nearest un-occluded view,
-    points that ever land on a movable-object mask are dropped),
-  * LiDAR depth supervision (min-z splatted into a 1/4-res grid),
-  * a learnable sky environment map + an alpha->0 penalty on a LiDAR-skyline/color sky mask,
-  * movable-object masking of the photometric loss, scale-anisotropy regularizer,
-  * every 8th frame held out for on-path evaluation.
-
-Also used for
-  * cycle reconstruction (--cycle_from A.pt): render A's splat at laterally shifted poses, fit a NEW splat only on
-    those renders (+ LiDAR depth at the shifted poses), later rendered back at the original poses (src/pairs/render_pairs.py),
-  * progressive refinement (--init_splat + --pseudo): continue training an existing splat on real views plus fixed
-    pseudo-views at off-path poses (loss restricted to a validity mask: no sky, no far region), as in
-    Difix3D+/ReconDreamer.
-
-usage: scripts/lib/py.sh src/splats/fit_splat.py <scene> <clip> <out_dir> [--iters N] [--name splat] [--cycle_from p --cycle_shift 3]
-                           [--init_splat p --pseudo pseudo.pt --pseudo_prob 0.4]
-"""
+"""Fit one Para-Lane lane clip as a Gaussian splat (gsplat), with LiDAR initialization and depth loss, a learned sky and masked moving objects.
+Also used for cycle reconstruction (--cycle_from) and progressive refinement (--init_splat --pseudo)."""
 import argparse, json, os, sys, time
 import numpy as np
 import torch
@@ -96,10 +78,8 @@ def sky_mask(img, dgrid):
 
 
 class RoadSurface:
-    """ViSE-style road-surface prior (our simplified version): a smooth height field z = h(x, y) on a 0.5 m grid,
-    fitted to low LiDAR returns near the drive (per-cell 10th-percentile height, hole-filled and Gaussian-smoothed),
-    so it carries both height and slope. Gaussians lying within 0.3 m of the surface are pulled onto it and
-    flattened along its normal (extent along the normal -> ~0)."""
+    """ViSE-style road-surface prior (simplified): a smooth LiDAR height field on a 0.5 m grid.
+    Gaussians within 0.3 m of the surface are pulled onto it and flattened along its normal."""
 
     def __init__(self, pts, cams, cell=0.5, band=12.0):
         from scipy.ndimage import gaussian_filter, distance_transform_edt
@@ -195,8 +175,7 @@ def main():
         del sp, ssky; torch.cuda.empty_cache()
     if a.pseudo:
         P = torch.load(a.pseudo, map_location="cuda")
-        # optional FaithFusion-style per-pixel loss weights (src/progressive/faithfusion): weight (M,H,W) scales the
-        # L1 term of each pseudo-view pixel, scalar ssim_w scales its SSIM term; absent -> plain masked loss
+        # optional FaithFusion-style per-pixel weights: weight (M,H,W) scales each pseudo-view pixel's L1, ssim_w its SSIM term
         W_ = P.get("weight"); ssim_w = float(P.get("ssim_w", 1.0))
         for k, (c, img, keep) in enumerate(zip(P["c2w"], P["imgs"], P["keep"])):
             g = depth_grid(pts, c, K)[0]

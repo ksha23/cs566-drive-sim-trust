@@ -1,16 +1,5 @@
-"""Download and unpack EUVS [6] scenes (HF dataset ai4ce/EUVS-Benchmark, gated: accept the terms and log in first;
-the token is read from the standard login location, so run WITHOUT the project's HF_HOME override).
-
-EUVS levels (paper, Sec. 3): Setting1 = translation only (nuPlan, other lanes), Setting2 = ROTATION ONLY (nuPlan: train
-on the 3 front + 3 rear cameras, test on the 2 side-facing cameras of the same traversals), Setting3 = TRANSLATION +
-ROTATION (MARS / Argoverse2, other traversal routes through the same place, e.g. intersections).
-
-Default selection (the smallest archives, to fit the time budget):
-  rotation      Setting2/nuplan_vegas_location_53, nuplan_sg_location_6, nuplan_vegas_location_50   (92-104 MB)
-  trans_rot     Setting3/MARS_location_41_scene_02, MARS_location_43_scene_01, MARS_location_24_scene_01 (0.35-0.65 GB)
-
-usage: python src/euvs/download.py [--level rotation|trans_rot|all] [--scenes a,b] [--out $CS566D_DATA/euvs/scenes]
-"""
+"""Download and unpack EUVS scenes (gated HF dataset ai4ce/EUVS-Benchmark; log in first, without the HF_HOME override).
+Usage: python src/euvs/download.py [--level rotation|trans_rot|all] [--scenes a,b] [--out DIR]"""
 import argparse, os, shutil, tarfile, zipfile
 
 LEVELS = {

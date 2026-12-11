@@ -1,16 +1,5 @@
-"""Trust metrics vs. lateral offset for each method's output against the REAL image of the target lane.
-
-Per image:
-  psnr / ssim / lpips          full-frame vs real (movable-object pixels pasted from real)
-  road_lpips                   LPIPS on the road crop (lower 40% of the frame)
-  mark_f1 / mark_prec / mark_rec   lane-marking agreement: white/yellow paint masks from a color + local-contrast
-                               threshold in the road region, 3-px tolerant precision/recall vs the real image.
-                               mark_prec low = paint that is not in the real image (hallucinated / misplaced markings)
-  tex_ratio                    road texture energy (mean |Laplacian|) of output / real (1 = same "sharpness")
-  yolo_static_f1               YOLO11 agreement (IoU>=0.5, same class) on static classes (traffic light, stop sign, ...)
-  yolo_halluc_veh              # vehicle/person detections in the output that don't overlap any real movable object
-usage: scripts/lib/py.sh src/eval/evaluate.py <pairs_root> <scene> <fixed_root> <out_json> --methods raw,difix,difix_ref,ours
-"""
+"""Per-image metrics of each method's output against the real photo of the target lane (PSNR, SSIM, LPIPS, lane paint, YOLO).
+Usage: scripts/lib/py.sh src/eval/evaluate.py <pairs_root> <scene> <fixed_root> <out_json> --methods raw,difix,difix_ref,ours"""
 import argparse, json, os, sys
 import numpy as np
 import cv2

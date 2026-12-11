@@ -1,6 +1,5 @@
 #!/bin/bash
-# Stage 6b (one GPU job): evaluate additional fixer runs on the test scenes (default: the +HF+GAN U-Net seeds).
-# usage: RUNS="hfgan_s0 hfgan_s1" scripts/06b_eval_extra_unets.sh
+# Stage 6b (one GPU job): evaluate extra U-Net runs. usage: RUNS="hfgan_s0 hfgan_s1" scripts/06b_eval_extra_unets.sh
 source "$(dirname "$0")/lib/env.sh"; cd "$REPO"
 RUNS=${RUNS:-hfgan_s0 hfgan_s1}; M=""; for r in $RUNS; do M="$M ours_$r"; done
 $GJ bash -c "for s in ${TEST:-scene_16 scene_17}; do

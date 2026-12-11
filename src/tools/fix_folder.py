@@ -1,15 +1,5 @@
-"""Apply one fixer to every image in a folder (command-line tool; the fixers of the results, fixers/registry.py).
-
-  --method difix             released Difix (nvidia/difix), 1 step
-           difix_ref         released Difix-ref; needs --ref_dir (reference image with the same file name)
-           difix_ft          released Difix with our fine-tuned U-Net (--ckpt best_unet.pt)
-           difix_reimpl      our Difix-ref reimplementation (--ckpt best.pt, needs --ref_dir; run with the
-                             reimplementation venv, see src/fixers/difix_reimpl/)
-           nv_fixer          NVIDIA Fixer (runs in its own env as a subprocess; src/fixers/nv_fixer/)
-           ours              our 15M-parameter U-Net (--ckpt best.pt)
-usage: scripts/lib/py.sh src/tools/fix_folder.py <in_dir> <out_dir> --method difix [--ckpt P] [--ref_dir D]
-example: scripts/lib/py.sh src/tools/fix_folder.py /tmp/offpath_3m /tmp/offpath_3m_difix --method difix
-"""
+"""Apply one fixer (difix, difix_ref, difix_ft, difix_reimpl, nv_fixer or ours; see fixers/registry.py) to every image in a folder.
+Usage: scripts/lib/py.sh src/tools/fix_folder.py <in_dir> <out_dir> --method difix [--ckpt P] [--ref_dir D]"""
 import argparse, glob, os, time
 import numpy as np
 import torch

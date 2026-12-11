@@ -143,8 +143,8 @@ def local_data(path):
 
 
 def elsewhere(path):
-    """Slide 9: US city (EUVS) and India (MV2), held-out places: picture difference and fake vehicles. Light orange: models that saw no photos
-    from this dataset; orange: models that saw photos from other places of the same city. Dots: single training runs of the local model."""
+    """Slide 9: LPIPS and fake vehicles on held-out places in a US city and India.
+    Light orange: models that saw no photos from this dataset; orange: models that saw photos from the same city."""
     Y = json.load(open(f"{HERE}/numbers_y.json"))["cities"]
     rows = [("No repair", ["raw"], GRAY), ("Difix", ["difix"], BLUE), ("Difix-ref", ["difix_ref"], BLUE), ("NVIDIA Fixer", ["nv_fixer"], BLUE), ("Harmonizer", ["harmonizer"], BLUE),
             ("Trained on Para-Lane", ["difix_ft"], LIGHT_OR), ("Trained on the other two", ["newcity"], LIGHT_OR), ("Trained on all three", ["mix"], ORANGE)]

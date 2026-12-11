@@ -1,11 +1,5 @@
-"""Full fine-tune of the released Difix (nvidia/difix) U-Net on our training pairs (same pairs/sampling as our U-Net).
-fp32 master weights + 8-bit AdamW (bitsandbytes), bf16 autocast, gradient checkpointing, 512x512 crops, batch 1.
-VAE and text encoder frozen (as in Difix, the VAE skip-LoRA stays at the released values).
-Loss: MSE + LPIPS-VGG (movable objects masked). Cosine LR with warm-up over --total_steps; every --val_every steps the
-model is scored on the VAL scene (full frame, LPIPS-Alex vs real) and the best U-Net is saved (bf16) to <out>/best_unet.pt.
-
-usage: scripts/lib/py.sh src/fixers/difix_ft/finetune.py --pairs <root> --scenes a,b --val_scenes c --out <dir> --total_steps 5000 --minutes 58
-"""
+"""Fine-tune the released Difix U-Net on our training pairs (MSE + LPIPS, 8-bit AdamW), keeping the best validation checkpoint.
+Usage: scripts/lib/py.sh src/fixers/difix_ft/finetune.py --pairs <root> --scenes a,b --val_scenes c --out <dir>"""
 import argparse, json, os, sys, time
 import numpy as np
 import torch

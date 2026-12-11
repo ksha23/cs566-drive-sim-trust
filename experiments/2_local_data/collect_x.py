@@ -1,6 +1,5 @@
-"""Collect the numbers of PLAN_2 (X1-X4) and the filming-day groups for the deliverables (run on sbel, CPU, after analyze_x.py).
-Same loaders, estimators and decision rules as analyze_x.py and x4.py; every bootstrap is reseeded per call so the file is reproducible.
-usage: collect_x.py out.json"""
+"""Collect the PLAN_2 numbers (X1-X4) and filming-day groups for the deliverables, with the estimators of analyze_x.py.
+Usage: collect_x.py out.json"""
 import json, os, re, sys
 exec(open(os.path.expanduser("~/cs566/scratch_reftest/analyze_rest.py")).read().split('print("sanity')[0])
 from scipy.stats import spearmanr

@@ -1,10 +1,5 @@
 #!/bin/bash
-# Stage 14: FaithFusion [2] arm (src/progressive/faithfusion, docs/faithfusion.md).
-#   setup  clone FaithFusion, build its modified rasterizer into a venv over the project env (CPU only)
-#   maps   EIG + reprojection-consistency + coverage maps for the test scenes' cross-lane eval renders (1 GPU job)
-#   auroc  do those maps predict hallucinated pixels of each fixer? (CPU)
-#   prog   EIG-weighted vs. flat-weighted progressive update with Difix-ref as restorer, scene_16 (1 GPU job per arm)
-#   eval   score the refined splats like every other method (1 GPU job)
+# Stage 14: FaithFusion arm (docs/faithfusion.md); steps: setup, maps, auroc, prog, eval.
 source "$(dirname "$0")/lib/env.sh"; cd "$REPO"
 FF=scripts/lib/ff_py.sh; step=${1:-all}; S=${SCENE:-scene_16}
 if [[ $step == setup ]]; then

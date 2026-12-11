@@ -1,7 +1,5 @@
 #!/bin/bash
-# Official Difix trainer (nv-tlabs/Difix3D src/train_difix.py, patched copy in $DX/official_src made with
-# official_trainer.patch in this folder) with the SAME data and settings as our trainer's matched run.
-# usage: run_official.sh <out_dir> <steps> [extra args]
+# Official Difix trainer (patched with official_trainer.patch), same data and settings as ours. usage: run_official.sh <out_dir> <steps> [extra args]
 DX=${CS566D_DATA:-$HOME/cs566/data/D}/difix_reimpl; SMOKE=${CS566D_SMOKE:-$HOME/cs566/smoke/D}
 export HF_HOME=$SMOKE/hf TORCH_HOME=$SMOKE/cache/torch XDG_CACHE_HOME=$SMOKE/cache
 OUT=$1; STEPS=$2; shift 2

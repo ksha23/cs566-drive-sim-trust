@@ -1,12 +1,5 @@
 #!/bin/bash
-# Stage 21: our own (hybrid) Gaussian-splat renderer, src/splats/own_render.py; validation vs gsplat (docs/own_renderer.md).
-# usage (each step is one GPU job, <= ~1 h):
-#   $GJ scripts/21_own_renderer.sh check              # own vs gsplat vs pure-PyTorch reference on real splats
-#   $GJ scripts/21_own_renderer.sh shortfit           # 3k-iteration fits (densification on) with both renderers
-#   $GJ scripts/21_own_renderer.sh refit              # full 12k refit of scene_16/clip_0 with our renderer
-#                                                     #   (+ a gsplat refit with seed 1 = run-to-run noise reference)
-#   $GJ scripts/21_own_renderer.sh render             # render them at the other lanes' real poses
-#   $GJ scripts/21_own_renderer.sh eval               # existing evaluation (evaluate.py + CLRNet lanes) on those renders
+# Stage 21: our own splat renderer, checked against gsplat (docs/own_renderer.md); steps: check, shortfit, refit, render, eval.
 source "$(dirname "$0")/lib/env.sh"; cd "$REPO"
 O=$DATA/own_renderer; S=scene_16; C=clip_0; mkdir -p $O results/own_renderer
 case $1 in

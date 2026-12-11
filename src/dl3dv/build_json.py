@@ -1,14 +1,5 @@
-"""Pairs JSONs for the DL3DV validation of our Difix reimplementation, in the layout both trainers read
-({"train": {id: {image, target_image, ref_image, prompt, fg}}, "test": {...}}).
-Scene split of the 11 DL3DV-10K-Sample scenes (the only DL3DV repo the account is authorized for): sorted by hash,
-every 3rd scene (index % 3 == 0) except the VAL scene is a held-out TEST scene (3 scenes); VAL = dafa9c7c
-(training-time monitoring / our ref model's checkpoint choice only); the other 6 are TRAIN.
-Two sparsity levels (src/dl3dv/fit_pairs.py): S = 30 and S = 60 (splat trained on every S-th frame).
-  train: sparse-reconstruction pairs (held-out frames) + underfitting pairs (all frames), both levels, TRAIN scenes
-  test split of dl3dv_pairs.json: every 2nd sparse pair of the VAL scene (both levels)
-  dl3dv_test_s30.json / dl3dv_test_s60.json / dl3dv_test.json (both): every 3rd sparse pair of the TEST scenes
-Writes $CS566D_DATA/dl3dv/{dl3dv_pairs.json, dl3dv_pairs_noref.json, dl3dv_test*.json, split.json}.
-"""
+"""Pair JSONs and the scene split for the DL3DV check of our Difix re-implementation.
+Writes $CS566D_DATA/dl3dv/{dl3dv_pairs.json, dl3dv_pairs_noref.json, dl3dv_test*.json, split.json}."""
 import json, os
 from common.config import DATA
 

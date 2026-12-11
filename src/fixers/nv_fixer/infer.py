@@ -1,18 +1,5 @@
-"""Frozen NVIDIA Fixer (nv-tlabs/Fixer, Cosmos-Predict2 0.6B, 1-step, timestep 250) applied to a list of images.
-Runs in the Fixer env (/env, default /nv_fixer/env), not the project env;
-use src/fixers/nv_fixer/run.sh.
-
-Differences from the official inference script (src/inference_pretrained_model.py), all documented in docs/nv_fixer.md:
-  * Transformer Engine is replaced by a pure-PyTorch shim (te_shim/), since TE has no prebuilt PyTorch wheel and we
-    cannot use NVIDIA's Docker container on sbel;
-  * no torch.compile (compile time dominates for a few hundred images); batch size 1; bf16 as in the official script;
-  * resolution: the official 960-wide setting (960x544); our 960x540 renders are resized to 960x544 (bilinear, as the
-    official script does) and the output is resized back to the input size (bilinear, as the official script does).
-
-usage: python infer.py --list pairs.txt  (lines "input_path<TAB>output_path")  [--timestep 250] [--timing out.json]
-       python infer.py --paralane scene_16,scene_17   (eval renders -> $DATA/fixed/nv_fixer/<rel path>)
-       python infer.py --hugsim scene-0064,...        (HUGSIM offset renders -> $DATA/hugsim/fixed/nv_fixer/<rel>)
-"""
+"""Frozen NVIDIA Fixer on a list of images, run in the Fixer env through run.sh (differences from the official script: docs/nv_fixer.md).
+Usage: python infer.py --list pairs.txt | --paralane scene_16,scene_17 | --hugsim scene-0064,..."""
 import argparse, json, os, sys, time, warnings
 import numpy as np
 import torch

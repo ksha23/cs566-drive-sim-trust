@@ -1,6 +1,5 @@
 #!/bin/bash
-# Stage 8 (one GPU job; stretch): ViSE-style road-surface prior. Refit scene_16's lanes with --road_prior, render at the other lanes'
-# poses (no fixer) as pseudo-method road_prior, and score it (image metrics + CLRNet lanes). One GPU job.
+# Stage 8 (one GPU job): ViSE-style road-surface prior; refit scene_16's lanes, render at the other lanes and score.
 source "$(dirname "$0")/lib/env.sh"; cd "$REPO"; s=scene_16
 for c in clip_0 clip_1 clip_2; do
   d=$DATA/splats/$s/$c

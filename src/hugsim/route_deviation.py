@@ -1,13 +1,5 @@
-"""How far do the HUGSIM closed-loop runs drive from the recorded path? -> results/hugsim/route_deviation.{csv,json}
-
-For every run (data.pkl of closed_loop.py) the ego position at each policy step is compared with the recorded
-camera trajectory of the scene (ground_param.pkl, the path HUGSIM itself uses for route completion and for its
-10 m "Far from preset trajectory" termination). Distance = point-to-polyline distance in the ground plane, i.e.
-the lateral offset of the cameras the policy sees, in the same sense as the Para-Lane offsets of section 5.
-ego_box is (z, -x, -y, ...) of the simulator's (x, z) ground coordinates (hug_sim.py: HUGSimEnv.ego_box).
-usage: python route_deviation.py [--root $CS566D_DATA/hugsim/closed_loop] [--scenes $CS566D_DATA/hugsim/scenes]
-                                 [--out results/hugsim]
-"""
+"""How far the HUGSIM closed-loop runs drive from the recorded path (results/hugsim/route_deviation.{csv,json}).
+Usage: python route_deviation.py [--root DIR] [--scenes DIR] [--out results/hugsim]"""
 import argparse, glob, json, os, pickle
 import numpy as np
 from common.config import HUGSIM_DATA

@@ -1,13 +1,5 @@
-"""Render splats of lane clip_0 at the evaluation poses (held-out on-path frames and the other lanes' real poses) so
-the existing evaluation (src/eval/evaluate.py, CLRNet lanes) can score them next to the original gsplat renders.
-
-Builds <out_root>/pairs/<scene>/ = the evaluation subset of the original pairs (exactly the items
-fixers.apply.eval_items(pairs, scene, stride=2) selects, restricted to src == clip_0, so run the evaluation with
---stride 1), with real/, fg/ and render/ symlinked to the original pairs dir ("raw" = the original gsplat-fitted
-splat rendered by gsplat). Each --splat name=path:renderer is rendered to <out_root>/fixed/<name>/<meta path>.
-
-usage: scripts/lib/py.sh src/splats/own_render_eval.py <scene> <out_root> --splat own_refit=<p>:own [--splat ...]
-"""
+"""Render splats of lane clip_0 at the evaluation poses so the existing evaluation can score them next to the gsplat renders.
+Usage: scripts/lib/py.sh src/splats/own_render_eval.py <scene> <out_root> --splat own_refit=<p>:own [--splat ...]"""
 import argparse, json, os, time
 import numpy as np
 import torch

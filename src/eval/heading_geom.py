@@ -1,25 +1,5 @@
-"""Pose conventions and the homographies used by the heading / camera-height axis (proposal step 1 and 6).
-
-Conventions (Para-Lane COLMAP world frame; verified on scene_16/17: world z up, camera pitch 5.0-5.3 deg down,
-roll < 0.7 deg, camera 1.86-1.91 m above the LiDAR ground):
-  * camera frame = OpenCV (x right, y down, z forward); c2w = [R | C] maps camera to world.
-  * yaw psi (deg): the camera is rotated about the WORLD z axis through its OWN center, R' = Rz(psi) R, C' = C.
-    psi > 0 = turn LEFT (counter-clockwise seen from above; world y points left).
-  * dz (m): the camera center is moved along world +z, R' = R, C' = C + dz e_z. dz > 0 = higher (truck-mounted),
-    dz < 0 = lower. Nominal height h = C_z - ground_z (ground = 10th percentile of LiDAR z within 4 m, per frame).
-  * condition name: 'y{psi:+d}_z{dz:+.1f}', e.g. y+10_z+0.0 or y+0_z-1.0; y+0_z+0.0 is the recorded pose.
-  * "lateral + yaw": the real ADJACENT-lane pose (Para-Lane cross-lane pairs) with the same yaw rotation applied.
-
-Warps from the recorded pose 0 (real frame, 0-deviation render) to the deviated pose 1:
-  H = K [ R1^T R0 - R1^T (C0 - C1) n0^T / h ] K^-1,   n0 = R0^T e_z (world up in camera-0 coordinates)
-  * pure yaw (C1 = C0): H = K R1^T R0 K^-1. This is EXACT for every scene point, whatever its depth, because the
-    camera rotates about its optical center (no parallax). Only pixels whose source falls outside the recorded frame are
-    unknown (invalid). A real vehicle turns about its rear axle, which adds a lateral shift of L sin(psi) (not modeled
-    here; that is what the lateral + yaw condition probes).
-  * height change: the plane-induced homography of the road plane z = ground (normal world z). Exact for points ON the
-    road (lane paint, road texture), wrong for anything above it (cars, poles, buildings) -> only road-region
-    metrics are computed against the warped real frame for this axis.
-"""
+"""Pose conventions (OpenCV camera, world z up) and the homographies for the heading and camera-height warps.
+Yaw warps are exact for every point; height warps are exact only on the road plane."""
 import numpy as np
 import cv2
 
@@ -55,11 +35,8 @@ def homography(K, c2w0, c2w1, h=None):
 
 
 def warp_img(img, Hm, interp=cv2.INTER_LANCZOS4):
-    """Warp an image of pose 0 into pose 1. Returns (warped, valid) with valid = the source pixel lies inside the frame.
-    Lanczos-4, not bilinear: bilinear resampling blurs the pseudo-ground truth (a real frame warped there and back loses
-    to 31.9 dB, Lanczos-4 to 41.9 dB on scene_16), which made renders look ~0.8 dB BETTER at +-5-10 deg yaw than at 0 deg
-    on the same content; with Lanczos-4 the raw render scores the same at 0 and 5-10 deg (25.75 vs 25.78 dB;
-    results/heading/checks.json)."""
+    """Warp an image of pose 0 into pose 1 with Lanczos-4, since bilinear blurs the pseudo-ground truth.
+    Returns (warped, valid), where valid marks pixels whose source lies inside the frame."""
     h, w = img.shape[:2]
     out = cv2.warpPerspective(img, Hm, (w, h), flags=interp, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
     valid = cv2.warpPerspective(np.ones((h, w), np.uint8), Hm, (w, h), flags=cv2.INTER_NEAREST,

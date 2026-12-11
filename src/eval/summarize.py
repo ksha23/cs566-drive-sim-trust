@@ -1,10 +1,5 @@
-"""Summarize per-image eval rows (evaluate.py output, optionally merged with NTL-IoU rows) into a table of
-mean and 95% bootstrap CI per (offset bin, method). Two bootstraps: over frames (default), and over
-(scene, src->dst) sequences ("cluster" CI, more honest because neighboring frames are correlated).
-
-usage: scripts/lib/py.sh src/eval/summarize.py <out_prefix> <eval_rows.json> [more.json ...]
-writes <out_prefix>.csv (long format) and <out_prefix>.md (compact table)
-"""
+"""Summarize per-image rows into means with 95% bootstrap intervals per offset bin and method, over frames and over sequences.
+Usage: scripts/lib/py.sh src/eval/summarize.py <out_prefix> <eval_rows.json> [more.json ...]"""
 import json, sys
 import numpy as np
 import pandas as pd

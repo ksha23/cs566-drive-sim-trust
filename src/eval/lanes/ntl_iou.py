@@ -1,26 +1,5 @@
-"""Lane agreement between a render (raw / fixed) and the REAL image at the same pose (NTL-IoU style).
-
-ReconDreamer's NTL-IoU compares lanes detected on the novel-trajectory render with reference lanes. Para-Lane has no
-HD-map lanes, but it has the REAL image of the adjacent lane at the same pose, so the reference is CLRNet's detection on
-that real image (same detector, same settings, same crop).
-
-Definitions (per image pair; lanes from src/eval/lanes/clrnet_infer.py, in original-image pixels):
-  * rasterize every lane polyline with thickness t = 30 px at CULane scale (1640 px wide), i.e. 30*W/1640 px
-    (~17.6 px at W=960); only rows inside CLRNet's field of view (the band reported by clrnet_infer) exist for both.
-  * NTL-IoU = |M_render AND M_real| / |M_render OR M_real| of the union-of-lanes masks.
-    Both empty -> undefined (NaN, excluded from means); exactly one empty -> 0.
-  * Per-lane matching exactly like the CULane metric: IoU between individual rasterized lanes, Hungarian matching,
-    a match with IoU >= 0.5 is a TP; unmatched render lanes are FP (hallucinated lanes), unmatched real lanes FN.
-    lane_prec = TP/(TP+FP), lane_rec = TP/(TP+FN), lane_f1 per image (NaN if both have no lanes). The dataset-level
-    CULane F1 (sum TP/FP/FN over images) is printed in the summary.
-  * n_lanes_render - n_lanes_real (count bias) is also stored.
-
-usage (main env):
-  python ntl_iou.py --pairs PAIRS_ROOT --scene scene_16 --real real.json --method raw=raw.json \
-      --method difix=difix.json ... --out rows.json [--stride 2]
-Row keys: method, scene, src, dst, ts, offset_m, onpath + metrics (merge with src/eval/evaluate.py rows on
-(method, scene, src, dst, ts)).
-"""
+"""Lane agreement between a render and the real photo at the same pose: NTL-IoU and CULane-style lane F1 (IoU >= 0.5).
+Usage: python ntl_iou.py --pairs PAIRS_ROOT --scene scene_16 --real real.json --method raw=raw.json ... --out rows.json"""
 import argparse, json, os, sys
 import numpy as np
 import cv2

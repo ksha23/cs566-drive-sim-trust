@@ -1,22 +1,5 @@
-"""Render each test-scene lane splat at heading (yaw) and camera-height deviations (proposal step 1; conventions in
-src/eval/heading_geom.py).
-
-Frames and conditions (per scene, per source lane A):
-  on-path   A's HELD-OUT frames (every 8th, never trained on; the 0 m rows of the lateral table), rendered at
-            yaw in --yaws (dz = 0) and dz in --dzs (yaw = 0)
-  cross     lateral + yaw: lane A's splat at lane B's REAL poses (the cross-lane eval pairs, every --cross_stride-th
-            of the stride-2 eval subset) with yaw in --cross_yaws
-The recorded-pose condition y+0_z+0.0 is not re-rendered: its directory is a symlink to the existing 'full' pair
-renders, so the 0-deviation outputs of every fixer are exactly the ones behind the lateral results.
-
-Output root <out> (default $CS566D_DATA/heading):
-  <scene>/render/<A>_to_<B>/<cond>/<ts>.png, <scene>/real -> pairs real, <scene>/fg -> pairs fg
-  <scene>/meta.json: [{scene, src, dst, ts, cond, yaw, dz, axis, offset_m, onpath, path, real, fg, zero, c2w0, c2w1, K, cam_h}]
-    axis = yaw | height | lateral_yaw;  zero = path of the same frame at y+0_z+0.0;  c2w0 = recorded pose.
-
-usage: scripts/lib/py.sh src/splats/render_deviation.py <scene> [--yaws -15,-10,-5,5,10,15] [--dzs -1,-0.5,0.5,1]
-                                                          [--cross_yaws -10,10] [--cross_stride 3]
-"""
+"""Render each test-scene lane splat at heading and camera-height deviations (conventions in src/eval/heading_geom.py).
+Usage: scripts/lib/py.sh src/splats/render_deviation.py <scene> [--yaws ...] [--dzs ...] [--cross_yaws ...] [--cross_stride 3]"""
 import argparse, json, os
 import numpy as np
 import torch

@@ -1,9 +1,5 @@
-"""How often is paint precision exactly 0, and does excluding those frames change the comparison with the raw render?
--> results/final/paint_prec_zero.csv
-mark_agree() (evaluate.py) gives precision 0 when no rendered paint pixel lies within 3 px of real paint, which includes
-renders with no detected paint at all. CPU only; reads the per-image rows that final_report.py pools.
-usage: scripts/lib/py.sh src/eval/paint_prec_zero.py
-"""
+"""How often paint precision is exactly 0, and whether excluding those frames changes the comparison with the raw render.
+Usage: scripts/lib/py.sh src/eval/paint_prec_zero.py"""
 import numpy as np
 import pandas as pd
 

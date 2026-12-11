@@ -1,18 +1,5 @@
-"""Validation of our hybrid renderer (splats.own_render) against gsplat (splats.gs.render) and of both against the
-pure-PyTorch reference (splats.torch_ref_render), on D's real fitted splats.
-
-  1. SH: our eval_sh vs gsplat's spherical_harmonics kernel (values + gradients, degrees 0-3, random input).
-  2. Full frames (960x540): for each scene, lane clip_0's splat rendered at real poses of the 0 m (held-out on-path),
-     ~3 m and ~6 m lanes (4 frames per bin, evenly spaced): max / mean |diff| of RGB, alpha, depth (pixels with
-     alpha > 0.5 in both), PSNR(own vs gsplat); gradient cosine (and norm ratio) for a photometric loss
-     (masked L1 vs the real image) w.r.t. means, log-scales, quats, logit-opacities, sh0, shN, sky texture and the
-     camera pose (c2w); screen-space mean gradients / radii that DefaultStrategy consumes; ms per frame
-     (forward only, as for evaluation renders; forward+backward, as in training) and peak extra memory.
-  3. 64x64 crops: reference vs gsplat vs own (values and gradients).
-Writes <out>/check.json and side-by-side images <out>/vis_*.jpg.
-
-usage: scripts/lib/py.sh src/splats/own_render_check.py <out_dir> [--scenes scene_16,scene_17] [--per_bin 4]
-"""
+"""Validation of our renderer against gsplat, and of both against the pure-PyTorch reference (values, gradients, speed, memory).
+Usage: scripts/lib/py.sh src/splats/own_render_check.py <out_dir> [--scenes scene_16,scene_17] [--per_bin 4]"""
 import argparse, json, os, time
 import numpy as np
 import torch

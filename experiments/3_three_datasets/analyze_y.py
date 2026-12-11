@@ -1,7 +1,5 @@
-"""PLAN_3 analysis (written 2026-12-02 before any PLAN_3 result existed). Same loaders and estimators as collect_x.py.
-Para-Lane: paired per-road differences, 95% bootstrap over lane-pair sequences, other-day roads primary.
-US/India: paired item differences, mean over places, 95% bootstrap over items within places.
-usage: analyze_y.py out.json   (missing arms are reported as not finished)"""
+"""PLAN_3 analysis, written before any PLAN_3 result existed, with the estimators of collect_x.py.
+Usage: analyze_y.py out.json (missing arms are reported as not finished)."""
 import json, os, sys
 exec(open(os.path.expanduser("~/cs566/scratch_reftest/analyze_rest.py")).read().split("print(\"sanity")[0])
 T = os.path.expanduser("~/cs566/scratch_reftest")

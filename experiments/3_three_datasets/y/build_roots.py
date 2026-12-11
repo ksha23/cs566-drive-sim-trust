@@ -1,5 +1,4 @@
-"""Training roots for PLAN_3 (A, B, C1). Items built exactly as x3_prepare.py (variant full, not on-path test).
-Each root links the data folders it needs; meta dirs: scene_19..24 (Para-Lane), us_<place>, in_<place>, or tr<j> (C1)."""
+"""Training roots for PLAN_3 (A, B, C1), with items built as in x3_prepare.py; each root links the data folders it needs."""
 import json, os
 Y = os.path.expanduser(os.environ.get("YROOT", "~/cs566/D/y")); D = os.path.expanduser(os.environ.get("YDATA", f"{Y}/data"))
 E = json.load(open(f"{D}/euvs/out/L3/meta_all.json"))

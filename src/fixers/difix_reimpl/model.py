@@ -1,19 +1,5 @@
-"""Our re-implementation of the Difix single-step fixer (Difix3D+, arXiv 2503.01774, Sec. 4.1), written from the paper.
-
-Architecture (paper -> this file):
-  * base: pretrained SD-Turbo (tokenizer, CLIP text encoder, VAE, U-Net, noise schedule); prompt "remove degradation".
-  * single-step denoising: the VAE latent of the degraded render is treated as a noisy latent at tau = 200
-    (timestep index 199 of 1000); the U-Net predicts epsilon and we take the one-step x0 estimate
-    z0 = (z_t - sqrt(1 - abar_t) * eps) / sqrt(abar_t).  (No extra noise is added to z_t.)
-  * reference-view mixing: in every U-Net transformer block the self-attention runs jointly over the V views of a
-    sample: tokens are rearranged (b v) n c -> b (v n) c before attention and back afterwards, so the layer inherits
-    the pretrained 2D self-attention weights (implemented as an attention processor, `MultiViewAttnProcessor`).
-  * VAE: encoder frozen; decoder LoRA-tuned (rank 4) and given encoder->decoder skip connections (1x1 convs from the
-    encoder's down-block inputs to the decoder's up-block inputs, as in Pix2pix-Turbo, which the paper follows).
-  * U-Net: fully fine-tuned.
-The released Difix code builds the same architecture (Difix3D/src/model.py + mv_unet.py); this file does not import
-it. Differences in detail are listed in docs/IMPLEMENTATION_NOTES_difix.md.
-"""
+"""Our re-implementation of the Difix one-step fixer (Difix3D+, Sec. 4.1), written from the paper on top of SD-Turbo.
+Differences from the released code are listed in docs/IMPLEMENTATION_NOTES_difix.md."""
 import torch
 import torch.nn as nn
 import torch.nn.functional as F

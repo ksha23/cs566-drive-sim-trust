@@ -1,15 +1,5 @@
-"""Reference views for reference-view fixers in the HUGSIM closed loop: every recorded frame of the three front
-cameras rendered at its recorded pose. This is the simulator's counterpart of the reference used on Para-Lane (the
-real source-lane frame nearest to the target pose); nta_iou.py likewise uses the on-path render as Difix-ref's reference.
-At each closed-loop step fixer_server.py --refs picks the recorded frame nearest to the ego position.
-
-Output <out>/<scene>/<CAM>/<i:05d>.png (recorded frame i, cameras in timestamp order) and <out>/<scene>/path.npy:
-the recorded front-camera path in the simulator's ground (x, z) coordinates (ground_param.pkl, as in
-route_deviation.py), one row per frame i. The script checks that the frames and the path have the same count and
-matching step lengths.
-usage (HUGSIM pixi env, GPU): cd $CS566D_SMOKE/HUGSIM && pixi run python <repo>/src/hugsim/render_refs.py \
-        --scenes scene-0064,scene-0071,scene-0167,scene-0383,scene-0661
-"""
+"""Reference views for the HUGSIM closed loop: every recorded front-camera frame rendered at its recorded pose, plus the recorded path.
+Usage (HUGSIM pixi env): pixi run python <repo>/src/hugsim/render_refs.py --scenes scene-0064,..."""
 import argparse, json, os, pickle, sys
 import numpy as np
 import torch

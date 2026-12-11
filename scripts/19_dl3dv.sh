@@ -1,11 +1,5 @@
 #!/bin/bash
-# Stage 19: DL3DV validation of our Difix reimplementation [1] against the official trainer and the released weights
-# (docs/difix_reimpl_validation.md). DL3DV is gated; the account is authorized for DL3DV/DL3DV-10K-Sample only.
-#   download          11 sample scenes (COLMAP + images_4)                                      (CPU)
-#   fit 30|60         sparse-reconstruction + underfitting pairs at stride S for every scene      (one GPU job per S)
-#   json              pair JSONs + split                                                         (CPU)
-#   ours448 | official448 | oursref    matched training runs (one GPU job each, <= 60 min, resumable)
-#   eval              every model on the held-out TEST scenes + the VAL scene, metrics            (GPU job(s))
+# Stage 19: DL3DV check of our Difix re-implementation (docs/difix_reimpl_validation.md); steps: download, fit, json, ours448, official448, oursref, eval.
 source "$(dirname "$0")/lib/env.sh"; cd "$REPO"
 DL=$DATA/dl3dv; SRC=$DL/DL3DV-10K-Sample; DX=$DATA/difix_reimpl; H=src/fixers/difix_reimpl
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True

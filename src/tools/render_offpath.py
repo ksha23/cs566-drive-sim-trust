@@ -1,15 +1,5 @@
-"""Render a fitted street splat along its recorded lane, displaced sideways / turned / raised (command-line tool).
-
-Every recorded pose of <clip> (or every --every-th) is shifted by --lateral meters along the camera's horizontal
-right axis (+ = LEFT, the convention of the results), rotated by --yaw degrees about the world up axis through the
-camera center (+ = left) and raised by --dz meters; the splat is rendered there at 960x540. No real image exists at
-these poses unless another Para-Lane lane drove there (see src/pairs/render_pairs.py for the scored renders).
-
-usage: scripts/lib/py.sh src/tools/render_offpath.py <scene> <clip> <splat.pt> <out_dir> [--lateral 3.0] [--yaw 0]
-                                                     [--dz 0] [--every 4]
-example: scripts/lib/py.sh src/tools/render_offpath.py scene_16 clip_0 $CS566D_DATA/splats/scene_16/clip_0/splat.pt \
-             /tmp/offpath_3m --lateral 3.3
-"""
+"""Render a fitted splat along its recorded lane, shifted sideways (+ = left), turned or raised.
+Usage: scripts/lib/py.sh src/tools/render_offpath.py <scene> <clip> <splat.pt> <out_dir> [--lateral 3.0] [--yaw 0] [--dz 0] [--every 4]"""
 import argparse, json, os
 import numpy as np
 import torch

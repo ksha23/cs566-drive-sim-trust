@@ -1,13 +1,5 @@
-"""Pure-PyTorch reference rasterizer: no gsplat at all. Slow (Python loop over depth chunks), so it is only for
-correctness checks on small crops (e.g. 64x64); see src/splats/own_render_check.py and docs/own_renderer.md.
-
-Pipeline: our projection / SH color from `splats.own_render` -> tile binning written here (same tile bounds as
-gsplat's isect_tiles) -> one global sort by (tile, depth) -> per-tile padded index table -> front-to-back alpha
-compositing in chunks of K Gaussians, all in autograd. Compositing follows gsplat's rasterize_to_pixels exactly:
-  sigma = 1/2 d^T Conic d (d = center - pixel center), alpha = min(0.999, o exp(-sigma)),
-  skip if sigma < 0 or alpha < 1/255, stop the pixel (exclusive) once T (1 - alpha) <= 1e-4.
-Ported from our proposal-C prototype (src/gslam/torchgs_ref.py), adapted to D's parameterization and gsplat 1.4.
-"""
+"""Pure-PyTorch reference rasterizer without gsplat, slow and only for correctness checks on small crops.
+Compositing follows gsplat's rasterize_to_pixels exactly; see docs/own_renderer.md."""
 import math
 import torch
 import torch.nn.functional as F
@@ -42,7 +34,7 @@ def bin_tiles(mean2d, radius, depth, width, height, ts=TILE):
 
 
 def composite(mean2d, conic, feats, opac, table, count, tw, th, width, height, ts=TILE, chunk=64):
-    """Front-to-back alpha compositing. feats (M,D). Returns image (H,W,D) and alpha (H,W)."""
+    """Front-to-back alpha compositing of feats (M,D); returns image (H,W,D) and alpha (H,W)."""
     dev, (M, D) = mean2d.device, feats.shape
     # an extra "empty" Gaussian at index M (zero opacity) fills the padding of the table
     mean2d = torch.cat([mean2d, mean2d.new_zeros(1, 2)]); conic = torch.cat([conic, conic.new_ones(1, 3)])

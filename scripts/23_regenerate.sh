@@ -1,12 +1,5 @@
 #!/bin/bash
-# Stage 23: regenerate every summary, table, figure and the headline numbers from the per-image results (CPU only,
-# about 30 minutes). Run after stages 18 and 22 (and their 'collect' step when part ran on a cluster).
-#   results/eval_more      pooled lateral metrics over the eight roads (more_scenes_summary.py)
-#   results/hugsim         closed-loop scores and route deviation
-#   results/heading        heading / camera-height tables and figure
-#   results/faithfusion    information-gain AUROC over the eight roads; EIG- vs flat-weighted update per road
-#   results/final          report tables and figures, robustness checks, key_numbers.json (talk and webpage)
-# usage: bash scripts/23_regenerate.sh
+# Stage 23: regenerate every summary, table, figure and headline number from the per-image results (CPU, about 30 minutes).
 source "$(dirname "$0")/lib/env.sh"; cd "$REPO"
 export CUDA_VISIBLE_DEVICES=
 set -e

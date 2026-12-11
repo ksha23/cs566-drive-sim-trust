@@ -1,7 +1,5 @@
-"""Draw CLRNet lanes on real vs. render/fixed images side by side.
-usage: python vis_lanes.py <out.jpg> <real_json> <real_img_root> <name>=<json>=<img_root> ... --keys k1,k2  (keys = meta 'path')
-       real key is derived from the meta item; or pass explicit image pairs with --pairs real_key:render_key,...
-"""
+"""Draw CLRNet lanes on real and rendered images side by side.
+Usage: python vis_lanes.py <out.jpg> <real_json> <real_img_root> <name>=<json>=<img_root> ... --keys k1,k2"""
 import argparse, json, os
 import numpy as np
 import cv2

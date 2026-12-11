@@ -1,5 +1,5 @@
-"""Analysis of experiments 3-6 (written before their results were read). Frames: one lane over (2,825). Paired differences are
-means over roads of per-road means with 95% bootstrap over lane-pair sequences within roads; per-road values are printed."""
+"""Analysis of experiments 3-6, written before their results were read.
+Paired differences are per-road means with 95% bootstrap intervals over lane-pair sequences."""
 import json, os, glob
 import numpy as np
 from eval.more_scenes_summary import load_rows

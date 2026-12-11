@@ -1,26 +1,5 @@
-"""Our own Gaussian-splat renderer (hybrid): a drop-in replacement for `splats.gs.render`.
-
-What is OURS (plain PyTorch, so autograd differentiates it and every line can be read and explained):
-  * camera chain: world -> camera transform (viewmat = inverse of the camera-to-world pose),
-  * 3D covariance Sigma = R S S^T R^T from the wxyz quaternion and the log-scales (rotated to the camera),
-  * EWA splatting: 2D covariance J W Sigma W^T J^T with the perspective Jacobian J (with gsplat's clamp of
-    off-screen centers), the low-pass dilation (+eps2d on the diagonal, gsplat's "classic" mode as D uses;
-    the "antialiased" opacity compensation is also written out), the conic (inverse 2D covariance),
-  * culling: near/far plane, degenerate (non-positive-definite) 2D covariance, 3-sigma pixel radius, off-screen,
-  * view-dependent color: degree-0..3 real spherical harmonics -> RGB (+0.5, clamped at 0, as gsplat),
-  * expected depth (alpha-normalized), and the learnable sky environment map composited behind the splat
-    with (1 - alpha), exactly as `splats.gs.render` does.
-What is gsplat's (CUDA kernels, used as black boxes):
-  * `isect_tiles` + `isect_offset_encode`: which 16x16 pixel tiles each projected Gaussian touches, and the
-    sort of all (tile, depth) pairs,
-  * `rasterize_to_pixels`: per-pixel front-to-back alpha compositing and its backward pass (returns gradients
-    w.r.t. our 2D means, conics, colors and opacities; autograd carries them back through our code).
-
-The output (rgb, alpha, depth, info) has the same meaning as `splats.gs.render`, and `info` carries the fields
-gsplat's DefaultStrategy reads for densification ("means2d" [1,N,2] with a retained gradient, "radii" [1,N],
-"width", "height", "n_cameras", "gaussian_ids"), in gsplat's non-packed layout, so `fit_splat.py` can train with it.
-Validated against gsplat and against the pure-PyTorch reference `splats.torch_ref_render`: docs/own_renderer.md.
-"""
+"""Our own Gaussian-splat renderer, a drop-in replacement for `splats.gs.render`: projection, covariance, culling and SH color in PyTorch.
+gsplat's CUDA kernels do the tile sorting and alpha compositing; validation is in docs/own_renderer.md."""
 import math
 import torch
 import torch.nn.functional as F
@@ -56,8 +35,8 @@ def small_matmul(A, B):
 
 
 def eval_sh(degree, dirs, coeffs):
-    """View-dependent color from real SH. dirs (N,3) viewing directions (camera -> Gaussian, any length),
-    coeffs (N,16,3). Only the first (degree+1)^2 coefficients are used. Returns (N,3)."""
+    """View-dependent color from real SH: dirs (N,3) viewing directions, coeffs (N,16,3), of which the first (degree+1)^2 are used.
+    Returns (N,3)."""
     x, y, z = F.normalize(dirs, dim=-1).unbind(-1)
     basis = [torch.full_like(x, SH_C0)]
     if degree >= 1:
@@ -77,29 +56,19 @@ def eval_sh(degree, dirs, coeffs):
 def project(means, quats, log_scales, viewmat, K, width, height, eps2d=EPS2D, near=NEAR, far=FAR,
             antialiased=False):
     """EWA projection of the Gaussians in front of the camera, with gsplat's culling rules.
-
-    Returns a dict over the M Gaussians that survive culling:
-      idx (M,) indices into the N input Gaussians, mean2d (M,2) pixel centers, conic (M,3) = upper triangle
-      (a, b, c) of the inverse 2D covariance, depth (M,) camera z, radius (M,) int32 pixel radius,
-      comp (M,) opacity compensation (1 unless antialiased).
-    """
+    Returns a dict over the surviving Gaussians: idx, mean2d, conic, depth, radius and comp (opacity compensation)."""
     R, t = viewmat[:3, :3], viewmat[:3, 3]
-    # 1) world -> camera for the centers. Culling by depth first (no gradient needed for the decision), so the
-    #    heavier covariance math below only runs on Gaussians between the near and far planes.
+    # 1) world -> camera; cull by depth first so the covariance math only runs between the near and far planes
     z_all = means.detach() @ R.detach()[2] + t.detach()[2]
     idx = torch.nonzero((z_all > near) & (z_all < far)).squeeze(1)
     p_cam = (means[idx][:, None, :] * R).sum(-1) + t                 # (M,3) = R p + t, differentiable in means and pose
     x, y, z = p_cam.unbind(-1)
 
-    # 2) 3D covariance Sigma = R_g S S^T R_g^T = A A^T with A = R_g S (the Gaussian's scaled principal axes as
-    #    columns; R_g from the quaternion, S = diag(exp(log-scale))). Rotated into the camera frame:
-    #    Sigma_c = R Sigma R^T = (R A)(R A)^T, so we only rotate the three axes.
+    # 2) 3D covariance Sigma = A A^T with A = R_g S, rotated into the camera frame by rotating the three axes
     A = quat_to_rotmat(quats[idx]) * torch.exp(log_scales[idx])[:, None, :]  # (M,3,3): R_g @ diag(s)
     A_cam = small_matmul(R, A)                                       # (M,3,3)
 
-    # 3) EWA: linearize the perspective projection u = fx x/z + cx, v = fy y/z + cy at the center.
-    #    Jacobian J = [[fx/z, 0, -fx x/z^2], [0, fy/z, -fy y/z^2]]. As in 3DGS/gsplat, x/z and y/z are clamped
-    #    to 1.3x the field of view so centers far off-screen do not get a huge, unstable Jacobian.
+    # 3) EWA: Jacobian of the perspective projection at the center, with x/z and y/z clamped to 1.3x the field of view
     fx, fy, cx, cy = K[0, 0], K[1, 1], K[0, 2], K[1, 2]
     lim_x_pos = (width - cx) / fx + 0.3 * (0.5 * width / fx)
     lim_x_neg = cx / fx + 0.3 * (0.5 * width / fx)
@@ -117,9 +86,7 @@ def project(means, quats, log_scales, viewmat, K, width, height, eps2d=EPS2D, ne
     c0 = (T[:, 1] * T[:, 1]).sum(-1)
     mean2d = torch.stack([fx * x / z + cx, fy * y / z + cy], -1)     # (M,2) pixel coordinates
 
-    # 4) low-pass dilation: every splat covers at least ~a pixel (a pixel-sized box filter, approximated by a
-    #    Gaussian of variance eps2d). "antialiased" mode (Mip-Splatting) also scales opacity by
-    #    sqrt(det before / det after) so dilation does not brighten small splats; D uses "classic" (no scaling).
+    # 4) low-pass dilation by eps2d; "antialiased" mode also rescales opacity, D uses "classic"
     a, c = a0 + eps2d, c0 + eps2d
     det = a * c - b * b
     comp = torch.sqrt(((a0 * c0 - b * b) / det).clamp(min=0)) if antialiased else torch.ones_like(det)
@@ -163,8 +130,7 @@ def render(params, sky, c2w, K, sh_degree=3, cam_dirs=None, with_depth=False, wi
     feats = torch.cat([rgb_g, pr["depth"][:, None]], -1) if with_depth else rgb_g
     opac = torch.sigmoid(params["opacities"][idx]) * pr["comp"]
 
-    # scatter the M visible Gaussians into dense (1,N,...) tensors: gsplat's non-packed layout. Culled Gaussians
-    # get radius 0 (skipped by the kernels) and zero gradients, exactly as with gsplat.rasterization(packed=False).
+    # scatter the visible Gaussians into gsplat's non-packed (1,N,...) layout; culled ones get radius 0
     def dense(v, fill=0.0):
         out = v.new_full((N,) + v.shape[1:], fill)
         return out.index_put((idx,), v)[None]

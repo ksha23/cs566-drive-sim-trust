@@ -1,8 +1,5 @@
-"""Render an alternative splat of lane A (e.g. the road-surface-prior fit) at the eval poses of the scene's 'full'
-pairs (other lanes' real poses + A's held-out poses) and write it as a pseudo-method <fixed>/<method>/... so
-evaluate.py can score it like a fixer output.
-usage: scripts/lib/py.sh src/splats/render_method.py <scene> <clip> <splat.pt> <method_name>
-"""
+"""Render another splat of lane A (e.g. the road-prior fit) at the eval poses and write it as a pseudo-method for evaluate.py.
+Usage: scripts/lib/py.sh src/splats/render_method.py <scene> <clip> <splat.pt> <method_name>"""
 import json, os, sys
 import numpy as np
 import torch

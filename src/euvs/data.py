@@ -1,14 +1,4 @@
-"""EUVS [6] scene loader: COLMAP binary model (cameras.bin / images.bin / points3D.bin), train/test lists, images,
-movable-object masks. Images are resized to a working size of width 960 (height rounded to a multiple of 32; the
-pinhole K is scaled per axis, so the resize is exact).
-
-EUVS scene layout (as downloaded by src/euvs/download.py):
-  <scene>/<inner>/{images/*.jpg, sparse/0/*.bin, train_set.txt, test_set.txt, geo_registration/, poses/}
-  MARS (Setting3) names: trav_<T>_channel_<C>_img_<N>.jpg ; the test set is a held-out TRAVERSAL (another route
-  through the same place), all channels.
-Dynamic masks: EUVS masks movable objects with Grounded-SAM-2 (not shipped); we use YOLO11m-seg instance masks
-(person, bicycle, car, motorcycle, bus, truck, train), dilated 9 px like the Para-Lane masks, cached as PNGs.
-"""
+"""EUVS scene loader: COLMAP model, train/test lists, images resized to width 960, and YOLO11m-seg movable-object masks."""
 import glob, os, struct
 import numpy as np
 from PIL import Image
@@ -160,9 +150,7 @@ def rel_pose_stats(sc):
 
 
 def align_metric(sc):
-    """Similarity (Umeyama) from the COLMAP frame to the scene's geo_registration positions (metric, local frame with
-    constant height for MARS), applied in place to poses and points -> meters, and the ground plane horizontal.
-    The up direction is then fixed so that cameras' -y axes point to +z. Returns the scale (m per SfM unit)."""
+    """Align the COLMAP frame to the scene's metric geo-registration (Umeyama, z up), in place; returns the scale in m per SfM unit."""
     g = {}
     for l in open(f"{sc['root']}/geo_registration/geo_registration.txt"):
         p = l.split()

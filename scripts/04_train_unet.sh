@@ -1,7 +1,5 @@
 #!/bin/bash
-# Stage 4: our fixer (smaller version, from scratch) = compact residual U-Net, 1800 steps each:
-# {base (L1+LPIPS), +HF (Sobel high-frequency loss)} x seeds {0,1}; +HF+GAN is stage 4b (scripts/04b_train_unet_gan.sh).
-# Grouped into two GPU jobs (<= 60 min); running two concurrently OOMs the 24 GB card.
+# Stage 4: train the small residual U-Net baseline (two losses x two seeds, two GPU jobs); +HF+GAN is stage 4b.
 source "$(dirname "$0")/lib/env.sh"; cd "$REPO"
 TRAIN=scene_20,scene_21,scene_22,scene_23,scene_24; VAL=scene_19; STEPS=${STEPS:-1800}
 run() {  # name w_hf w_gan seed
@@ -10,8 +8,7 @@ run() {  # name w_hf w_gan seed
 }
 $GJ bash -c "$(run base 0 0 0) $(run base 0 0 1)"
 $GJ bash -c "$(run hf 0.5 0 0) $(run hf 0.5 0 1)"
-# val-based selection over all trained configs (incl. stage 4b's +HF+GAN): config with the best mean val LPIPS over
-# seeds, seed 0 -> results/training/selected_ours.txt (re-run this block after stage 4b)
+# Select the config with the best mean validation LPIPS over seeds (rerun after stage 4b).
 mkdir -p results/training
 $PY - <<'PY' | tee results/training/selected_ours.txt
 import json, glob, os, collections

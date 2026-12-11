@@ -1,9 +1,5 @@
-"""Image metrics of several fixers on the held-out VAL triplets (PSNR / SSIM / LPIPS-Alex vs. the real target,
-movable objects pasted from the target; plus distribution metrics FID and KID over the set, torch-fidelity).
-usage: python val_metrics.py out.json name=dir [name=dir ...]      (dir holds <key>.png; name "raw" = the renders)
-       PAIRS_JSON=<json> TARGETS_DIR=<dir> python val_metrics.py ...  (another pairs JSON, e.g. DL3DV; default: driving)
-Also writes per-image rows (<out>_rows.json) so CIs can be bootstrapped (e.g. over scenes).
-"""
+"""Image metrics (PSNR, SSIM, LPIPS, FID, KID) of several fixers on the held-out triplets, with per-image rows for bootstrapping.
+Usage: python val_metrics.py out.json name=dir [name=dir ...]"""
 import json, os, sys, tempfile
 import numpy as np
 import torch

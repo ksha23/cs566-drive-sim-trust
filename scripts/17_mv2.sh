@@ -1,14 +1,5 @@
 #!/bin/bash
-# Stage 17: MV2 [9] car <-> scooter (lateral offset + camera height, REAL ground truth; transfer to India / GoPro).
-# docs/mv2.md.
-#   download                  car front camera + scooter of every sequence (HF sanjay810/mv2-dataset, academic use)
-#   masks <seq...>            YOLO11m-seg movable-object masks (GPU job)
-#   geom <seq...>             triangulation with the given poses, road plane, camera heights, metric scale (CPU)
-#   fit <seq> <dir>           splat on one vehicle, render the other + own held-out frames (GPU job; dir car2scooty|scooty2car)
-#   fitall                    every sequence x direction (GPU jobs)
-#   fix <dir> <method>        one fixer on all renders of a direction (GPU job, resumable);  fixall
-#   lanes <dir>               CLRNet on real + every method (GPU job; horizon = median per vehicle)
-#   eval <dir>; summary       metrics (GPU job) and tables
+# Stage 17: MV2 car and scooter views (docs/mv2.md); steps: download, masks, geom, fit, fitall, fix, fixall, lanes, eval, summary.
 source "$(dirname "$0")/lib/env.sh"; cd "$REPO"
 O=$DATA/mv2/out; F=$DATA/mv2/fixed
 SEQS=${SEQS:-"seq1 seq2 seq3 seq4 seq5"}; DIRS="car2scooty scooty2car"

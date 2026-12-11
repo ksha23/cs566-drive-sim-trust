@@ -1,8 +1,5 @@
 #!/bin/bash
-# Stage 1: download + extract Para-Lane scenes. Para-Lane (CC BY-NC) is a 335-part split ZIP on ModelScope; each scene
-# is a contiguous byte range, so we fetch only its parts plus the two parts holding the ZIP index (333, 334).
-# Part ranges per scene: configs/paralane_scene_index.json.
-# usage: scripts/01_download_paralane.sh scene_20 scene_22 ...
+# Stage 1: download only the needed parts of the Para-Lane split ZIP. usage: scripts/01_download_paralane.sh scene_20 scene_22 ...
 source "$(dirname "$0")/lib/env.sh"; cd "$REPO"
 P=$DATA/paralane/parts; mkdir -p $P
 parts=$($PY - "$@" <<'PY'

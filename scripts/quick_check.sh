@@ -1,10 +1,5 @@
 #!/bin/bash
-# Quick check without datasets or a GPU (README, "Quick check"; a few minutes on a laptop CPU):
-#   1. regenerate the final tables, robustness checks and headline numbers (key_numbers.json) in results/final/ from the
-#      per-image result files that ship in results/, and compare every CSV, tables.md and key_numbers.json with the shipped copy (numbers to a relative 1e-9; CSV float
-#      formatting differs between pandas versions; the PNG figures are not compared)
-#   2. score the bundled example frame (examples/scene_17_frame) with the metrics of the results
-# usage: bash scripts/quick_check.sh        (PYTHON=... to choose the interpreter; requirements-cpu.txt)
+# Quick check without datasets or a GPU: rebuild the result tables and headline numbers, then score the example frame.
 set -e
 cd "$(dirname "$0")/.."
 export PYTHONPATH=$PWD/src${PYTHONPATH:+:$PYTHONPATH} CUDA_VISIBLE_DEVICES=

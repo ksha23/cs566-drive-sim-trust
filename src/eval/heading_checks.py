@@ -1,10 +1,4 @@
-"""Sanity checks of the heading axis, written to results/heading/checks.json (CPU):
-  zero_repro   the y+0_z+0.0 rows of every method vs. the lateral evaluation's rows of the same images
-               (results/eval/eval_scene_1[67]_a.json + difix_reimpl/nv_fixer files): max |difference| per metric
-  resampling   raw splat, scene_16, +-5/10 deg: PSNR of the render vs. the warped real frame and of the 0-deg render vs.
-               the real frame on the same content, and a real frame warped there and back, for bilinear vs. Lanczos-4
-usage: scripts/lib/py.sh src/eval/heading_checks.py
-"""
+"""Sanity checks of the heading axis (zero-deviation reproduction, resampling loss), written to results/heading/checks.json."""
 import glob, json
 import numpy as np
 import pandas as pd

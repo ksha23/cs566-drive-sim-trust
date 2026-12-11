@@ -1,10 +1,5 @@
-"""FaithFusion's EIG-weighted progressive update against the same update with a flat weight, over every road where both
-arms ran (results/faithfusion/{eval,ntl}_<scene>_ff.json, written by scripts/14_faithfusion.sh and stage 22 'ff').
-Per road: mean paired difference EIG - flat on the same images, with a bootstrap over that road's lane-pair sequences;
-over roads: mean of the per-road differences, bootstrap over roads. CPU only.
--> results/faithfusion/eig_vs_flat_roads.{csv,md}
-usage: scripts/lib/py.sh src/progressive/faithfusion/summary.py
-"""
+"""FaithFusion's EIG-weighted progressive update vs. the flat-weighted one, per road and over roads (results/faithfusion/eig_vs_flat_roads.{csv,md}).
+Usage: scripts/lib/py.sh src/progressive/faithfusion/summary.py"""
 import glob, json
 import numpy as np
 import pandas as pd

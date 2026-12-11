@@ -1,12 +1,5 @@
-"""Fixer server for HUGSIM closed loop: reads pickled {cam: HxWx3 uint8} from <dir>/fix_in, writes fixed images
-to <dir>/fix_out (named pipes). Runs in the Difix env (our Difix re-implementation: in its own venv, see
-closed_loop_fix.py) so the simulator env needs no diffusers.
-Reference-view fixers (difix_ref, difix_reimpl) need --refs <dir of render_refs.py>: the client then also sends the
-scene name and the ego's ground (x, z) position, and each camera gets the recorded frame nearest to that position.
-
-usage: scripts/lib/py.sh src/hugsim/fixer_server.py --dir <out> --method difix|difix_ft|<unet name> [--unet name=ckpt] [--difix_ft path]
-       [--difix_reimpl best.pt] [--refs $CS566D_DATA/hugsim/refs]
-"""
+"""Fixer server for the HUGSIM closed loop: reads camera images from <dir>/fix_in and writes fixed ones to <dir>/fix_out (named pipes).
+Usage: scripts/lib/py.sh src/hugsim/fixer_server.py --dir <out> --method difix|difix_ft|<unet name> [--refs DIR]"""
 import argparse, os, pickle, sys, time
 import numpy as np
 from PIL import Image

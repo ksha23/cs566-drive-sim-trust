@@ -1,22 +1,5 @@
-"""NTA-IoU (ReconDreamer, CVPR 2025) on HUGSIM offset renders, for raw renders and each fixer.
-
-ReconDreamer's NTA-IoU: project the 3D boxes of vehicles into the novel view -> 2D GT boxes; run a detector (YOLO11)
-on the novel-view render; for every GT box take the IoU with the best-matching vehicle detection (0 if none);
-average. (ReconDreamer's repo releases no standalone NTA-IoU script outside their Street Gaussians fork, so this is a
-re-implementation of the metric as described in the paper.) Vehicle classes: COCO car/motorcycle/bus/truck.
-We report mean over GT boxes, with a 95% bootstrap CI over frames (resampling frames, 2000 draws).
-
-Fixers (applied to the offset renders before detection):
-  raw        render as-is
-  difix      nvidia/difix, 1 step, zero-shot
-  difix_ref  nvidia/difix_ref; reference = HUGSIM's ON-PATH (0 m) render at the same timestamp (the best view a
-             simulator has of the logged path; we have no real images for most HUGSIM scenes)
-  difix_ft   Difix with our fine-tuned U-Net weights (--difix_ft path)
-  <name>     our compact U-Net fixer(s) (--unet name=path, repeatable)
-
-usage (difix env): scripts/lib/py.sh src/hugsim/nta_iou.py --renders $CS566D_DATA/hugsim/renders --scenes scene-0071,scene-0661 \
-        --methods raw,difix,difix_ref,ours --unet ours=$CS566D_DATA/fixers/base_s0/best.pt --out results/hugsim
-"""
+"""NTA-IoU (ReconDreamer's metric, re-implemented from the paper) on HUGSIM offset renders, for raw renders and each fixer.
+Usage: scripts/lib/py.sh src/hugsim/nta_iou.py --renders DIR --scenes a,b --methods raw,difix,... --out results/hugsim"""
 import argparse, json, os, sys, time
 import numpy as np
 import torch
@@ -151,8 +134,7 @@ def main():
                     r = yolo(p, verbose=False, conf=0.25)[0].boxes
                     k = [i for i, c in enumerate(r.cls.tolist()) if int(c) in VEH]
                     det = r.xyxy[k].cpu().numpy()
-                    # vehicles judged visible (not occluded) in the ON-PATH view, tracked into every offset view, so the
-                    # GT set does not depend on how well the offset render's geometry is reconstructed
+                    # GT set: vehicles visible in the on-path view, tracked into every offset view, so it does not depend on the offset render
                     ok = {g["id"] for g in rec["views"]["0"]["gt"] if g.get("vis") is None or g["vis"] >= a.min_vis}
                     gt = [g["box"] for g in v["gt"] if g["id"] in ok
                           and not (scene in a.static_scenes.split(",") and g.get("speed", 0) >= 0.5)]

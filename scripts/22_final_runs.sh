@@ -1,16 +1,5 @@
 #!/bin/bash
-# Stage 22: runs added for the final report (the plan in Section 4 of the mid-term report). Resumable: each step
-# leaves logs/final/<step>.done and is skipped once done. Every GPU step goes through $GJ exactly once (never nested:
-# the lock would deadlock).
-#   ref       released Difix-ref on scene_3, scene_4, scene_10, scene_11 (fix, metrics, lanes; stage 18 'ref')
-#   heading   heading + camera height on the six roads beyond scene_16/17 (render, six fixers, lanes, metrics; stage 15)
-#   ff        FaithFusion maps on those six roads; flat- and EIG-weighted progressive updates + metrics on scene_17 and
-#             the six (scene_16 was done by stage 14)
-#   closed    on-path reference views (src/hugsim/render_refs.py), then our Difix re-implementation in the closed loop
-#   collect   for steps run on a cluster (scripts/euler/: heading fixers on CL_HEADING, FaithFusion updates on CL_FF):
-#             once their outputs are copied back, the 0-deviation links, CLRNet lanes and metrics here
-#             (CL_HEADING= or CL_FF= collects only the other half)
-# usage: bash scripts/22_final_runs.sh <step>...      (progress: logs/final/queue.log)
+# Stage 22: final-report runs, resumable (logs/final/<step>.done). usage: bash scripts/22_final_runs.sh ref|heading|ff|closed|collect ...
 source "$(dirname "$0")/lib/env.sh"; cd "$REPO"
 L=logs/final; mkdir -p $L
 step() {

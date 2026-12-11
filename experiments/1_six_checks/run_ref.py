@@ -1,4 +1,4 @@
-"""Reference-photo test: rerun a reference-conditioned fixer with altered references. See PLAN.txt. Resumable."""
+"""Reference-photo test: rerun a reference-conditioned fixer with altered references (PLAN.txt; resumable)."""
 import json, os, sys, time, random
 import numpy as np, cv2, torch
 from PIL import Image

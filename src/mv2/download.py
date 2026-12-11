@@ -1,8 +1,5 @@
-"""Download MV2 [9] (HF sanjay810/mv2-dataset, academic use): the car's front camera and the scooter ("scooty") of every
-sequence (images, poses, intrinsics) plus per-sequence scale_factor / transform. Drone and car side views are skipped.
-Retries (the Hub rate-limits many small files; resumes where it stopped).
-usage: python src/mv2/download.py [seq ...]     (default: all sequences) -> $CS566D_DATA/mv2/raw
-"""
+"""Download the car front camera and scooter views of every MV2 sequence (HF sanjay810/mv2-dataset, academic use), with retries.
+Usage: python src/mv2/download.py [seq ...]"""
 import os, sys, time
 from huggingface_hub import snapshot_download
 if 'HF_TOKEN' not in os.environ and os.path.exists(os.path.expanduser('~/.cache/huggingface/token')):

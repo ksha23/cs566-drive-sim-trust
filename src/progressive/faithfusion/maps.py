@@ -1,14 +1,5 @@
-"""Per-pixel "where can we trust the render" maps for the cross-lane evaluation renders of a test scene:
-  gain    FaithFusion EIG (log scale, 100 = not covered), from the SOURCE lane's splat and training views (eig.py)
-  unobs   reprojection consistency (HAD-style confidence, our simple version): the fraction of the K=3 nearest source-lane
-          training cameras in which the pixel's 3D point (from the rendered depth) is outside the frustum or occluded
-          (|z_proj - d_src| > 10% of z_proj, d_src = splat depth rendered at that training camera)
-  alpha   splat coverage (1 - alpha is a trivial baseline score)
-Saved at half resolution (480x270) to <out>/<scene>/<A>_to_<B>/<ts>.npz. Eval subset = same as run_fixers.eval_items
-(variant 'full', every 2nd item + all on-path held-out frames).
-
-usage (faithfusion env, see scripts/14_faithfusion.sh): python -m progressive.faithfusion.maps <scene>
-"""
+"""Per-pixel trust maps (FaithFusion EIG, reprojection consistency, coverage) for a test scene's cross-lane renders, at half resolution.
+Usage (faithfusion env): python -m progressive.faithfusion.maps <scene>"""
 import argparse, json, os, time
 import numpy as np
 import torch

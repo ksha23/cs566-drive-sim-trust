@@ -1,4 +1,4 @@
-"""Experiment 2: does disagreement between fixers flag invented lane paint? (PLAN_ADDENDUM.txt). CPU only."""
+"""Experiment 2: does disagreement between fixers flag invented lane paint? (PLAN_ADDENDUM.txt; CPU only)"""
 import json, os, sys
 import numpy as np, cv2
 from multiprocessing import Pool

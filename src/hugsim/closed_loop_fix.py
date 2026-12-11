@@ -1,20 +1,5 @@
-"""HUGSIM closed loop with an optional image fixer between the simulator and the driving policy.
-
-Same loop as HUGSIM's closed_loop.py (create_gym_env), plus:
-  * paths from our machine (scenes, 3DRealCar, HUGSIM's released trajdata map cache), no zsh launcher;
-  * the policy client (LTF from hyzhou404/NAVSIM, released NAVSIM weights ltf_seed_0.ckpt) is started with bash on the
-    same GPU;
-  * if --fixer != none, the 3 front cameras the policy consumes (CAM_FRONT/_LEFT/_RIGHT) are sent to a fixer server
-    (fixer_server.py, Difix env) and the FIXED images are what the policy receives (the collision / route checks use the
-    simulator state and are unaffected). Saved video = what the policy saw.
-  * reference-view fixers (--fixer_args with --refs, from render_refs.py): each request also carries the scene and the
-    ego's ground (x, z) position, from which the server picks the nearest recorded frame as reference. Our Difix
-    re-implementation (--fixer difix_reimpl --fixer_args "--difix_reimpl best.pt --refs ...") runs in its own venv.
-
-Run in HUGSIM's pixi env:
-  (see scripts/12_hugsim_closed_loop.sh) cd $CS566D_SMOKE/HUGSIM && pixi run python <repo>/src/hugsim/closed_loop_fix.py \
-      --scenario $CS566D_DATA/hugsim/scenarios/nuscenes/scene-0071-easy-00.yaml --fixer none --out <dir>
-"""
+"""HUGSIM closed loop with an optional fixer between the simulator and the driving policy, which then sees the fixed front cameras.
+Run in HUGSIM's pixi env; see scripts/12_hugsim_closed_loop.sh."""
 import argparse, json, os, pickle, subprocess, sys, time
 SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, SRC)

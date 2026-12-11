@@ -1,12 +1,5 @@
 #!/bin/bash
-# Our trainer vs the official trainer, same data (driving_pairs.json), same settings, 1801 steps each from SD-Turbo,
-# each one GPU job (<= 60 min) through the shared lock.
-#   ours        our driving model at 576x1024 (the official data loader's size)
-#   official    official trainer; with the reference view (--mv_unet, V=2) it OOMs on 24 GB at 576x1024 (step 0)
-#               and at 448x768 (step 2): it decodes both views without activation checkpointing and keeps bf16
-#               AdamW states. The matched pair therefore runs WITHOUT the reference view (V=1) at 448x768
-#               (>= 400 px high for the official 400x400 Gram crop).
-#   ours448     our trainer, same setting (--no_ref, 448x768)
+# Our trainer vs the official one on the same data, one GPU job each (the official one without the reference view, which OOMs on 24 GB).
 H=$(cd $(dirname $0); pwd); DX=${CS566D_DATA:-$HOME/cs566/data/D}/difix_reimpl; GJ=${CS566D_GPUJOB:-$HOME/cs566/gpujob.sh}; [ -n "${CS566D_GPUJOB:-}" ] || [ -x "$GJ" ] || GJ=env
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 case $1 in

@@ -1,17 +1,5 @@
-"""Qualitative comparison grids for the final report (results/final/qual_*.jpg): real | raw | fixers on the same
-Para-Lane test frame, with the per-image metrics of that frame under each tile. The examples are chosen by fixed rules
-from the per-image metric rows (written to results/final/qual_examples.json), not by hand:
-  qual_3m_typical      scene_16, one lane over: the frame whose Difix-FT and raw lane F1 are closest to their pooled means
-  qual_6m_typical      scene_17, two lanes over: same rule
-  qual_hallucination   ~3 m, scene_16/17 (the paint mask misfires on shadows and curbs of the later roads): among the 30
-                       frames per fixer with the largest (raw paint precision - fixer paint precision) + fake vehicles for
-                       released Difix / our reimpl., the frame with the largest invented marking; invented paint (orange
-                       circles), erased paint (blue squares) and fake vehicles (yellow boxes, YOLO11 as in the metric) are
-                       drawn on every fixer tile
-  qual_failure         scene_15 (under the highway), two lanes over: real frame has lanes, every fixer's lane F1 = 0
-Annotation rules = the metric definitions of src/eval/evaluate.py (paint masks, 3-px tolerance; movable-object mask).
-usage: CUDA_VISIBLE_DEVICES= scripts/lib/py.sh src/viz/qualitative.py
-"""
+"""Qualitative comparison grids (results/final/qual_*.jpg), with example frames chosen by fixed rules from the per-image metrics.
+Usage: CUDA_VISIBLE_DEVICES= scripts/lib/py.sh src/viz/qualitative.py"""
 import json, os
 import numpy as np
 import cv2
@@ -172,10 +160,7 @@ def main():
     k = typical("scene_17", 4.5, 20)
     ex.append(grid("qual_6m_typical", rows(k), f"Two lanes over ({abs(W.loc[k, ('offset_m', 'raw')]):.1f} m), Para-Lane scene_17: a typical frame",
                    "Frame chosen by a fixed rule: the raw-splat and Difix-FT lane F1 closest to their pooled means at ~6 m."))
-    # hallucination: top-30 frames per fixer by paint-precision drop vs raw (+ fake vehicles), then the frame whose
-    # largest invented-paint region is biggest (a whole invented marking rather than speckle)
-    # candidates from the original two test roads only: on the later roads hard shadows (scene_15) and bright curb
-    # strips (scene_3/4/11) trigger the color-threshold paint mask, so "invented paint" there is often not paint
+    # invented paint: top-30 frames per fixer by paint-precision drop, scene_16/17 only (shadows and curbs fool the paint mask elsewhere)
     c = W[(off > 1.0) & (off <= 4.5) & W.index.get_level_values(0).isin(["scene_16", "scene_17"])].dropna(subset=[("mark_prec", "raw")])
     best = None
     for me in ("difix", "difix_reimpl_ref"):

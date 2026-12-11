@@ -1,7 +1,5 @@
-"""Download N scene archives of DL3DV/DL3DV-ALL-960P (first N zips of a subset folder, sorted by name, deterministic)
-and unzip them to $CS566D_DATA/dl3dv/960P/<hash>/. Used to enlarge the 11-scene DL3DV-10K-Sample for the Difix
-reimplementation check.  usage: python src/dl3dv/download_960p.py [N=14] [folder=1K]
-"""
+"""Download and unzip the first N scene archives of DL3DV-ALL-960P to $CS566D_DATA/dl3dv/960P/<hash>/.
+Usage: python src/dl3dv/download_960p.py [N=14] [folder=1K]"""
 import os, sys, zipfile
 from huggingface_hub import HfApi, hf_hub_download
 if 'HF_TOKEN' not in os.environ and os.path.exists(os.path.expanduser('~/.cache/huggingface/token')):

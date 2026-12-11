@@ -1,6 +1,5 @@
 #!/bin/bash
-# Stage 7c (one GPU job per scene): the progressive update with NVIDIA Fixer [4] as the restorer (frozen; served from
-# its own env), same schedule as stage 7, then its metrics (method prog_nv_fixer).
+# Stage 7c (one GPU job per scene): progressive update with NVIDIA Fixer, same schedule as stage 7, then its metrics.
 source "$(dirname "$0")/lib/env.sh"; cd "$REPO"
 for s in ${TEST:-scene_16 scene_17}; do
   $GJ bash -c "for c in clip_0 clip_1 clip_2; do

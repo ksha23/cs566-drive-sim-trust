@@ -1,8 +1,5 @@
-"""Demo videos + teaser stills for the project webpage (results/videos/, index.json). Every clip is built from outputs
-that already exist on disk (renders, fixer outputs, sweeps from src/viz/sweeps.py, HUGSIM closed-loop logs); nothing
-here is used for any metric. Labels are burned in; where no real frame exists the tile says so.
-usage: scripts/lib/py.sh src/viz/make_videos.py <recipe|all> ...     (recipes: see RECIPES at the bottom)
-"""
+"""Demo videos and teaser stills for the project page, built from outputs already on disk (not used for any metric).
+Usage: scripts/lib/py.sh src/viz/make_videos.py <recipe|all> ... (recipes: see RECIPES at the bottom)"""
 import glob, json, os, sys
 import numpy as np
 from PIL import Image
@@ -404,8 +401,7 @@ def r_stills():
                    caption="At ~6 m the splat has little to go on; the fixer produces a clean road, but not always the real one."))
 
 
-# r_dl3dv and r_mv2 are not in RECIPES and their outputs are git-ignored: DL3DV terms restrict redistribution of its
-# frames and MV2 is licensed for academic research use only (run them by hand for local viewing: make_videos.py mv2)
+# r_dl3dv and r_mv2 stay local (not in RECIPES, outputs git-ignored): DL3DV and MV2 frames may not be redistributed.
 LOCAL_ONLY = {"mv2": r_mv2, "dl3dv": r_dl3dv}
 RECIPES = {"straight": r_straight, "curve": r_curve, "highway": r_highway, "stills": r_stills, "lane_sweep": r_lane_sweep, "yaw_sweep": r_yaw_sweep, "height_sweep": r_height_sweep,
            "far": r_far, "progressive": r_progressive, "road": r_road, "euvs": r_euvs,

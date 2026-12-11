@@ -1,22 +1,5 @@
-"""24 GB fine-tune pilot for NVIDIA Fixer on our Para-Lane driving pairs (NOT a full training run).
-
-Mirrors the core of the official trainer (src/train_pix2pix_turbo_nocond_cosmos_base_faster_tokenizer.py):
-  trainable = full DiT (674M) + full VAE except its time_conv layers (official defaults: train_full_unet, VAE not frozen),
-  input/target resized to 1024x576 ("resize_576x1024"), 1-step denoising at timestep 250,
-  loss = 1.0 * L2 + 0.3 * LPIPS-VGG on a random 128..512 square crop (lambda values of the README fine-tune command),
-  AdamW lr 2e-5, grad clip 1.0.
-Deliberately omitted in the pilot (documented): the CLIP-based GAN discriminator and CLIP-similarity loss
-(vision-aided-loss / OpenAI CLIP deps), the Gram loss (starts only after 2000 warm-up steps anyway), accelerate/multi-GPU.
-Movable-object pixels are masked out of the L2 (as in all our fixers).
-The official tokenizer.patch (removing @torch.no_grad from the tokenizer encode/decode) is applied at runtime by
-unwrapping those methods.
-
-Phase 1 (--probe): a few steps for each memory configuration, reporting peak memory and s/step:
-  bf16_adamw     official-like: whole model cast to bf16, torch AdamW (states in bf16)
-  bf16_adam8     bf16 weights + bitsandbytes AdamW8bit
-  fp32m_adam8    fp32 master weights + AdamW8bit + bf16 autocast
-Phase 2 (--steps N --config C): short fine-tune with val LPIPS on scene_19 before and after.
-"""
+"""24 GB fine-tune pilot for NVIDIA Fixer on our Para-Lane pairs, following the official trainer without its GAN and CLIP losses.
+Usage: --probe compares memory settings; --steps N --config C runs a short fine-tune."""
 import argparse, json, os, random, sys, time
 import numpy as np
 import torch

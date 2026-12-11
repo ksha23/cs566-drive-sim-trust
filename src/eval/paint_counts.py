@@ -1,11 +1,5 @@
-"""Lane-paint pixel counts of every output in the lateral evaluation, so that paint precision can be left undefined
-when an output has no paint at all. mark_agree() (evaluate.py) scores such an output precision 0, which mixes "invented
-paint" with "no paint"; load_rows() (more_scenes_summary.py) sets mark_prec to NaN where n_paint_out < MIN_PAINT
-(recall and F1 are unchanged: an output without paint has erased all real paint). CPU only; reads the same rows as
-load_rows() and the images behind them.
--> results/final/paint_counts.csv (method, scene, src, dst, ts, n_paint_out)
-usage: scripts/lib/py.sh src/eval/paint_counts.py [--jobs 8]
-"""
+"""Lane-paint pixel counts per output, so paint precision is left undefined for outputs without paint (results/final/paint_counts.csv).
+Usage: scripts/lib/py.sh src/eval/paint_counts.py [--jobs 8]"""
 import argparse, os
 from multiprocessing import Pool
 import numpy as np

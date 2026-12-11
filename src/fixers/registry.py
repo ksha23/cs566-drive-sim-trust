@@ -1,7 +1,5 @@
-"""Uniform interface to the fixers: load_fixer(name, ckpt) -> fix(img) with img a (H,W,3) float tensor in [0,1] on
-cuda, returning the same shape. Names: none | ours (our U-Net, ckpt = best.pt) | difix (released) | difix_ft (released
-Difix with our fine-tuned U-Net, ckpt = best_unet.pt) | difix_ref (needs ref=...) | nv_fixer (NVIDIA Fixer [4]; runs in its
-own env as a subprocess server, src/fixers/nv_fixer/server.py)."""
+"""Uniform interface to the fixers: load_fixer(name, ckpt) returns fix(img) for a (H,W,3) float CUDA tensor in [0,1].
+Names: none, ours, difix, difix_ft, difix_ref (needs ref=...) and nv_fixer (runs in its own env as a subprocess server)."""
 import os, sys
 import numpy as np
 import torch

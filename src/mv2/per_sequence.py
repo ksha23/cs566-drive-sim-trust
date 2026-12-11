@@ -1,7 +1,5 @@
-"""MV2 per-sequence breakdown of the cross-vehicle rows (results/mv2/rows_<dir>.json): the car/scooter lateral
-separation differs a lot between sequences (3.9-8.8 m) while the camera-height difference is ~0.4 m in all of them,
-so per-sequence means show which of the two drives the loss. -> results/mv2/per_sequence.{csv,md}
-usage: scripts/lib/py.sh src/mv2/per_sequence.py"""
+"""MV2 per-sequence breakdown (results/mv2/per_sequence.{csv,md}), separating the effect of lateral distance from camera height.
+Usage: scripts/lib/py.sh src/mv2/per_sequence.py"""
 import json
 import numpy as np
 import pandas as pd

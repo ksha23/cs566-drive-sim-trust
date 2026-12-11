@@ -1,8 +1,5 @@
-"""Figures: trust-vs-offset curves per method with 95% bootstrap CIs (from summarize.py), and side-by-side panels
-(real target lane | raw | Difix | Difix-FT | ours | progressive-refined) per offset bin.
-
-usage: scripts/lib/py.sh src/eval/figures.py <summary.csv> <rows.json[,rows2.json]> <pairs_root> <fixed_root> <fig_dir> --ours ours_base_s0
-"""
+"""Trust-vs-offset curves with 95% bootstrap intervals, and side-by-side panels per offset bin.
+Usage: scripts/lib/py.sh src/eval/figures.py <summary.csv> <rows.json> <pairs_root> <fixed_root> <fig_dir> --ours ours_base_s0"""
 import argparse, json, os
 import numpy as np
 import pandas as pd

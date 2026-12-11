@@ -1,18 +1,5 @@
-"""Does FaithFusion's EIG map (or a reprojection-consistency map, or plain splat coverage) predict which pixels a
-fixer hallucinates, relative to the REAL image of the target lane?
-
-Per image (cross-lane eval renders of the test scenes; half resolution 480x270), two per-pixel hallucination labels:
-  PAINT (primary)  lane paint in the fixer output that is not in the real image: marking_mask(fixed) and not within
-                   5 px (full-res ~10 px) of marking_mask(real). Region: road region (lower 40 %) minus movable objects.
-  CHANGE (secondary) pixels the fixer changed noticeably AND got wrong: DeltaE76(fixed, raw) > 10 and
-                   DeltaE76(fixed, real) > 20 (CIELAB, after a 7x7 box blur). Region: all pixels minus movable objects
-                   minus sky (real image: upper half & blue-ish).
-Scores (higher = less trustworthy): gain = FaithFusion log-EIG (100 = uncovered), unobs = reprojection-inconsistency
-fraction, 1-alpha. AUROC and AUPRC pooled over pixels (<= 1500 random region pixels per image) per method x offset bin,
-with 95% bootstrap CIs over images (100 resamples).
-
-usage: python -m progressive.faithfusion.halluc_auroc --scenes scene_16,scene_17 --methods difix,difix_ref,difix_ft,ours_base_s0 --out results/faithfusion
-"""
+"""Do FaithFusion's EIG map, a reprojection-consistency map or splat coverage predict which pixels a fixer invents (AUROC, AUPRC)?
+Usage: python -m progressive.faithfusion.halluc_auroc --scenes a,b --methods difix,... --out results/faithfusion"""
 import argparse, json, os
 import numpy as np
 import cv2

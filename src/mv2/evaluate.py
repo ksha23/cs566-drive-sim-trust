@@ -1,14 +1,5 @@
-"""MV2 [9] evaluation of every fixer against the REAL images of the other vehicle (car <-> scooter; lateral offset and
-camera height at once) and of the training vehicle's held-out frames (0 m). Same metrics and conventions as the
-Para-Lane / EUVS evaluations (src/eval/evaluate.py, src/euvs/evaluate.py): PSNR / SSIM / LPIPS with movable-object and
-ego-vehicle pixels pasted from the real image, road LPIPS, lane-paint P/R/F1, road-texture ratio, YOLO fake vehicles
-and static-object F1, CLRNet NTL-IoU / lane F1 vs. CLRNet on the real view (crop band at the per-view horizon).
-All fixers are trained on Para-Lane or generic: this is a TRANSFER test (India, GoPro).
-
-usage:
-  scripts/lib/py.sh src/mv2/evaluate.py eval <dir> --methods raw,difix,...   -> results/mv2/rows_<dir>.json
-  scripts/lib/py.sh src/mv2/evaluate.py summary                              -> results/mv2/summary.csv / .md
-"""
+"""MV2 evaluation of every fixer against the real images of the other vehicle and the training vehicle's held-out frames.
+Usage: scripts/lib/py.sh src/mv2/evaluate.py eval <dir> --methods raw,difix,... | summary"""
 import argparse, glob, json, os
 import numpy as np
 import torch

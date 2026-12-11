@@ -1,8 +1,5 @@
 #!/bin/bash
-# Outputs of ours / official-trainer / released Difix on the VAL triplets (scene_19) and on the TEST scenes
-# (scene_16, scene_17), then metrics. Each mode is one GPU job (run through ~/cs566/gpujob.sh).
-#   usage: eval_job.sh base     # ours + released on val, ours on test (+ image metrics and CLRNet lanes)
-#          eval_job.sh official # matched pair (official trainer / ours at 448x768, last checkpoints) on val + test, val table
+# Our, official-trainer and released Difix outputs on the val and test scenes, then metrics. usage: eval_job.sh base|official
 H=$(cd $(dirname $0); pwd); REPO=$(cd $H/../../..; pwd); DATA=${CS566D_DATA:-$HOME/cs566/data/D}; DX=$DATA/difix_reimpl
 SMOKE=${CS566D_SMOKE:-$HOME/cs566/smoke/D}; export HF_HOME=$SMOKE/hf TORCH_HOME=$SMOKE/cache/torch XDG_CACHE_HOME=$SMOKE/cache
 PY=$DX/venv/bin/python; OURS=$DX/ours_matched/best.pt

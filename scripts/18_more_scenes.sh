@@ -1,14 +1,5 @@
 #!/bin/bash
-# Stage 18: more Para-Lane TEST scenes (diversity of the lateral results; docs/more_scenes.md).
-# Every stage is resumable and, except summary/screen, one GPU job per (stage, scene) through $GJ (each < 60 min).
-#   screen <scene...>   CPU: length, curvature, lane gaps per scene -> results/eval_more/screening.json
-#   fit <scene>         3 lane splats + eval pairs (stage 2, 'eval' role)
-#   fix <scene>         difix, difix_ref, nv_fixer, difix_ft, difix_reimpl_ref, ours_hfgan_s0 on the eval renders
-#   eval <scene>        image / hallucination / YOLO metrics + CLRNet lanes for raw + the fixers
-#   prog <scene>        progressive update with our Difix-ref reimplementation (as stage 7d) + its metrics
-#   road <scene>        road-surface-prior refit of the 3 lanes (as stage 8) + its metrics
-#   summary             per-scene and pooled bootstrap tables, scene-level deltas (CPU)
-# Rows: results/eval_more/eval_<scene>_{fix,prog,road}.json and ntl_<scene>_{fix,prog,road}.json.
+# Stage 18: more Para-Lane test roads (docs/more_scenes.md); steps: screen, fit, fix, eval, prog, road, summary.
 source "$(dirname "$0")/lib/env.sh"; cd "$REPO"
 R=results/eval_more; mkdir -p $R
 FIXERS="raw difix difix_ref nv_fixer difix_ft difix_reimpl_ref ours_hfgan_s0"

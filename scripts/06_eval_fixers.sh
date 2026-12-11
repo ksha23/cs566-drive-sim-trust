@@ -1,7 +1,5 @@
 #!/bin/bash
-# Stage 6: every fixer on the held-out TEST scenes (one GPU job per scene): zero-shot Difix / Difix-ref (near and
-# >= 2 s reference), fine-tuned Difix, our U-Nets; then image/hallucination/YOLO metrics and CLRNet lane agreement.
-# Extra fixers (e.g. nv_fixer, difix_reimpl) are evaluated with the same two commands at the end, method names only.
+# Stage 6: every fixer on the test scenes (one GPU job per scene), then image, vehicle and lane metrics.
 source "$(dirname "$0")/lib/env.sh"; cd "$REPO"
 mkdir -p results/eval results/lanes
 RUNS=$(ls $DATA/fixers | tr "\n" " "); OM=""; for r in $RUNS; do OM="$OM ours_$r"; done

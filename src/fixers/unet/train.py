@@ -1,14 +1,5 @@
-"""Train the compact U-Net fixer from scratch on our pairs, with validation-based checkpoint selection.
-
-Training pairs (train scenes): cross-lane renders (full + under-fit splats), cycle-reconstruction renders, and
-on-path identity renders (so the fixer learns to leave good renders alone). Movable objects are masked out of the loss.
-Loss = L1 + w_lpips * LPIPS-VGG [+ w_hf * high-frequency loss] [+ w_gan * PatchGAN hinge loss].
-  high-frequency loss: L1 between Sobel gradients of output and target (fights the blur of L1/LPIPS regression)
-Cosine LR with warm-up; time-boxed chunks (--minutes) with resume; every --val_every steps the model is scored on the
-VAL scene(s) (full-frame, LPIPS-Alex vs real) and best.pt keeps the best.
-
-usage: scripts/lib/py.sh src/fixers/unet/train.py --pairs <root> --scenes a,b --val_scenes c --out <dir> --total_steps 6000 [--w_hf 0.5] [--w_gan 0.05] [--seed 0]
-"""
+"""Train the compact U-Net fixer from scratch on our pairs (L1 + LPIPS, optional high-frequency and GAN losses), keeping the best validation checkpoint.
+Usage: scripts/lib/py.sh src/fixers/unet/train.py --pairs <root> --scenes a,b --val_scenes c --out <dir> --total_steps 6000"""
 import argparse, json, os, sys, time, random
 import numpy as np
 import torch

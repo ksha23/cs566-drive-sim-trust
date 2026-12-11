@@ -1,7 +1,5 @@
 #!/bin/bash
-# Stage 20: demo videos for the project webpage (results/videos/, index.json). Not used for any metric.
-#   sweeps   (one GPU job) continuous lane-change / heading / camera-height sweeps on scene_16 lane 0 + fixers on them
-#   make     (CPU) compose all videos and teaser stills from existing outputs: scripts/lib/py.sh src/viz/make_videos.py all
+# Stage 20: demo videos for the project page, not used for any metric; steps: sweeps (GPU), make (CPU).
 source "$(dirname "$0")/lib/env.sh"; cd "$REPO"
 V=$DATA/viz; S=scene_16; C=clip_0; SP=$DATA/splats/$S/$C
 fix() {  # name: difix, our Difix-ref reimpl., our U-Net, NVIDIA Fixer on the sweep renders

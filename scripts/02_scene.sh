@@ -1,8 +1,5 @@
 #!/bin/bash
-# Stage 2 (one GPU job per scene): fit the 3 lane splats (12k iters). For TRAIN scenes also fit the cycle-reconstruction
-# splats (8k iters, fitted only on renders at +/-3 m), then render all pair variants; for val/test scenes only the
-# eval pairs ('full' variant).
-# usage: $GJ scripts/02_scene.sh <scene> <train|eval>
+# Stage 2 (one GPU job per scene): fit the lane splats and render the pairs. usage: $GJ scripts/02_scene.sh <scene> <train|eval>
 source "$(dirname "$0")/lib/env.sh"; cd "$REPO"
 s=$1; role=${2:-train}
 for c in clip_0 clip_1 clip_2; do

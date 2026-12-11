@@ -1,22 +1,5 @@
-"""MV2 [9] loader (HF sanjay810/mv2-dataset): car front camera ("car") and scooter front camera ("scooty") of one
-sequence, time-synchronized, in a METRIC, z-up world frame.
-
-What MV2 ships per view and frame k (checked on the data, see docs/mv2.md):
-  images/<cam>_<k:06d>.jpg   1920x1080 (GoPro, 60 FPS video sampled at 2 FPS, 100 frames per sequence)
-  poses/<cam>_<k:06d>.npy    4x4 WORLD-TO-CAMERA, OpenCV axes (x right, y down, z forward); one world frame for
-                             all vehicles of a sequence (COLMAP registration, nerfstudio-style normalized, z up)
-  intrinsics/<cam>_<k>.npy   [fx, fy, cx, cy, W, H] for 960x540  -> we load images at 960x540 and use K as is
-  scale_factor.npy / transform.npy  the normalization from the COLMAP frame (NOT metric: COLMAP has no scale)
-Time sync: MV2 syncs all vehicles by wall clock and samples every sensor at 2 FPS, so frame k of the car and frame k
-of the scooter are simultaneous (the car->scooter offset is nearly constant over a sequence, std ~ 1-5 % of it).
-
-Metric scale (MV2 gives none): we triangulate points from the car's own views with the given poses, fit the road
-plane under the car, and set the scale so the car camera is CAR_CAM_H meters above the road (our assumption, see
-docs/mv2.md). Camera heights above the road (and so the car/scooter height ratio) are measured, not assumed.
-
-Masks: movable objects = YOLO11m-seg (as EUVS, src/euvs/data.py); ego = a fixed bottom band of the car
-view (its bonnet), EGO_ROWS.
-"""
+"""MV2 loader: time-synchronized car and scooter front cameras of one sequence in a metric, z-up world frame.
+The metric scale comes from fitting the road plane under the car; see docs/mv2.md."""
 import glob, json, os
 import cv2
 import numpy as np
@@ -147,9 +130,8 @@ def triangulate(seq, v, ids, c2w, K, masks, gaps=(1, 2, 3), ratio=0.75, max_err=
 
 
 def cam_heights(pts, c2w, up=np.array([0, 0, 1.0]), r_min=0.0, r_max=None, n_iter=300, seed=0):
-    """Height of each camera above a local road plane: RANSAC plane (normal within 15 deg of up) on the triangulated
-    points below the camera and 0.5-3.5 camera heights ahead / around it (horizontal radius), per camera.
-    Units: those of pts. Returns array (N,) (nan where no plane found)."""
+    """Height of each camera above a local RANSAC road plane fitted to the triangulated points around it.
+    Returns an array (N,) in the units of pts (nan where no plane is found)."""
     rng = np.random.default_rng(seed)
     out = []
     for T in c2w:

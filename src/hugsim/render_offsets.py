@@ -1,18 +1,5 @@
-"""Render HUGSIM's released nuScenes scenes (CAM_FRONT) at lateral offsets and project ground-truth vehicle boxes.
-
-Runs in HUGSIM's pixi env (needs HUGSIM's gaussian_renderer + trajdata):
-  (see scripts/10_hugsim_render.sh) cd $CS566D_SMOKE/HUGSIM && pixi run python <repo>/src/hugsim/render_offsets.py --scene scene-0071 ...
-
-Ground truth: nuScenes vehicle annotations (all vehicles, parked and moving) from HUGSIM's released trajdata map cache
-(nusc_map_cache/<scene>/agent_data_dt0.10.feather + scene_metadata extents), mapped into HUGSIM's world with the
-scene's meta_data["inv_pose"] (checked: the moving actor's trajdata track lands within ~1 m of HUGSIM's own
-dynamic-actor pose). The 8 box corners are projected into each (offset) camera -> 2D box, clipped to the image.
-Kept: all corners in front of the camera (z > 0.5 m), center depth < 60 m, clipped area >= 400 px^2 and >= 40% of the
-unclipped box inside the image. Occlusion: "vis" = fraction of the box's central 60% where the simulator's own rendered
-depth is not in front of the object nearest corner by more than 1 m + 15% (expected-depth tolerance); NTA-IoU uses boxes with vis >= 0.5 (same for every method).
-
-Output: <out>/<scene>/off{+d}/<idx>.png and <out>/<scene>/index.json with per-image GT boxes.
-"""
+"""Render HUGSIM's nuScenes scenes (CAM_FRONT) at lateral offsets and project the ground-truth vehicle boxes with a visibility score.
+Run in HUGSIM's pixi env; see scripts/10_hugsim_render.sh."""
 import argparse, glob, json, os, sys
 import numpy as np
 import torch

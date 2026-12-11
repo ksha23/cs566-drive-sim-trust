@@ -1,13 +1,5 @@
-"""Final consolidated figures and tables (results/final/). CPU only; reads result files already in results/.
-
-  fig1_trust_vs_offset.png    lane F1, LPIPS and fake vehicles per image vs lateral offset, every arm, pooled over all
-                              Para-Lane test roads (95% bootstrap CI over lane-pair sequences)
-  fig2_lane_f1_per_road_3m.png  lane F1 at ~3 m per test road (bars, CI over lane-pair sequences of that road)
-  fig3_heading_height.png     heading (yaw) and camera-height curves (results/heading, scene_16 + scene_17)
-  table1..4 *.csv + tables.md hallucination; Difix reimplementation validation; cross-dataset; closed loop
-  pooled_all_metrics.csv      every metric, every arm, every offset bin, pooled over all test roads
-usage: scripts/lib/py.sh src/eval/final_report.py
-"""
+"""Final figures and tables in results/final/, from the result files already in results/ (CPU only).
+Usage: scripts/lib/py.sh src/eval/final_report.py"""
 import glob, json, os
 import numpy as np
 import pandas as pd

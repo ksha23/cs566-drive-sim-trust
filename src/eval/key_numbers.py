@@ -1,9 +1,5 @@
-"""The headline numbers quoted in the talk and on the webpage, read from the result files in one place, so the
-documents cannot drift from the tables. CPU only; run after final_report.py, midterm_checks.py, heading.py summary,
-summarize_closed_loop.py and progressive/faithfusion/summary.py.
--> results/final/key_numbers.json
-usage: scripts/lib/py.sh src/eval/key_numbers.py
-"""
+"""Headline numbers for the talk and the webpage, read from the result files into results/final/key_numbers.json.
+Usage: scripts/lib/py.sh src/eval/key_numbers.py"""
 import json
 import numpy as np
 import pandas as pd

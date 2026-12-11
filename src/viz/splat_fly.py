@@ -1,8 +1,5 @@
-"""Short video that shows that the simulator is a 3D Gaussian splat: the bare points grow into colored blobs, the camera leaves the road, the recorded path
-and the next lane are drawn, and the camera drops into the next lane, where the render breaks. Real splat, real camera poses; no image is generated.
-Makes the video "The simulator is a 3D scene" on the project page.
-usage (from the repository root): scripts/lib/py.sh src/viz/splat_fly.py <scene> <src_clip> <dst_clip> <out_prefix> <stills|video>
-(stills: 10 key frames as JPEG)"""
+"""Short video showing that the simulator is a 3D Gaussian splat and breaks one lane over (Figure 1 on the project page).
+Usage: scripts/lib/py.sh src/viz/splat_fly.py <scene> <src_clip> <dst_clip> <out_prefix> <stills|video>"""
 import os, sys, subprocess
 import numpy as np, torch, cv2
 import torch.nn.functional as F

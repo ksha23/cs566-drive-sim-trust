@@ -1,23 +1,5 @@
-"""FaithFusion's pixel-wise Expected Information Gain (EIG) for one of our gsplat street splats.
-
-We call FaithFusion's own modified rasterizer (github.com/wangyuanbiubiubiu/FaithFusion, `diff/`, built into
-$CS566D_DATA/faithfusion/env by scripts/14_faithfusion.sh), whose backward pass accumulates *squared* per-pixel gradients (atomicAddSquare),
-i.e. a diagonal Fisher approximation as in FisherRF. The procedure mirrors their code
-(models/trainers/base.py:render_uncertainly_gaussians and models/video_utils.py):
-
-  1. H_train: for every training view of the source lane, render with SH colors and back-propagate
-     grad = non_sky / hit_count (per pixel, all 3 channels); sum the squared gradients over the parameter groups
-     (means, rotations, scales, opacities, SH) into one scalar per Gaussian.  I_train = 1 / (H_train + 1e-6).
-  2. For a novel view: back-propagate ones -> H_view (per Gaussian); I_acq = H_view * I_train.
-  3. Render I_acq as a per-Gaussian color (alpha-blended), mask pixels with depth <= 0.1, divide by the per-pixel
-     hit count and by 1000, then gain = log(1 + gain) (their render_novel_views_uncertainty); pixels the splat does
-     not cover (alpha < 0.1) get gain = 100 ("fully generate").
-
-Differences from their pipeline (documented in docs/faithfusion.md): our Gaussians come from gsplat (same
-parameterization: wxyz quaternions, log-scales, logit-opacities, degree-3 SH; their EIG rasterizer evaluates SH at
-degree 1 as in their code), the sky mask for step 1 is our splat's alpha < 0.5 (they use a Depth-Anything sky mask),
-and the coverage alpha in step 3 comes from our gsplat render of the same Gaussians.
-"""
+"""FaithFusion's pixel-wise expected information gain (EIG) for one of our gsplat splats, using FaithFusion's own rasterizer.
+Differences from their pipeline are listed in docs/faithfusion.md."""
 import math
 import numpy as np
 import torch

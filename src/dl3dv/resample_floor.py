@@ -1,6 +1,4 @@
-"""How much does running a model at 448x768 (and resizing back to 960x540) cost by itself? The raw render resized
-960x540 -> 768x448 -> 960x540 (bicubic, as infer.py) vs. the real target: PSNR / LPIPS-Alex, both levels.
--> results/dl3dv/resample_floor.json.  usage: CUDA_VISIBLE_DEVICES= scripts/lib/py.sh src/dl3dv/resample_floor.py"""
+"""Cost of the 448x768 resize alone: the raw render resized there and back vs. the real target (results/dl3dv/resample_floor.json)."""
 import json
 import numpy as np
 import torch, lpips

@@ -1,19 +1,5 @@
-"""Continuous deviation sweeps along one recorded Para-Lane lane, for the demo videos (not used for any metric).
-
-kinds (frame i of the lane's N recorded poses; conventions of src/eval/heading_geom.py):
-  lane    lateral offset toward the other two lanes: 0 m -> the middle lane's mean offset (~3.3 m) -> the far lane's
-          (~6.2 m), with holds. Where the offset is within 0.4 m of a real lane, the NEAREST REAL FRAME of that lane is
-          stored as a reference ("approximately the same place"); elsewhere there is no real frame.
-  yaw     heading 0 -> +15 -> 0 -> -15 -> 0 deg about the camera center. Exact ground truth: the recorded real frame
-          warped by K R1^T R0 K^-1 (Lanczos); pixels the real camera never saw are black.
-  height  camera height 0 -> -1 -> +1 -> 0 m. No real frame exists; the recorded frame is kept only as a reference.
-Also renders alternative splats of the same lane at the same poses (--alt name=path.pt, e.g. road prior, progressive).
-Difix-ref style reference = the lane's REAL recorded frame at the same index (what a simulator has).
-
-Output $CS566D_DATA/viz/<name>/: raw/, alt_<name>/, ref/, gt/ (when defined), meta.json [{i, path, ref, gt, off, yaw, dz,
-gt_kind}] -- paths relative to $CS566D_DATA/viz so src/fixers/apply.py --meta can run fixers on raw/.
-usage: scripts/lib/py.sh src/viz/sweeps.py <scene> <clip> <lane|yaw|height> <name> [--alt road=... --alt prog=...]
-"""
+"""Continuous lane, yaw and height sweeps along one recorded Para-Lane lane, for the demo videos (not used for any metric).
+Usage: scripts/lib/py.sh src/viz/sweeps.py <scene> <clip> <lane|yaw|height> <name> [--alt road=... --alt prog=...]"""
 import argparse, json, os
 import cv2
 import numpy as np

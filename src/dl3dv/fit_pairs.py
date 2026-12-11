@@ -1,20 +1,5 @@
-"""Difix-style training / evaluation pairs on one DL3DV scene, the way Difix3D+ [1] curates DL3DV (Sec. 3.2):
-  * sparse reconstruction: a 3DGS splat fitted on every S-th frame of the video only (S = 30 or 60), rendered at all the other
-    (held-out) frames -> (render, real) pairs ("sparse");
-  * model underfitting: the same fit stopped early (25% of the schedule), rendered at ALL frames ("underfit").
-Reference view (for Difix-ref style models): the nearest TRAINING frame (center distance + 0.1 x angle in degrees,
-distances in units of the median training-camera spacing), i.e. what the reconstruction was built from.
-
-Camera: COLMAP OPENCV model at 3840x2160 -> images_4 (960x540) are undistorted to a pinhole K (cv2, alpha 0 crop, same
-size), so the splat renders and the targets share one pinhole camera. Splat model/loss as src/euvs/fit.py (gsplat,
-SH3, env-map background, 0.8 L1 + 0.2 D-SSIM, anisotropy regularizer, DefaultStrategy), SfM-point init, 6k iterations.
-DL3DV scenes are static, so there are no movable-object masks (fg = empty).
-
-Outputs ($CS566D_DATA/dl3dv/work/<scene>/): real/<frame>.png (undistorted), fg_empty.png, and per sparsity level
-s<S>/{sparse/<frame>.png, underfit/<frame>.png, splat.pt, meta.json [{scene, name, idx, train, ref, sparse, underfit,
-stride}], log.json (held-out PSNR)}. Two levels are used: S = 30 (mild) and S = 60 (strong artifacts).
-usage: scripts/lib/py.sh src/dl3dv/fit_pairs.py <scene_dir> [--stride 30] [--iters 6000]
-"""
+"""Difix-style training and evaluation pairs on one DL3DV scene (sparse-reconstruction and underfitting renders, Difix3D+ Sec. 3.2).
+Usage: scripts/lib/py.sh src/dl3dv/fit_pairs.py <scene_dir> [--stride 30] [--iters 6000]"""
 import argparse, json, os, time
 import cv2
 import numpy as np

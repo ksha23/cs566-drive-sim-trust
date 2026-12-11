@@ -1,17 +1,5 @@
-"""Run a Difix model on (a) the held-out VAL triplets of the pairs JSON or (b) the test-scene eval renders.
-
-Models:
-  ours       our re-implementation (model.py) with a checkpoint from train.py (best.pt / last.pt)
-  official   a checkpoint of the OFFICIAL trainer (model_*.pkl), loaded with the official Difix class
-  released   NVIDIA's released weights: nvidia/difix_ref (with reference) or nvidia/difix (--no_ref)
-All run with the same reference view (nearest real frame of the source lane) at 1024x576 and are resized back to
-the render size (960x540).
-
-usage:
-  python infer.py --model ours --ckpt best.pt --val --out DIR                         # val triplets -> DIR/<key>.png
-  python infer.py --model ours --ckpt best.pt --scenes scene_16,scene_17 --method difix_reimpl_ref   # -> fixed/<method>/...
-  python infer.py --model released --val --json $DATA/dl3dv/dl3dv_test.json --out DIR    # any pairs JSON (DL3DV)
-"""
+"""Run a Difix model (ours, the official trainer's or the released one) on the validation triplets or the test-scene renders.
+Usage: python infer.py --model ours|official|released [--ckpt CKPT] (--val --out DIR | --scenes a,b --method NAME)"""
 import argparse, json, os, sys, time
 import numpy as np
 import torch

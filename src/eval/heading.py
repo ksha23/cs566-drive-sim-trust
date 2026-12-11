@@ -1,34 +1,5 @@
-"""Trust vs. heading (yaw) and camera height on Para-Lane: per-image metrics and summaries (proposal step 6,
-Para-Lane part). Renders: src/splats/render_deviation.py; conventions and warps: src/eval/heading_geom.py.
-
-There is no real image at a deviated pose, so two kinds of reference are used, always side by side:
-
-(1) PSEUDO-GROUND TRUTH = the real recorded frame warped into the deviated camera (heading_geom.homography).
-    * yaw (on-path, and lateral + yaw at the real adjacent-lane poses): exact for every point, since the camera rotates
-      about its optical center; only pixels whose source lies outside the recorded frame are unknown ('valid' mask).
-      This makes yaw a real-ground-truth axis on Para-Lane: PSNR (valid pixels), SSIM / LPIPS (on the largest fully
-      valid column band), lane paint P/R/F1, CLRNet lanes (real-frame lanes warped by H), fake vehicles (warped
-      movable-object mask), static-object YOLO F1 (warped boxes).
-    * height: road-plane homography, exact only on the road. Only ROAD metrics are computed against it (road PSNR /
-      LPIPS on road rows, paint P/R/F1, CLRNet lanes = road paint); fake vehicles use the plane-warped movable-object
-      mask dilated by 41 px vertically (objects stand on the road; their tops move more than the plane predicts).
-    Every deviated row also carries ref0_* = the same method's 0-deviation output scored on the SAME scene content
-    (inverse-warped evaluation region); d_k = k - ref0_k is the matched change (removes the bias of scoring a
-    smaller / different image region at larger deviations).
-(2) CONSISTENCY with the same method's own 0-deviation output (x0), warped by the same H:
-    lane_stab_*  CLRNet lanes of x vs. H(lanes of x0)  (does the method keep the SAME lanes when the camera turns?)
-    det_stab_f1  YOLO boxes of x vs. H(boxes of x0), same class, IoU >= 0.5 (yaw only; boxes are not planar)
-    self_lpips   LPIPS(x, H(x0)) on the valid band (yaw) / road rows (height)
-    tex_stab     road texture energy (mean |Laplacian|, road rows, movable objects excluded) of x / of x0 -- a
-                 statistic, no warp; tex_ratio = the same vs. the unwarped real frame (as in the lateral table)
-    n_veh        vehicle/person detections; veh_unverif = those centered where the warped real frame is unknown
-
-Rows: results/heading/rows_<scene>_<method>.json (one file per method = checkpoint/resume unit).
-
-usage:
-  scripts/lib/py.sh src/eval/heading.py eval <scene> --methods raw,difix,...   (GPU: YOLO, LPIPS)
-  scripts/lib/py.sh src/eval/heading.py summary                                 (CPU: bootstrap CIs -> results/heading/summary.csv, .md)
-"""
+"""Heading and camera-height metrics on Para-Lane, against the warped real frame and the method's own 0-deviation output.
+Usage: scripts/lib/py.sh src/eval/heading.py eval <scene> --methods raw,difix,... | summary"""
 import argparse, glob, json, os, sys
 import numpy as np
 import cv2
@@ -187,8 +158,7 @@ def evaluate_scene(scene, methods, force=False):
                 L = lanes.get(m["path"], {}).get("lanes", [])
                 lg = warp_lanes(LR.get("lanes", []), Hm, W, Hh)
                 r.update(lane_compare(L, lg, valid_lane, y1))
-                # matched 0-deviation baseline: the same method's 0-deviation output vs the real frame, on the SAME scene
-                # content (the region of the recorded frame that lands in the evaluated region of the deviated frame)
+                # matched baseline: the same method's 0-deviation output vs the real frame, on the same scene content
                 Hi = np.linalg.inv(Hm)
                 back = lambda msk: warp_img(msk.astype(np.uint8), Hi, cv2.INTER_NEAREST)[0] > 0
                 r.update({"ref0_" + k: v for k, v in lane_compare(L0, LR.get("lanes", []), back(valid_lane), y1).items()

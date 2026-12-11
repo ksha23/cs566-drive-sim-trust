@@ -1,21 +1,5 @@
-"""Fit a street splat on an EUVS [6] scene's TRAINING views and render its TEST views (real ground truth).
-
-Protocols (both use EUVS Setting3 MARS scenes; images are only shipped for Setting3, see docs/euvs.md):
-  L3       EUVS level 3, translation + rotation: the official train_set / test_set (test = a held-out traversal through
-           the same place along another route, all 3 cameras)
-  rot60    rotation only, EUVS Setting2 protocol (train on some cameras, test on other cameras of the SAME
-           traversals) applied to MARS: train on the front camera (channel 2) of every traversal, test on the +-60 deg
-           cameras (channels 1, 3) of the EUVS test traversal. Camera baseline ~0.7 m.
-Splat: same model as the Para-Lane fits (gsplat, SH3, sky environment map, movable-object-masked 0.8 L1 + 0.2 D-SSIM,
-scale-anisotropy regularizer, DefaultStrategy densification) but initialized from the EUVS SfM points (no LiDAR, so no
-depth loss and no LiDAR sky mask), 15k iterations. Scene aligned to meters, z up (src/euvs/data.py:align_metric).
-
-Outputs ($CS566D_DATA/euvs/out/<proto>/<scene>/): splat.pt, raw/<name>.png, real/<name>.png, fg/<name>.png,
-ref/<name>.png (the Difix-ref reference: the training image with the smallest  center distance [m] + 0.1 x viewing
-angle [deg]), meta.json [{scene, proto, name, channel, path, real, fg, ref, dist_m, rot_deg, fwd_deg, horizon}].
-
-usage: scripts/lib/py.sh src/euvs/fit.py <scene_dir> <proto> [--iters 15000]
-"""
+"""Fit a street splat on an EUVS scene's training views and render its test views (protocols L3 and rot60).
+Usage: scripts/lib/py.sh src/euvs/fit.py <scene_dir> <proto> [--iters 15000]"""
 import argparse, json, math, os, re, time
 import numpy as np
 import torch

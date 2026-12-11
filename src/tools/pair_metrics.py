@@ -1,14 +1,5 @@
-"""Trust metrics of one render (or fixer output) against the real image at the same pose (command-line tool).
-Same definitions as the results (src/eval/evaluate.py): PSNR / SSIM / LPIPS with movable-object pixels taken from the
-real image (--fg mask, optional), road LPIPS (rows below 60%), lane-paint precision / recall / F1 (3-px tolerance),
-road texture ratio, YOLO11 fake vehicles (vehicle/person detections where the real frame has no movable object; needs
---fg). Paint precision is undefined (null) when the render has no lane paint (as in the results, paint_counts.py).
-CLRNet lane F1 needs the separate lanes env (scripts/lib/lanes_scene.sh) and is not computed here. Without the YOLO
-weights at $CS566D_SMOKE/weights/yolo11m.pt, ultralytics downloads yolo11m.pt into the current folder.
-example (CPU, no dataset needed): python src/tools/pair_metrics.py examples/scene_17_frame/our_reimplementation.png \
-             examples/scene_17_frame/real.png --fg examples/scene_17_frame/moving_mask.png --cpu
-usage: scripts/lib/py.sh src/tools/pair_metrics.py <render.png> <real.png> [--fg mask.png] [--cpu]
-"""
+"""Metrics of one render against the real image at the same pose, with the definitions used in the results (no CLRNet lanes).
+Usage: scripts/lib/py.sh src/tools/pair_metrics.py <render.png> <real.png> [--fg mask.png] [--cpu]"""
 import argparse, json, os, sys
 import numpy as np
 import torch

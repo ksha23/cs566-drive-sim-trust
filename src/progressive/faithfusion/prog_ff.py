@@ -1,19 +1,5 @@
-"""FaithFusion arm of the progressive update: identical to our progressive loop except for how pseudo-views are
-weighted in the splat refinement.
-
-  restorer : released Difix-ref (nvidia/difix_ref) with the lane's own real image at the source pose as reference,
-             as in FaithFusion's repo (tools/eval.py:do_fix, fix_model=difix); or our Difix-FT (--restorer difix_ft)
-  arm flat : FaithFusion's Difix path: every pseudo-view pixel weight 0.7 (their `extra_diff_weight`), SSIM x 0.7
-  arm eig  : FaithFusion's EIG weighting (models/trainers/base.py, EIGent branch): per-pixel L1 weight from the
-             log-EIG map of the CURRENT splat at that pose: <0.05 -> 0.1, [0.05,0.2) -> 0.3, [0.2,1) -> 0.7, >=1 -> 1.0
-             (uncovered pixels have EIG = 100 -> 1.0); SSIM x 0.7. In their repo this weighting is only switched on
-             for their EIGent restorer (weights unreleased); here it is applied to Difix outputs.
-Both arms use our DriveRestorer-style validity mask (no sky / far region) and the same schedule as our loop:
-rounds at +-2, +-4, +-6 m (alternating sides, every 3rd training pose), 2k refinement iterations per round,
-pseudo-view sampling probability 0.4 (FaithFusion samples shifted views with p = 0.4 too).
-
-usage (faithfusion env, see scripts/14_faithfusion.sh): python -m progressive.faithfusion.prog_ff <scene> <clip> <flat|eig> [--restorer difix_ref|difix_ft] [--offsets 2,4,6]
-"""
+"""FaithFusion arm of the progressive update: our loop with pseudo-views weighted flat or by FaithFusion's EIG map.
+Usage (faithfusion env): python -m progressive.faithfusion.prog_ff <scene> <clip> <flat|eig> [--restorer difix_ref|difix_ft]"""
 import argparse, json, os, subprocess, sys, time
 import numpy as np
 import torch

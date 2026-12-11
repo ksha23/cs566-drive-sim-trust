@@ -1,12 +1,5 @@
-"""Robustness checks quoted in the mid-term report, from the per-image rows that final_report.py pools.
--> results/final/midterm_checks.csv (check, bin, method, value, lo, hi, n, note)
-  paint_drop       share of frames whose paint precision is at least 0.5 below the raw render's on the same frame
-  vs_nv_fixer      paired lane F1 difference to NVIDIA Fixer on the same frames: pooled with a bootstrap over lane-pair
-                   sequences (lo/hi), and the number of roads with a positive per-road mean (note)
-  lane_f1_no_traffic  lane F1 on frames whose real image has no moving-object pixel in its lower half
-                   (results/final/traffic_coverage.csv, written by traffic_coverage.py), next to lane F1 on all frames
-CPU only. usage: scripts/lib/py.sh src/eval/midterm_checks.py
-"""
+"""Robustness checks quoted in the mid-term report, written to results/final/midterm_checks.csv (CPU only).
+Usage: scripts/lib/py.sh src/eval/midterm_checks.py"""
 import numpy as np
 import pandas as pd
 

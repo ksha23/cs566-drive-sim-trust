@@ -1,17 +1,5 @@
-"""Build training/eval pairs (render, REAL image) for one scene, following Difix3D+'s data curation adapted to
-Para-Lane's parallel passes. Variants (meta "variant"):
-  full      lane A's splat at lane B's real poses (cross-lane, both directions) + A's held-out on-path frames
-            (onpath_test=True, the 0 m reference)
-  identity  A's splat at A's own TRAINING poses (near-perfect renders -> teaches the fixer to leave good renders alone)
-  underfit  A's deliberately under-fit splat (2k iters) at B's poses and at all of A's poses
-  cycle     cycle reconstruction: splat fitted only on A-renders at +/-3 m shifted poses, rendered back at A's poses
-Outputs (under <pairs_root>/<scene>/):
-  real/<clip>/<ts>.png, fg/<clip>/<ts>.png       working-res real image and movable-object mask
-  render/<A>_to_<B>/<variant>/<ts>.png
-  meta.json  list of {src, dst, ts, variant, offset_m (signed, +left), onpath_test, path, real, fg}
-
-usage: scripts/lib/py.sh src/pairs/render_pairs.py <scene> <splat_root> <pairs_root> [--variants full,identity,underfit,cycle]
-"""
+"""Build (render, real image) pairs for one scene in the full, identity, underfit and cycle variants, after Difix3D+'s data curation.
+Usage: scripts/lib/py.sh src/pairs/render_pairs.py <scene> <splat_root> <pairs_root> [--variants full,identity,underfit,cycle]"""
 import argparse, json, os, sys
 import numpy as np
 import torch

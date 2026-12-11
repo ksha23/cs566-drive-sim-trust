@@ -1,9 +1,5 @@
-"""DL3DV validation tables (results/dl3dv/summary.md, summary.csv) from val_metrics.py outputs:
-results/dl3dv/test_s{30,60}.json (set-level means + FID/KID) and test_s{30,60}_rows.json (per image).
-Per level and model: mean PSNR/SSIM/LPIPS with 95% bootstrap CIs over images, FID/KID over the set, per-scene LPIPS;
-paired differences (same images) of our matched run vs. the official matched run, and of each model vs. the raw render.
-usage: scripts/lib/py.sh src/dl3dv/summarize.py
-"""
+"""DL3DV check tables (results/dl3dv/summary.md, summary.csv): means with 95% bootstrap intervals and paired differences per model.
+Usage: scripts/lib/py.sh src/dl3dv/summarize.py"""
 import json
 import numpy as np
 import pandas as pd

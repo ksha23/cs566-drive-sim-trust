@@ -1,8 +1,5 @@
-"""On-path -> off-path fly-through: drive along lane A's recorded poses while sliding sideways to ~6 m.
-Left: raw splat render. Right: either our U-Net applied to it (right = fixer ckpt) or another splat of the same lane,
-e.g. the progressively refined one (right = splat:<path>).
-usage: scripts/lib/py.sh src/eval/flythrough.py <splat.pt> <scene> <clip> <right> <out.mp4> [max_shift_m] [right_label]
-"""
+"""Fly-through sliding sideways from the recorded path to ~6 m: the raw render on the left, a fixer or another splat on the right.
+Usage: scripts/lib/py.sh src/eval/flythrough.py <splat.pt> <scene> <clip> <right> <out.mp4> [max_shift_m] [right_label]"""
 import os, sys
 import numpy as np
 import torch

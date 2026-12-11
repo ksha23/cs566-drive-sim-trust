@@ -1,18 +1,5 @@
-"""EUVS [6] evaluation of every fixer against the REAL test views (proposal step 6, heading axis with real ground truth).
-Same metrics and conventions as the Para-Lane lateral evaluation (src/eval/evaluate.py, src/eval/lanes/ntl_iou.py):
-PSNR / SSIM / LPIPS with movable-object pixels (YOLO11m-seg masks of the real view) pasted from the real image, road
-LPIPS, lane-paint P/R/F1, road-texture ratio, YOLO fake vehicles and static-object F1; CLRNet NTL-IoU and lane F1 vs.
-CLRNet on the real view -- ONLY for the front camera (MARS channel 2, used in L3), since a CULane lane detector is not
-meaningful on +-60 deg side cameras (all rot60 test views). CLRNet's crop band is placed at the per-view horizon row
-from the metric, z-up pose (median over the evaluated views; src/euvs/fit.py 'horizon').
-
-All fixers were trained / fine-tuned on Para-Lane (or are generic), so this is also a TRANSFER test (other country,
-other camera, 1440x928 -> 960x608).
-
-usage:
-  scripts/lib/py.sh src/euvs/evaluate.py eval <proto> --methods raw,difix,...   -> results/euvs/rows_<proto>.json
-  scripts/lib/py.sh src/euvs/evaluate.py summary                                -> results/euvs/summary.csv / .md
-"""
+"""EUVS evaluation of every fixer against the real test views, with the Para-Lane metrics (lanes on the front camera only).
+Usage: scripts/lib/py.sh src/euvs/evaluate.py eval <proto> --methods raw,difix,... | summary"""
 import argparse, glob, json, os
 import numpy as np
 import torch

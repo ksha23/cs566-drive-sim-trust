@@ -1,5 +1,4 @@
-# Publishes website/ as the GitHub Pages site on every push to main that changes it,
-# or by hand (Actions tab, "Run workflow"). Needs Pages enabled with the source "GitHub Actions".
+# Publishes website/ to GitHub Pages on every push to main that changes it, or by hand from the Actions tab.
 name: Deploy the project page
 on:
   push:
