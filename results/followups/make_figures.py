@@ -1,4 +1,4 @@
-"""Figures of the follow-up studies (project page Figures 4, 5, 7 and 8, and the talk), drawn from numbers.json, numbers_x.json and
+"""Figures of the follow-up studies (project page Figures 5, 6, 8 and 9, and the talk), drawn from numbers.json, numbers_x.json and
 numbers_y.json in this folder. Run: python results/followups/make_figures.py (needs matplotlib; writes the PNGs here)."""
 import json, os
 import matplotlib; matplotlib.use("Agg")

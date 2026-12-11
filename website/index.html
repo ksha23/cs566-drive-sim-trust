@@ -95,10 +95,11 @@ footer{max-width:920px;margin:50px auto 0;padding:18px 20px 40px;border-top:1px 
 <h2 id="motivation">Motivation</h2>
 <p>Self-driving software is often tested in simulators rebuilt from recorded drives, commonly as 3D Gaussian splats [10]: millions of soft colored blobs fitted to the drive's photos. On the recorded path the pictures look real. When the simulated car changes lanes, the camera sees road the recording never saw, and the picture breaks.</p>
 <figure><video src="assets/videos/splat_3d.mp4" poster="assets/videos/splat_3d_poster.jpg" controls muted playsinline preload="none" aria-label="The simulator is a 3D scene of blobs"></video><figcaption>Figure 1. The simulator is a 3D scene of 1.4 million blobs. It looks right on the recorded path (blue) and breaks one lane over (orange).</figcaption></figure>
-<p>AI image models called fixers, such as Difix3D+ [1] and NVIDIA Fixer [4], repaint such pictures so they look real again. But a fixer is an image generator: where the scene is unclear, it invents something plausible, such as a lane line in the wrong place or a car that is not there. Earlier work scores fixers mostly on how realistic they look [1, 4, 6]. Some work does check shifted views: ReconDreamer [5] compares the lanes and vehicles detected in them with the recording's 3D labels; RGE-GS [13] and SetDiff [24] compare pictures one and two lanes over on Para-Lane with the real photos, but only by image similarity; and KITScenes [14] reports that traffic-sign detection falls by 74–78% on views rendered 3 m to the side. ViSE [12] already trains a fixer on renders of one Para-Lane lane at another lane's camera poses, as we do. We ask whether the repaired pictures are correct, counting invented lane paint and vehicles, and how far off the recorded path the simulator can be trusted.</p>
+<p>AI image models called fixers, such as Difix3D+ [1] and NVIDIA Fixer [4], repaint such pictures so they look real again. But a fixer is an image generator: where the scene is unclear, it invents something plausible, such as a lane line in the wrong place or a car that is not there.</p>
+<p>Earlier work scores fixers mostly on how realistic they look [1, 4, 6]. Some work does check shifted views: ReconDreamer [5] compares the lanes and vehicles detected in them with the recording's 3D labels; RGE-GS [13] and SetDiff [24] compare pictures one and two lanes over on the Para-Lane dataset [8] with the real photos, but only by image similarity; and KITScenes [14] reports that traffic-sign detection falls by 74–78% on views rendered 3 m to the side. ViSE [12] already trains a fixer on renders of one Para-Lane lane at another lane's camera poses, as we do. We ask whether the repaired pictures are correct, counting invented lane paint and vehicles, and how far off the recorded path the simulator can be trusted.</p>
 
 <h2 id="approach">Approach</h2>
-<p>The Para-Lane dataset [8] filmed the same roads from three side-by-side lanes, about 3 m and 6 m apart. We build the 3D scene from one lane and check its pictures against the real photos from the other two.</p>
+<p>Para-Lane [8] filmed the same roads from three side-by-side lanes, about 3 m and 6 m apart. We build the 3D scene from one lane and check its pictures against the real photos from the other two.</p>
 <ol class="steps">
  <li><svg viewBox="0 0 200 56" aria-hidden="true"><rect x="10" y="4" width="180" height="48" rx="2" fill="#2b2f35"/><line x1="70" y1="4" x2="70" y2="52" stroke="#f2f2ee" stroke-width="2" stroke-dasharray="7 6"/><line x1="130" y1="4" x2="130" y2="52" stroke="#f2f2ee" stroke-width="2" stroke-dasharray="7 6"/><g fill="#f5c400"><circle cx="40" cy="12" r="3"/><circle cx="40" cy="24" r="3"/><circle cx="40" cy="36" r="3"/><circle cx="40" cy="48" r="3"/></g></svg><b>1. Build</b>a 3D splat from one lane's drive.</li>
  <li><svg viewBox="0 0 200 56" aria-hidden="true"><rect x="10" y="4" width="180" height="48" rx="2" fill="#2b2f35"/><line x1="70" y1="4" x2="70" y2="52" stroke="#f2f2ee" stroke-width="2" stroke-dasharray="7 6"/><line x1="130" y1="4" x2="130" y2="52" stroke="#f2f2ee" stroke-width="2" stroke-dasharray="7 6"/><circle cx="40" cy="28" r="3" fill="#f5c400"/><path d="M40 28H96M40 28H156" stroke="#f5c400" stroke-width="2"/><path d="M92 23l8 5-8 5zM152 23l8 5-8 5z" fill="#f5c400"/></svg><b>2. Render</b>pictures where the other lanes were driven.</li>
@@ -123,14 +124,14 @@ footer{max-width:920px;margin:50px auto 0;padding:18px 20px 40px;border-top:1px 
 <ul>
  <li>Used as released: gsplat [15], the downloaded fixers, CLRNet, YOLO11, FaithFusion's information-gain map [2], HUGSIM with the LTF driving policy, and the datasets.</li>
  <li>Rebuilt from papers: Difix training [1] from SD-Turbo [16], written from the paper without NVIDIA's code; the Difix3D+ progressive 3D update; and ViSE's road-surface prior [12], whose code was not released.</li>
- <li>Our own: fitting the 3D scenes, the cross-lane comparison and its scores, and our own projection and shading code for gsplat's rasterizer (gsplat's tile sorting and blending are kept), whose pictures match gsplat's to 90.8 dB PSNR.</li>
+ <li>Our own: fitting the 3D scenes, the cross-lane comparison and its scores, and projection and shading code for gsplat's rasterizer (gsplat's tile sorting and blending are kept), whose pictures match gsplat's to 90.8 dB PSNR.</li>
 </ul>
 <p>How the main parts work:</p>
 <ul>
  <li>3D scenes: gsplat fitted to one lane's front-camera photos (960×540) for 12,000 steps, started from the car's LiDAR points, with a LiDAR depth loss, a learned sky and moving objects masked out; 4–6 minutes per lane. Every 8th photo is held out to check the fit.</li>
+ <li>Progressive 3D update: repaired pictures rendered 3 m and then 6 m to each side are added as extra training photos, and the scene is refined for 2,000 steps after each round. Road-surface prior: a road height map from LiDAR on a 0.5 m grid; Gaussians within 0.3 m of the road are pulled onto it and flattened.</li>
  <li>Training pairs: 11,900 pairs of a simulator picture and the real photo at the same spot, from 1,830 photos of five roads: 3,320 renders at another lane's real camera poses, 5,150 from deliberately under-trained scenes, 1,830 from a scene fitted only to shifted renders and rendered back (the paper's cycle reconstruction), and 1,600 near-perfect renders that teach the fixer to leave good pictures alone.</li>
  <li>Our Difix re-implementation: SD-Turbo turned into a one-step image-to-image network (one denoising step at a fixed noise level, skip connections from encoder to decoder, attention across the picture and the reference photo), trained with the paper's loss: pixel error, LPIPS and a Gram-matrix style term.</li>
- <li>Progressive 3D update: repaired pictures rendered 3 m and then 6 m to each side are added as extra training photos, and the scene is refined for 2,000 steps after each round. Road-surface prior: a road height map from LiDAR on a 0.5 m grid; Gaussians within 0.3 m of the road are pulled onto it and flattened.</li>
 </ul>
 <p>Difix-FT trains in about 40 minutes and our re-implementation in 50, on one 24 GB RTX 3090. Our 11,900 pairs are 7 to 8 times fewer than the Difix3D+ paper used (80,000 for its general model, 100,000 for its driving model). To check our trainer, we trained it and NVIDIA's official trainer the same way on DL3DV [17]: ours reached LPIPS 0.218 against 0.237, though neither short run beat the unrepaired render (0.195); with the reference photo, our model matched the released Difix-ref (0.167 vs 0.163).</p>
 
@@ -139,6 +140,7 @@ footer{max-width:920px;margin:50px auto 0;padding:18px 20px 40px;border-top:1px 
 <h3>Trust falls fast off the path</h3>
 <p>On the recorded path every method scores 0.96–0.98 on lanes. One lane over, the unrepaired picture keeps few of the real lanes (0.18), and two lanes over almost none (0.01). The two Difix models trained on our roads restore the most: about 0.78 one lane over and 0.52 two lanes over.</p>
 <figure><a href="assets/figures/qual_3m_typical.jpg"><img src="assets/figures/qual_3m_typical.jpg" alt="A typical frame one lane over: the real photo, the raw render and four repaired pictures with their scores" loading="lazy"></a><figcaption>Figure 2. A typical frame one lane over. The raw render breaks the lane lines; Difix-FT redraws them where they are in the real photo.</figcaption></figure>
+<figure><a href="assets/figures/qual_6m_typical.jpg"><img src="assets/figures/qual_6m_typical.jpg" alt="A typical frame two lanes over: every method loses the real lanes" loading="lazy"></a><figcaption>Figure 3. A typical frame two lanes over. Every method draws a believable road; none draws the real lanes reliably.</figcaption></figure>
 <div class="tbl"><table>
  <thead><tr><th>Method</th><th class="n">Lane score, 3 m [95% CI]</th><th class="n">Lane score, 6 m</th><th class="n">LPIPS, 3 m</th><th class="n">Fake vehicles, 3 m</th></tr></thead>
  <tbody>
@@ -155,46 +157,45 @@ footer{max-width:920px;margin:50px auto 0;padding:18px 20px 40px;border-top:1px 
  </tbody>
 </table></div>
 <p class="note">All eight test roads (2,825 pictures at about 3 m, 1,386 at about 6 m). One training run per trained fixer; over three runs, Difix-FT and our re-implementation tie.</p>
-<figure><a href="assets/figures/fig1_trust_vs_offset.png"><img src="assets/figures/fig1_trust_vs_offset.png" alt="Lane score, LPIPS and fake vehicles against distance from the recorded lane for every method" loading="lazy"></a><figcaption>Figure 3. All three scores against distance from the recorded lane.</figcaption></figure>
+<figure><a href="assets/figures/fig1_trust_vs_offset.png"><img src="assets/figures/fig1_trust_vs_offset.png" alt="Lane score, LPIPS and fake vehicles against distance from the recorded lane for every method" loading="lazy"></a><figcaption>Figure 4. All three scores against distance from the recorded lane.</figcaption></figure>
 
 <h3>Downloaded fixers look right but add vehicles</h3>
-<p>All four fixers downloaded from NVIDIA bring the picture closer to the photo and restore many lane lines. All four also add vehicles: 0.13–0.21 per picture on the five roads filmed on another day, against 0.08 with no repair. On the three same-day roads only Difix-ref does (0.19 against 0.03). Fixers also invent lane paint, sometimes while their lane score stays high.</p>
-<figure><a href="assets/figures/downloaded.png"><img src="assets/figures/downloaded.png" alt="LPIPS, lane score and fake vehicles of the four downloaded fixers" loading="lazy"></a><figcaption>Figure 4. The downloaded fixers on the five other-day roads. Dashed line: no repair.</figcaption></figure>
+<p>All four fixers downloaded from NVIDIA bring the picture closer to the photo and restore many lane lines. All four also add vehicles: 0.13–0.21 per picture on the five roads filmed on another day, against 0.08 with no repair. On the three same-day roads only Difix-ref does (0.19 against 0.03).</p>
+<figure><a href="assets/figures/downloaded.png"><img src="assets/figures/downloaded.png" alt="LPIPS, lane score and fake vehicles of the four downloaded fixers" loading="lazy"></a><figcaption>Figure 5. The downloaded fixers on the five other-day roads. Dashed line: no repair.</figcaption></figure>
 
 <h3>The usual image score does not see fake vehicles</h3>
-<p>Across 13 fixer versions (the seven fixers plus extra training runs and variants) on the five other-day roads, a lower LPIPS goes with a better lane score (Spearman rank correlation −0.69) but not with fewer fake vehicles (+0.09). Of the downloaded fixers, Difix-ref looks the most like the photo and adds the most vehicles. Fake vehicles have to be counted separately. We examined this after seeing the results.</p>
-<figure><a href="assets/figures/lpips_vs.png"><img src="assets/figures/lpips_vs.png" alt="Lane score and fake vehicles against LPIPS for 13 fixer versions" loading="lazy"></a><figcaption>Figure 5. Each dot is one fixer version, on the five other-day roads; further right is closer to the photo. Blue: downloaded; orange: trained by us.</figcaption></figure>
+<p>Across 13 fixer versions (the seven fixers plus extra training runs and variants) on the five other-day roads, a lower LPIPS goes with a better lane score (Spearman rank correlation −0.69) but not with fewer fake vehicles (+0.09); we examined this after seeing the results. Fake vehicles have to be counted separately: of the downloaded fixers, Difix-ref looks the most like the photo and adds the most vehicles.</p>
+<figure><a href="assets/figures/lpips_vs.png"><img src="assets/figures/lpips_vs.png" alt="Lane score and fake vehicles against LPIPS for 13 fixer versions" loading="lazy"></a><figcaption>Figure 6. Each dot is one fixer version, on the five other-day roads; further right is closer to the photo. Blue: downloaded; orange: trained by us.</figcaption></figure>
 
 <h3>Fixers with a reference photo copy its vehicles</h3>
 <p>Difix-ref and our re-implementation also see a real photo from the recorded lane, and they copy its vehicles. Hiding those vehicles cuts fake vehicles from 0.20 to 0.07 per picture for Difix-ref, and from 0.15 to 0.07 for our re-implementation; hiding random patches changes nothing.</p>
-<figure><a href="assets/figures/reference_example.jpg"><img src="assets/figures/reference_example.jpg" alt="The real photo, the reference photo with a white car, and the repaired picture with and without the car" loading="lazy"></a><figcaption>Figure 6. The reference photo has a white car that is not in the real photo of this lane. Difix-ref draws it until it is hidden.</figcaption></figure>
+<figure><a href="assets/figures/reference_example.jpg"><img src="assets/figures/reference_example.jpg" alt="The real photo, the reference photo with a white car, and the repaired picture with and without the car" loading="lazy"></a><figcaption>Figure 7. The reference photo has a white car that is not in the real photo of this lane. Difix-ref draws it until it is hidden.</figcaption></figure>
 
 <h3>Brief local training fixes much of it</h3>
 <p>Fine-tuning NVIDIA's Difix for about 40 minutes on five other roads in the same city (Difix-FT) raises its lane score to 0.88, against 0.81 for NVIDIA Fixer and Harmonizer, with 0.03 fake vehicles against 0.13 and 0.16 (other-day roads). Two training roads, about 720 photos, are enough. The same recipe works in a US city and in India (16 minutes on 350–400 local pairs): Difix then looks at least as close to the photo as every downloaded fixer, with fewer fake vehicles. The photos must come from the same place: Difix-FT trained on Para-Lane looks less like the photo than no repair in the US city, and a Difix trained on the other two datasets, with no photos from the test city, adds fewer fake vehicles than the released Difix but does not look closer to the photo in the US city or India.</p>
-<figure><a href="assets/figures/local_data.png"><img src="assets/figures/local_data.png" alt="Lane score and fake vehicles against the number of training roads" loading="lazy"></a><figcaption>Figure 7. More local training roads, other-day test roads. Dots: single runs; line: mean. Blue: NVIDIA's models.</figcaption></figure>
-<figure><a href="assets/figures/elsewhere.png"><img src="assets/figures/elsewhere.png" alt="LPIPS and fake vehicles in a US city and in India for each fixer" loading="lazy"></a><figcaption>Figure 8. Held-out places in a US city (543 pictures) and in India (500). Lower is better.</figcaption></figure>
+<figure><a href="assets/figures/local_data.png"><img src="assets/figures/local_data.png" alt="Lane score and fake vehicles against the number of training roads" loading="lazy"></a><figcaption>Figure 8. More local training roads, other-day test roads. Dots: single runs; line: mean. Blue: NVIDIA's models.</figcaption></figure>
+<figure><a href="assets/figures/elsewhere.png"><img src="assets/figures/elsewhere.png" alt="LPIPS and fake vehicles in a US city and in India for each fixer" loading="lazy"></a><figcaption>Figure 9. Held-out places in a US city (543 pictures) and in India (500). Lower is better.</figcaption></figure>
 
 <h3>Other findings</h3>
 <ul>
  <li>The road matters as much as the method: the best fixer scores 0.99 on one road and at most 0.39 under an elevated highway.</li>
  <li>Turning the camera 15° barely matters (lane score 0.98 to 0.95); lowering it 1 m ruins the picture (0.02; best fixer 0.17).</li>
- <li>Among painted lane pixels, those where the other fixers disagree are more likely invented: their disagreement ranks invented paint with AUROC 0.69–0.79 (0.5 is chance), against 0.56–0.62 for FaithFusion's information-gain map [2].</li>
+ <li>Fixers also invent lane paint, sometimes while their lane score stays high. Among painted lane pixels, those where the other fixers disagree are more likely invented: their disagreement ranks invented paint with AUROC 0.69–0.79 (0.5 is chance), against 0.56–0.62 for FaithFusion's information-gain map [2].</li>
  <li>No fixer helped the driving software in HUGSIM (25 scenarios, three runs each): NVIDIA Fixer lowered HUGSIM's driving score slightly (0.36 against 0.41 with no fixer), and the small U-Net more.</li>
 </ul>
-<figure><a href="assets/figures/qual_6m_typical.jpg"><img src="assets/figures/qual_6m_typical.jpg" alt="A typical frame two lanes over: every method loses the real lanes" loading="lazy"></a><figcaption>Figure 9. A typical frame two lanes over. Every method draws a believable road; none draws the real lanes reliably.</figcaption></figure>
 
 <h3>Videos</h3>
 <div class="vids" id="vids"></div>
-<details><summary>Seven more clips</summary><div class="vids" id="vids2"></div></details>
+<details><summary>Six more clips</summary><div class="vids" id="vids2"></div></details>
 
 <h2 id="problems">Problems we ran into</h2>
 <ul>
  <li>Traffic differs between lanes, so vehicles never match. We remove them from the 3D scene and count fake vehicles instead.</li>
- <li>NVIDIA's Difix trainer needed five patches, and with the reference view it did not fit in 24 GB. We compared trainers without it.</li>
- <li>There is no real photo at other camera heights. We score the road against an exact warp of the real photo.</li>
- <li>DL3DV granted only its 11-scene sample, and EUVS's rotation set needs separately licensed data. We trained on 7 DL3DV scenes and tested on 3, and ran EUVS's protocol on MARS.</li>
- <li>NVIDIA Fixer needs a library that would not build, so we wrote a substitute; most HUGSIM driving policies need outdated software, so we used LTF.</li>
  <li>Our own projection code was at first 12 times slower than gsplat per training step; restructuring the matrix math brought it to 1.7 times, and a full fit to 1.44 times gsplat's time.</li>
+ <li>NVIDIA's Difix trainer needed five patches, and with the reference view it did not fit in 24 GB. We compared trainers without it.</li>
+ <li>DL3DV granted only its 11-scene sample, and EUVS's rotation set needs separately licensed data. We trained on 7 DL3DV scenes and tested on 3, and ran EUVS's protocol on MARS.</li>
+ <li>NVIDIA Fixer and Harmonizer need a library that would not build, so we wrote a substitute; most HUGSIM driving policies need outdated software, so we used LTF.</li>
+ <li>There is no real photo at other camera heights. We score the road against an exact warp of the real photo.</li>
 </ul>
 
 <h2 id="discussion">Discussion</h2>
@@ -207,7 +208,7 @@ footer{max-width:920px;margin:50px auto 0;padding:18px 20px 40px;border-top:1px 
 .venv/bin/pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 .venv/bin/pip install -r requirements-cpu.txt
 PYTHON=.venv/bin/python bash scripts/quick_check.sh</code></pre>
-<p>Tools in <code>src/tools/</code> render a splat off the recorded path, run any fixer on a folder of pictures, and score picture and photo pairs; <code>results/followups/make_figures.py</code> redraws Figures 4, 5, 7 and 8 from the number files. The full pipeline needs Linux, a 24 GB GPU and the datasets (see the README). Datasets and model weights are not redistributed. The code is MIT-licensed.</p>
+<p>Tools in <code>src/tools/</code> render a splat off the recorded path, run any fixer on a folder of pictures, and score picture and photo pairs; <code>results/followups/make_figures.py</code> redraws Figures 5, 6, 8 and 9 from the number files. The full pipeline needs Linux, a 24 GB GPU and the datasets (see the README). Datasets and model weights are not redistributed. The code is MIT-licensed.</p>
 
 <h2 id="references">References</h2>
 <ol class="refs">
@@ -261,8 +262,7 @@ document.getElementById("vids2").innerHTML = [
  ["road_prior_before_after_scene16", "Flattening the road", "Sharper lane lines; other errors remain."],
  ["heading_sweep_pm15deg", "Turning the camera 15°", "Every method stays close to the photo."],
  ["camera_height_sweep_pm1m", "Raising and lowering the camera 1 m", "No real photo at other heights; for looking only."],
- ["hugsim_nuscenes_offsets", "Moving the car up to 3 m in HUGSIM", "Fixers trained on our roads do not carry over."],
- ["splat_3d", "The simulator is a 3D scene", "Figure 1 at full size."]].map(clip).join("");
+ ["hugsim_nuscenes_offsets", "Moving the car up to 3 m in HUGSIM", "Fixers trained on our roads do not carry over."]].map(clip).join("");
 }
 </script>
 </body>
